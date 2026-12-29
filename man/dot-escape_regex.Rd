@@ -12,7 +12,7 @@ meaning in a regular expression}
 A character vector.}
 }
 \description{
-This functions has been adapted from \code{Hmisc::escapeRegex()}
+This function has been adapted from \code{Hmisc::escapeRegex()}.
 }
 \seealso{
 Other other_helpers:

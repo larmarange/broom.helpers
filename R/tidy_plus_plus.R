@@ -1,4 +1,4 @@
-#' Tidy a model and compute additional informations
+#' Tidy a model and compute additional information
 #'
 #' This function will apply sequentially:
 #' * [tidy_and_attach()]
@@ -27,7 +27,7 @@
 #' @param conf.level (`numeric`)\cr
 #' Level of confidence for confidence intervals (default: 95%).
 #' @param exponentiate (`logical`)\cr
-#' Whether or not to exponentiate the coefficient estimates.
+#' Whether to exponentiate the coefficient estimates.
 #' This is typical for logistic, Poisson and Cox models,
 #' but a bad idea if there is no log or logit link; defaults to `FALSE`.
 #' @param model_matrix_attr (`logical`)\cr
@@ -54,12 +54,12 @@
 #' @param add_reference_rows (`logical`)\cr
 #' Should reference rows be added?
 #' @param no_reference_row ([`tidy-select`][dplyr::dplyr_tidy_select])\cr
-#' Variables for those no reference row should be added,
+#' Variables for which no reference row should be added,
 #' when `add_reference_rows = TRUE`.
 #' @param add_pairwise_contrasts (`logical`)\cr
 #' Apply [tidy_add_pairwise_contrasts()]?
 #' @param pairwise_variables ([`tidy-select`][dplyr::dplyr_tidy_select])\cr
-#' Variables to add pairwise contrasts.
+#' Variables for which pairwise contrasts should be added.
 #' @param keep_model_terms (`logical`)\cr
 #' Keep original model terms for variables where
 #' pairwise contrasts are added? (default is `FALSE`)
@@ -70,7 +70,7 @@
 #' Optional adjustment method when computing contrasts,
 #' see [emmeans::contrast()] (if `NULL`, use `emmeans` default).
 #' @param emmeans_args (`list`)\cr
-#' List of additional parameter to pass to
+#' List of additional parameters to pass to
 #' [emmeans::emmeans()] when computing pairwise contrasts.
 #' @param add_estimate_to_reference_rows (`logical`)\cr
 #' Should an estimate value be added to reference rows?
@@ -91,15 +91,15 @@
 #' Custom function applied to the results at the end of
 #' `tidy_plus_plus()` (see note)
 #' @param quiet (`logical`)\cr
-#' Whether `broom.helpers` should not return a message when requested output
+#' Whether to avoid returning a message when requested output
 #' cannot be generated. Default is `FALSE`.
 #' @param strict (`logical`)\cr
 #' Whether `broom.helpers` should return an error
 #' when requested output cannot be generated. Default is `FALSE`.
-#' @param ... other arguments passed to `tidy_fun()`
+#' @param ... Other arguments passed to `tidy_fun()`.
 #' @note
 #' `tidy_post_fun` is applied to the result at the end of `tidy_plus_plus()`
-#' and receive only one argument (the result of `tidy_plus_plus()`). However,
+#' and receives only one argument (the result of `tidy_plus_plus()`). However,
 #' if needed, the model is still attached to the tibble as an attribute, even
 #' if `keep_model = FALSE`. Therefore, it is possible to use [tidy_get_model()]
 #' within `tidy_fun` if, for any reason, you need to access the source model.

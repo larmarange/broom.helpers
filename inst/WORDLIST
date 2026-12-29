@@ -8,6 +8,7 @@ Helmert
 Lifecycle
 Lüdecke
 MEM
+Relabelling
 Stata
 Tibbles
 betareg
@@ -23,7 +24,7 @@ helmert
 labelled
 logitr
 poisson
-sdiff
+sdif
 tibble
 tibbles
 tidiers

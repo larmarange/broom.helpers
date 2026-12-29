@@ -17,13 +17,13 @@ Separator added between group name and term.}
 The corresponding model, if not attached to \code{x}.}
 
 \item{quiet}{(\code{logical})\cr
-Whether \code{broom.helpers} should not return a message when requested output
+Whether to avoid returning a message when requested output
 cannot be generated. Default is \code{FALSE}.}
 }
 \description{
 For mixed models, the \code{term} column returned by \code{broom.mixed} may have
 duplicated values for random-effect parameters and random-effect values.
-In such case, the terms could be disambiguated be prefixing them with the
+In such a case, the terms could be disambiguated by prefixing them with the
 value of the \code{group} column. \code{tidy_disambiguate_terms()} will not change
 any term if there is no \code{group} column in \code{x}. The original term value
 is kept in a new column \code{original_term}.

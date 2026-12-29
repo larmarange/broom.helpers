@@ -15,3 +15,4 @@
 ^data-raw$
 ^.lintr$
 ^vignettes/articles$
+^AGENTS\.md$

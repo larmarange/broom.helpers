@@ -1,7 +1,7 @@
 #' Add variable labels
 #'
 #' Will add variable labels in a `var_label` column, based on:
-#' 1. labels provided in `labels` argument if provided;
+#' 1. labels provided in the `labels` argument if provided;
 #' 2. variable labels defined in the original data frame with
 #'    the `label` attribute (cf. [labelled::var_label()]);
 #' 3. variable name otherwise.

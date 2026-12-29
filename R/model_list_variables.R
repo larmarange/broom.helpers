@@ -15,7 +15,7 @@
 #' Suffix added to variable labels for instrumental variables (`fixest` models).
 #' `NULL` to add nothing.
 #' @return
-#' A tibble with three columns:
+#' A tibble with four columns:
 #' * `variable`: the corresponding variable
 #' * `var_class`: class of the variable (cf. [stats::.MFclass()])
 #' * `label_attr`: variable label defined in the original data frame

@@ -7,7 +7,7 @@
 \alias{model_get_assign.svy_vglm}
 \alias{model_get_assign.model_fit}
 \alias{model_get_assign.fixest}
-\title{Get the assign attribute of model matrix of a model}
+\title{Get the assign attribute of the model matrix of a model}
 \usage{
 model_get_assign(model)
 

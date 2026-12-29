@@ -7,9 +7,9 @@ Authors@R: c(
     person("Daniel D.", "Sjoberg", , "danield.sjoberg@gmail.com", role = "aut",
            comment = c(ORCID = "0000-0003-0862-2018"))
   )
-Description: Provides suite of functions to work with regression model
-    'broom::tidy()' tibbles.  The suite includes functions to group
-    regression model terms by variable, insert reference and header rows
+Description: Provides a suite of functions to work with the 'broom::tidy()'
+    tibbles obtained from regression models. The suite includes functions to
+    group regression model terms by variable, insert reference and header rows
     for categorical variables, add variable labels, and more.
 License: GPL (>= 3)
 URL: https://larmarange.github.io/broom.helpers/, https://github.com/larmarange/broom.helpers
@@ -92,4 +92,4 @@ Language: en-US
 LazyData: true
 Roxygen: list(markdown = TRUE)
 Config/testthat/edition: 3
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.2

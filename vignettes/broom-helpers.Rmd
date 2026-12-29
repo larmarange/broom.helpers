@@ -21,7 +21,7 @@ if (!rlang::is_installed("emmeans")) {
 }
 ```
 
-The `broom.helpers` package offers a suite of functions that make easy to interact, add information, and manipulate tibbles created with `broom::tidy()` (and friends).
+The `broom.helpers` package offers a suite of functions that make it easy to interact, add information, and manipulate tibbles created with `broom::tidy()` (and friends).
 
 The suite includes functions to group regression model terms by variable, insert reference and header rows for categorical variables, add variable labels, and more.
 
@@ -35,7 +35,7 @@ library(gtsummary)
 library(ggplot2)
 library(dplyr)
 
-# paged_table() was introduced only in rmarkdwon v1.2
+# paged_table() was introduced only in rmarkdown v1.2
 print_table <- function(tab) {
   if (packageVersion("rmarkdown") >= "1.2") {
     rmarkdown::paged_table(tab)
@@ -46,7 +46,7 @@ print_table <- function(tab) {
 ```
 
 Our model predicts tumor response using chemotherapy treatment and tumor grade.
-The data set we're utilizing has already labelled the columns using the [labelled package](https://larmarange.github.io/labelled/).
+The data set we're using has columns that are already labelled with the [labelled package](https://larmarange.github.io/labelled/).
 The column labels will be carried through to our figure and table.
 
 ```{r}
@@ -57,7 +57,7 @@ broom::tidy(model_logit)
 ## Forest Plot
 
 To create the figure, we'll need to add some information to the tidy tibble, i.e. we'll need to group the terms that belong to the same variable, add the reference row, etc.
-Parsing this information can be difficult, but the `broom.helper` package has made it simple.
+Parsing this information can be difficult, but the `broom.helpers` package has made it simple.
 
 ```{r}
 tidy_forest <-
@@ -75,7 +75,7 @@ tidy_forest <-
 tidy_forest
 ```
 
-**Note:** we used `tidy_and_attach()` instead of `broom::tidy()`. `broom.helpers` functions needs a copy of the original model. To avoid passing the model at each step, the easier way is to attach the model as an attribute of the tibble with `tidy_attach_model()`. `tidy_and_attach()` is simply a shortcut of `model |> broom::tidy() |> tidy_and_attach(model)`.
+**Note:** we used `tidy_and_attach()` instead of `broom::tidy()`. `broom.helpers` functions need a copy of the original model. To avoid passing the model at each step, the easiest way is to attach the model as an attribute of the tibble with `tidy_attach_model()`. `tidy_and_attach()` is simply a shortcut of `model |> broom::tidy() |> tidy_attach_model(model)`.
 
 We now have a tibble with every piece of information we need to create our forest plot using `ggplot2`.
 
@@ -98,7 +98,7 @@ tidy_forest |>
   )
 ```
 
-**Note::** for more advanced and nicely formatted plots of model coefficients, look at `ggstats::ggcoef_model()` and its [dedicated vignette](https://larmarange.github.io/ggstats/articles/ggcoef_model.html). `ggstats::ggcoef_model()` internally uses `broom.helpers`.
+**Note:** for more advanced and nicely formatted plots of model coefficients, look at `ggstats::ggcoef_model()` and its [dedicated vignette](https://larmarange.github.io/ggstats/articles/ggcoef_model.html). `ggstats::ggcoef_model()` internally uses `broom.helpers`.
 
 ## Table Summary
 
@@ -130,11 +130,11 @@ tidy_table |>
   print_table()
 ```
 
-**Note::** for more advanced and nicely formatted tables of model coefficients, look at `gtsummary::tbl_regression()` and its [dedicated vignette](https://www.danieldsjoberg.com/gtsummary/articles/tbl_regression.html). `gtsummary::tbl_regression()` internally uses `broom.helpers`.
+**Note:** for more advanced and nicely formatted tables of model coefficients, look at `gtsummary::tbl_regression()` and its [dedicated vignette](https://www.danieldsjoberg.com/gtsummary/articles/tbl_regression.html). `gtsummary::tbl_regression()` internally uses `broom.helpers`.
 
 ## All-in-one function
 
-There is also a handy wrapper, called `tidy_plus_plus()`, for the most commonly used `tidy_*()` functions, and they can be executed with a single line of code:
+There is also a handy wrapper, called `tidy_plus_plus()`, that executes the most commonly used `tidy_*()` functions in a single call:
 
 ```{r}
 model_logit |>
@@ -170,7 +170,7 @@ model_poly |>
   print_table()
 ```
 
-You also have an option to relabel polynomial terms. Be aware that, by default, `stats::poly()` generates orthogonal polynomials. Relabels are more appropriate with raw polynomials.
+You also have an option to relabel polynomial terms. Be aware that, by default, `stats::poly()` generates orthogonal polynomials. Relabelling is more appropriate with raw polynomials.
 
 
 ```{r}
@@ -188,9 +188,9 @@ model_poly2 |>
 ```
 
 
-### Different type of contrasts
+### Different types of contrasts
 
-By default, categorical variables are coded with a treatment contrasts (see `stats::contr.treatment()`). With such contrasts, model coefficients correspond to the effect of a modality compared with the reference modality (by default, the first one). `tidy_add_reference_rows()` allows to add a row for this reference modality and `tidy_add_estimate_to_reference_rows()` will populate the estimate value of these references rows by 0 (or 1 if `exponentiate = TRUE`). `tidy_add_term_labels()` is able to retrieve the label of the factor level associated with a specific model term.
+By default, categorical variables are coded with treatment contrasts (see `stats::contr.treatment()`). With such contrasts, model coefficients correspond to the effect of a modality compared with the reference modality (by default, the first one). `tidy_add_reference_rows()` allows adding a row for this reference modality and `tidy_add_estimate_to_reference_rows()` will populate the estimate value of these reference rows with 0 (or 1 if `exponentiate = TRUE`). `tidy_add_term_labels()` is able to retrieve the label of the factor level associated with a specific model term.
 
 ```{r}
 model_1 <- glm(
@@ -207,7 +207,7 @@ model_1 |>
   print_table()
 ```
 
-Using `stats::contr.treatment()`, it is possible to defined alternative reference rows. It will be properly managed by `broom.helpers`.
+Using `stats::contr.treatment()`, it is possible to define alternative reference rows. It will be properly managed by `broom.helpers`.
 
 ```{r}
 model_2 <- glm(
@@ -229,7 +229,7 @@ model_2 |>
   print_table()
 ```
 
-You can also use sum contrasts (cf. `stats::contr.sum()`). In that case, each model coefficient corresponds to the difference of that modality with the grand mean. A variable with 4 modalities will be coded with 3 terms. However, a value could be computed (using `emmeans::emmeans()`) for the last modality, corresponding to the difference of that modality with the grand mean and equal to sum of all other coefficients multiplied by -1. `broom.helpers` will identify categorical variables coded with sum contrasts and could retrieve an estimate value for the reference term.
+You can also use sum contrasts (cf. `stats::contr.sum()`). In that case, each model coefficient corresponds to the difference between that modality and the grand mean. A variable with 4 modalities will be coded with 3 terms. However, a value can be computed (using `emmeans::emmeans()`) for the last modality, corresponding to the difference between that modality and the grand mean and equal to the sum of all other coefficients multiplied by -1. `broom.helpers` will identify categorical variables coded with sum contrasts and can retrieve an estimate value for the reference term.
 
 ```{r}
 model_3 <- glm(
@@ -251,7 +251,7 @@ model_3 |>
   print_table()
 ```
 
-Other types of contrasts exist, like Helmert (`contr.helmert()`) or polynomial (`contr.poly()`). They are more complex as a modality will be coded with a combination of terms. Therefore, for such contrasts, it will not be possible to associate a specific model term with a level of the original factor. `broom.helpers` will not add a reference term in such case.
+Other types of contrasts exist, like Helmert (`contr.helmert()`) or polynomial (`contr.poly()`). They are more complex as a modality will be coded with a combination of terms. Therefore, for such contrasts, it will not be possible to associate a specific model term with a level of the original factor. `broom.helpers` will not add a reference term in such a case.
 
 ```{r}
 model_4 <- glm(
@@ -273,9 +273,9 @@ model_4 |>
   print_table()
 ```
 
-### Pairwise contrasts of categorical variable
+### Pairwise contrasts of categorical variables
 
-Pairwise contrasts of categorical variables could be computed with `tidy_add_pairwise_contrasts()`.
+Pairwise contrasts of categorical variables can be computed with `tidy_add_pairwise_contrasts()`.
 
 ```{r}
 model_logit <- glm(response ~ age + trt + grade, trial, family = binomial)
@@ -315,23 +315,23 @@ td {vertical-align: top;}
 # nolint start
 tibble::tribble(
   ~Column, ~Function, ~Description,
-  "original_term", "`tidy_disambiguate_terms()`, `tidy_multgee()`, `tidy_zeroinfl()` or `tidy_identify_variables()`", "Original term before disambiguation. This columns is added only when disambiguation is needed (i.e. for mixed models). Also used for \"multgee\", \"zeroinfl\" and \"hurdle\" models. For instrumental variables in \"fixest\" models, the \"fit_\" prefix is removed, and the original terms is stored in this column.",
+  "original_term", "`tidy_disambiguate_terms()`, `tidy_multgee()`, `tidy_zeroinfl()` or `tidy_identify_variables()`", "Original term before disambiguation. This column is added only when disambiguation is needed (i.e. for mixed models). Also used for \"multgee\", \"zeroinfl\" and \"hurdle\" models. For instrumental variables in \"fixest\" models, the \"fit_\" prefix is removed, and the original term is stored in this column.",
   "variable", "`tidy_identify_variables()`", "String of variable names from the model. For categorical variables and polynomial terms defined with `stats::poly()`, terms belonging to the variable are identified.",
   "var_class", "`tidy_identify_variables()`", "Class of the variable.",
   "var_type", "`tidy_identify_variables()`", "One of \"intercept\", \"continuous\", \"dichotomous\", \"categorical\", \"interaction\", \"ran_pars\" or \"ran_vals\"",
   "var_nlevels", "`tidy_identify_variables()`", "Number of original levels for categorical variables",
-  "contrasts", "`tidy_add_contrasts()`", "Contrasts used for categorical variables.<br /><em>Require \"variable\" column. If needed, will automatically apply `tidy_identify_variables()`.</em>",
+  "contrasts", "`tidy_add_contrasts()`", "Contrasts used for categorical variables.<br /><em>Requires \"variable\" column. If needed, will automatically apply `tidy_identify_variables()`.</em>",
   "contrasts_type", "`tidy_add_contrasts()`", "Type of contrasts (\"treatment\", \"sum\", \"poly\", \"helmert\", \"sdif\", \"other\" or \"no.contrast\"). \"pairwise\ is used for pairwise contrasts computed with `tidy_add_pairwise_contrasts()`.",
-  "reference_row", "`tidy_add_reference_rows()`", "Logical indicating if a row is a reference row for categorical variables using a treatment or a sum contrast. Is equal to `NA` for variables who do not have a reference row.<br /><em>Require \"contrasts\" column. If needed, will automatically apply `tidy_add_contrasts()`.<br />`tidy_add_reference_rows()` will not populate the label of the reference term. It is therefore better to apply `tidy_add_term_labels()` after `tidy_add_reference_rows()` rather than before.</em>",
-  "var_label", "`tidy_add_variable_labels()`", "String of variable labels from the model. Columns labelled with the `labelled` package are retained. It is possible to pass a custom label for an interaction term with the `labels` argument. <br /><em>Require \"variable\" column. If needed, will automatically apply `tidy_identify_variables()`.",
-  "label", "`tidy_add_term_labels()`", "String of term labels based on (1) labels provided in `labels` argument if provided; (2) factor levels for categorical variables coded with treatment, SAS or sum contrasts; (3) variable labels when there is only one term per variable; and (4) term name otherwise.<br /><em>Require \"variable_label\" column. If needed, will automatically apply `tidy_add_variable_labels()`.<br />Require \"contrasts\" column. If needed, will automatically apply `tidy_add_contrasts()`.</em>",
-  "header_row", "`tidy_add_header_rows()`", "Logical indicating if a row is a header row for variables with several terms. Is equal to `NA` for variables who do not have an header row.</br><em>Require \"label\" column. If needed, will automatically apply `tidy_add_term_labels()`.<br />It is better to apply `tidy_add_header_rows()` after other `tidy_*` functions</em>",
+  "reference_row", "`tidy_add_reference_rows()`", "Logical indicating if a row is a reference row for categorical variables using a treatment or a sum contrast. Is equal to `NA` for variables that do not have a reference row.<br /><em>Requires \"contrasts\" column. If needed, will automatically apply `tidy_add_contrasts()`.<br />`tidy_add_reference_rows()` will not populate the label of the reference term. It is therefore better to apply `tidy_add_term_labels()` after `tidy_add_reference_rows()` rather than before.</em>",
+  "var_label", "`tidy_add_variable_labels()`", "String of variable labels from the model. Columns labelled with the `labelled` package are retained. It is possible to pass a custom label for an interaction term with the `labels` argument. <br /><em>Requires \"variable\" column. If needed, will automatically apply `tidy_identify_variables()`.",
+  "label", "`tidy_add_term_labels()`", "String of term labels based on (1) labels provided in the `labels` argument if provided; (2) factor levels for categorical variables coded with treatment, SAS or sum contrasts; (3) variable labels when there is only one term per variable; and (4) term name otherwise.<br /><em>Requires \"variable_label\" column. If needed, will automatically apply `tidy_add_variable_labels()`.<br />Requires \"contrasts\" column. If needed, will automatically apply `tidy_add_contrasts()`.</em>",
+  "header_row", "`tidy_add_header_rows()`", "Logical indicating if a row is a header row for variables with several terms. Is equal to `NA` for variables that do not have a header row.<br /><em>Requires \"label\" column. If needed, will automatically apply `tidy_add_term_labels()`.<br />It is better to apply `tidy_add_header_rows()` after other `tidy_*` functions</em>",
   "n_obs", "`tidy_add_n()`", "Number of observations",
   "n_ind", "`tidy_add_n()`", "Number of individuals (for Cox models)",
   "n_event", "`tidy_add_n()`", "Number of events (for binomial and multinomial logistic models, Poisson and Cox models)",
   "exposure", "`tidy_add_n()`", "Exposure time (for Poisson and Cox models)",
   "instrumental", "`tidy_identify_variables()`", "For \"fixest\" models, indicate if a variable was instrumental.",
-  "group_by", "`tidy_group_by()`", "Grouping variable (particularly for multinomial or multi-components models).",
+  "group_by", "`tidy_group_by()`", "Grouping variable (particularly for multinomial or multi-component models).",
 ) |>
   dplyr::arrange(Column, .locale = "en") |> 
   gt::gt() |>
@@ -350,7 +350,7 @@ Note: `tidy_add_estimate_to_reference_rows()` does not create an additional colu
 
 ## Additional attributes
 
-Below is a list of additional attributes that `broom.helpers` may attached to the results. The table includes the attribute name, the function that adds the attribute, and a short description.
+Below is a list of additional attributes that `broom.helpers` may attach to the results. The table includes the attribute name, the function that adds the attribute, and a short description.
 
 <style>
 td {vertical-align: top;}
@@ -370,7 +370,7 @@ tibble::tribble(
   "N_obs", "`tidy_add_n()`", "Total number of observations",
   "N_event", "`tidy_add_n()`", "Total number of events",
   "N_ind", "`tidy_add_n()`", "Total number of individuals (for Cox models)",
-  "Exposure", "`tidy_add_n()`", "Total of exposure time",
+  "Exposure", "`tidy_add_n()`", "Total exposure time",
   "component", "`tidy_zeroinfl()`", "`component` argument passed to `tidy_zeroinfl()`"
 ) |>
   dplyr::arrange(Attribute, .locale = "en") |>

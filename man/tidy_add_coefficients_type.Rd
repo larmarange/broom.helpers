@@ -15,7 +15,7 @@ tidy_add_coefficients_type(
 A tidy tibble as produced by \verb{tidy_*()} functions.}
 
 \item{exponentiate}{(\code{logical})\cr
-Whether or not to exponentiate the coefficient estimates. It should be
+Whether to exponentiate the coefficient estimates. It should be
 consistent with the original call to \code{\link[broom:tidy]{broom::tidy()}}.}
 
 \item{model}{(a model object, e.g. \code{glm})\cr

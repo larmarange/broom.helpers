@@ -1,6 +1,6 @@
 #' Add pairwise contrasts for categorical variables
 #'
-#' Computes pairwise contrasts with [emmeans::emmeans()] and add them to the
+#' Computes pairwise contrasts with [emmeans::emmeans()] and adds them to the
 #' results tibble. Works only with models supported by `emmeans`, see
 #' `vignette("models", package = "emmeans")`.
 #'
@@ -8,13 +8,13 @@
 #' If the `contrasts` column is not yet available in `x`,
 #' [tidy_add_contrasts()] will be automatically applied.
 #'
-#' For multi-components models, such as zero-inflated Poisson or beta
+#' For multi-component models, such as zero-inflated Poisson or beta
 #' regression, support of pairwise contrasts is still experimental.
 #'
 #' @param x (`data.frame`)\cr
 #' A tidy tibble as produced by `tidy_*()` functions.
-#' @param variables include ([`tidy-select`][dplyr::dplyr_tidy_select])\cr
-#' Variables for those pairwise contrasts should be added.
+#' @param variables ([`tidy-select`][dplyr::dplyr_tidy_select])\cr
+#' Variables for which pairwise contrasts should be added.
 #' Default is  [all_categorical()].
 #' @param keep_model_terms (`logical`)\cr
 #' Keep terms from the model?
@@ -25,8 +25,8 @@
 #' Optional adjustment method when computing contrasts,
 #' see [emmeans::contrast()] (if `NULL`, use `emmeans` default).
 #' @param conf.level (`numeric`)\cr
-#' Confidence level, by default use the value indicated
-#' previously in [tidy_and_attach()].
+#' Confidence level. By default, the value previously indicated
+#' in [tidy_and_attach()] is used.
 #' @param model (a model object, e.g. `glm`)\cr
 #' The corresponding model, if not attached to `x`.
 #' @inheritParams tidy_plus_plus
@@ -81,7 +81,7 @@ tidy_add_pairwise_contrasts <- function(
   }
 
   if (is.null(conf.level) || !is.numeric(conf.level)) {
-    cli::cli_abort("{.arg conf.level} is not provided. You need to pass it explicitely.")
+    cli::cli_abort("{.arg conf.level} is not provided. You need to pass it explicitly.")
   }
 
   if (!"contrasts" %in% names(x)) {

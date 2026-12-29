@@ -4,7 +4,7 @@
 #' @param model (a model object, e.g. `glm`)\cr
 #' A model object.
 #' @return
-#' A tibble with four columns:
+#' A tibble with five columns:
 #' * `term`: coefficients of the model
 #' * `variable`: the corresponding variable
 #' * `var_class`: class of the variable (cf. [stats::.MFclass()])

@@ -2,7 +2,7 @@
 #'
 #' For mixed models, the `term` column returned by `broom.mixed` may have
 #' duplicated values for random-effect parameters and random-effect values.
-#' In such case, the terms could be disambiguated be prefixing them with the
+#' In such a case, the terms could be disambiguated by prefixing them with the
 #' value of the `group` column. `tidy_disambiguate_terms()` will not change
 #' any term if there is no `group` column in `x`. The original term value
 #' is kept in a new column `original_term`.

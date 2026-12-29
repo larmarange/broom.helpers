@@ -2,7 +2,7 @@
 % Please edit documentation in R/tidy_add_reference_rows.R
 \name{tidy_add_reference_rows}
 \alias{tidy_add_reference_rows}
-\title{Add references rows for categorical variables}
+\title{Add reference rows for categorical variables}
 \usage{
 tidy_add_reference_rows(
   x,
@@ -16,21 +16,21 @@ tidy_add_reference_rows(
 A tidy tibble as produced by \verb{tidy_*()} functions.}
 
 \item{no_reference_row}{(\code{\link[dplyr:dplyr_tidy_select]{tidy-select}})\cr
-Variables for those no reference row should be added.
+Variables for which no reference row should be added.
 See also \code{\link[=all_categorical]{all_categorical()}} and \code{\link[=all_dichotomous]{all_dichotomous()}}.}
 
 \item{model}{(a model object, e.g. \code{glm})\cr
 The corresponding model, if not attached to \code{x}.}
 
 \item{quiet}{(\code{logical})\cr
-Whether \code{broom.helpers} should not return a message when requested output
+Whether to avoid returning a message when requested output
 cannot be generated. Default is \code{FALSE}.}
 }
 \description{
 For categorical variables with a treatment contrast
-(\code{\link[stats:contr.treatment]{stats::contr.treatment()}}), a SAS contrast (\code{\link[stats:contr.SAS]{stats::contr.SAS()}})
-a sum contrast (\code{\link[stats:contr.sum]{stats::contr.sum()}}), or successive differences contrast
-(\code{\link[MASS:contr.sdif]{MASS::contr.sdif()}}) add a reference row.
+(\code{\link[stats:contr.treatment]{stats::contr.treatment()}}), a SAS contrast (\code{\link[stats:contr.SAS]{stats::contr.SAS()}}),
+a sum contrast (\code{\link[stats:contr.sum]{stats::contr.sum()}}), or a successive differences contrast
+(\code{\link[MASS:contr.sdif]{MASS::contr.sdif()}}), a reference row will be added.
 }
 \details{
 The added \code{reference_row} column will be equal to:

@@ -2,7 +2,7 @@
 % Please edit documentation in R/tidy_add_estimate_to_reference_rows.R
 \name{tidy_add_estimate_to_reference_rows}
 \alias{tidy_add_estimate_to_reference_rows}
-\title{Add an estimate value to references rows for categorical variables}
+\title{Add an estimate value to reference rows for categorical variables}
 \usage{
 tidy_add_estimate_to_reference_rows(
   x,
@@ -17,18 +17,18 @@ tidy_add_estimate_to_reference_rows(
 A tidy tibble as produced by \verb{tidy_*()} functions.}
 
 \item{exponentiate}{(\code{logical})\cr
-Whether or not to exponentiate the coefficient estimates. It should be
+Whether to exponentiate the coefficient estimates. It should be
 consistent with the original call to \code{\link[broom:tidy]{broom::tidy()}}}
 
 \item{conf.level}{(\code{numeric})\cr
-Confidence level, by default use the value indicated
-previously in \code{\link[=tidy_and_attach]{tidy_and_attach()}}, used only for sum contrasts.}
+Confidence level. By default, the value previously indicated
+in \code{\link[=tidy_and_attach]{tidy_and_attach()}} is used. It is used only for sum contrasts.}
 
 \item{model}{(a model object, e.g. \code{glm})\cr
 The corresponding model, if not attached to \code{x}.}
 
 \item{quiet}{(\code{logical})\cr
-Whether \code{broom.helpers} should not return a message when requested output
+Whether to avoid returning a message when requested output
 cannot be generated. Default is \code{FALSE}.}
 }
 \description{
@@ -40,7 +40,7 @@ to the reference row.
 \details{
 For categorical variables with a sum contrast (\code{\link[stats:contr.sum]{stats::contr.sum()}}),
 the estimate value of the reference row will be equal to the sum of
-all other coefficients multiplied by \code{-1} (eventually exponentiated if
+all other coefficients multiplied by \code{-1} (exponentiated if
 \code{exponentiate = TRUE}), and obtained with \code{emmeans::emmeans()}.
 The \code{emmeans} package should therefore be installed.
 For sum contrasts, the model coefficient corresponds

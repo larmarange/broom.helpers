@@ -1,8 +1,8 @@
-#' Scoping a tidy tibble allowing to tidy select
+#' Scoping a tidy tibble to allow tidy selection
 #'
 #' This function uses the information from a model tidy tibble to generate
 #' a data frame exposing the different variables of the model,
-#' data frame that could be used for tidy selection. In addition, columns
+#' which could be used for tidy selection. In addition, columns
 #' `"var_type"`, `"var_class"` and `"contrasts_type"` are scoped and their
 #' values are added as attributes to the data frame.
 #' For example, if `var_type='continuous'` for variable `"age"`, then the

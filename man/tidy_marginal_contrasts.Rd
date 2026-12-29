@@ -34,10 +34,10 @@ alternatively, it could also be the string \code{"auto"} (default), \code{"cross
 \code{"no_interaction"}}
 
 \item{conf.int}{(\code{logical})\cr
-Whether or not to include a confidence interval in the tidied output.}
+Whether to include a confidence interval in the tidied output.}
 
 \item{conf.level}{(\code{numeric})\cr
-The confidence level to use for the confidence interval (between \code{0} ans \code{1}).}
+The confidence level to use for the confidence interval (between \code{0} and \code{1}).}
 
 \item{...}{Additional parameters passed to
 \code{marginaleffects::avg_comparisons()}.}
@@ -49,7 +49,7 @@ A model.}
 Should combinations of variables corresponding to interactions be returned?}
 
 \item{cross}{(\code{logical})\cr
-If \code{interaction} is \code{TRUE}, should "cross-contrasts" be
+If \code{interactions} is \code{TRUE}, should "cross-contrasts" be
 computed? (if \code{FALSE}, only the last term of an interaction is passed to
 \code{variable} and the other terms are passed to \code{by})}
 
@@ -76,7 +76,7 @@ Marginal contrasts are obtained by calling, for each variable or combination
 of variables, \code{marginaleffects::avg_comparisons()}.
 
 \code{tidy_marginal_contrasts()} will compute marginal contrasts for each
-variable or combination of variables, before stacking the results in a unique
+variable or combination of variables, before stacking the results in a single
 tibble. This is why \code{tidy_marginal_contrasts()} has a \code{variables_list}
 argument consisting of a list of specifications that will be passed
 sequentially to the \code{variables} and the \code{by} argument of
@@ -86,7 +86,7 @@ Considering a single categorical variable named \code{cat}, \code{tidy_marginal_
 will call \code{avg_comparisons(model, variables = list(cat = "reference"))}
 to obtain average marginal contrasts for this variable.
 
-Considering a single continuous variable named \code{cont}, \code{tidy_marginalcontrasts()}
+Considering a single continuous variable named \code{cont}, \code{tidy_marginal_contrasts()}
 will call \code{avg_comparisons(model, variables = list(cont = 1))}
 to obtain average marginal contrasts for an increase of one unit.
 
@@ -187,7 +187,7 @@ tidy_marginal_contrasts(mod3, newdata = "mean")
 \seealso{
 \code{marginaleffects::avg_comparisons()}, \code{tidy_avg_comparisons()}
 
-Other marginal_tieders:
+Other marginal_tidiers:
 \code{\link[=tidy_all_effects]{tidy_all_effects()}},
 \code{\link[=tidy_avg_comparisons]{tidy_avg_comparisons()}},
 \code{\link[=tidy_avg_slopes]{tidy_avg_slopes()}},
@@ -195,4 +195,4 @@ Other marginal_tieders:
 \code{\link[=tidy_marginal_predictions]{tidy_marginal_predictions()}},
 \code{\link[=tidy_margins]{tidy_margins()}}
 }
-\concept{marginal_tieders}
+\concept{marginal_tidiers}

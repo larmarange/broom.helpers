@@ -296,3 +296,28 @@ test_that("model_get_coefficients_type() works with lavaan::lavaan", {
   res <- mod |> model_get_coefficients_type()
   expect_equal(res, "generic")
 })
+
+test_that("model_get_coefficients_type() works with brmsfit models", {
+  # the brmsfit method only inspects the model family, so minimal
+  # brmsfit-like objects are enough to test the mapping
+  fake_brmsfit <- function(family, link) {
+    structure(
+      list(family = list(family = family, link = link)),
+      class = "brmsfit"
+    )
+  }
+
+  expect_equal(model_get_coefficients_type(fake_brmsfit("binomial", "logit")), "logistic")
+  expect_equal(model_get_coefficients_type(fake_brmsfit("binomial", "log")), "relative_risk")
+  expect_equal(model_get_coefficients_type(fake_brmsfit("binomial", "cloglog")), "prop_hazard")
+  expect_equal(model_get_coefficients_type(fake_brmsfit("bernoulli", "logit")), "logistic")
+  expect_equal(model_get_coefficients_type(fake_brmsfit("poisson", "log")), "poisson")
+  expect_equal(model_get_coefficients_type(fake_brmsfit("negbinomial", "log")), "poisson")
+  expect_equal(model_get_coefficients_type(fake_brmsfit("Gamma", "log")), "prop_hazard")
+  expect_equal(
+    model_get_coefficients_type(fake_brmsfit("dirichlet_multinomial", "logit")),
+    "logistic"
+  )
+  # unknown families fall back to "generic"
+  expect_equal(model_get_coefficients_type(fake_brmsfit("gaussian", "identity")), "generic")
+})

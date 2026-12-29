@@ -35,7 +35,7 @@ For successive differences contrasts, how should term
 levels be named? \code{"diff"} for \code{"B - A"} (default), \code{"ratio"} for \code{"B / A"}.}
 }
 \value{
-A tibble with ten columns:
+A tibble with eleven columns:
 \itemize{
 \item \code{variable}: variable
 \item \code{contrasts_type}: type of contrasts ("sum" or "treatment")
@@ -48,7 +48,7 @@ A tibble with ten columns:
 \item \code{var_nlevels}: number of levels in this variable
 \item \code{dichotomous}: logical indicating if the variable is dichotomous
 \item \code{label}: term label (by default equal to term level)
-The first nine columns can be used in \code{label_pattern}.
+The first ten columns can be used in \code{label_pattern}.
 }
 }
 \description{

@@ -35,7 +35,7 @@ The \code{x} tibble with, if relevant, an additional \code{group_by} column.
 Indicates that results should be grouped. By default
 (\code{group_by = auto_group_by()}), results will be grouped according to the
 \code{y.level} column (for multinomial models) or the \code{component} column
-(multi-components models) if any.
+(multi-component models) if any.
 }
 \examples{
 \dontshow{if (require("nnet")) withAutoprint(\{ # examplesIf}

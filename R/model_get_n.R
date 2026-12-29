@@ -10,7 +10,7 @@
 #' exposure time and the number of individuals.
 #'
 #' For competing risk regression models ([tidycmprsk::crr()]), `n_event` takes
-#' into account only the event of interest defined by `failcode.`
+#' into account only the event of interest defined by `failcode`.
 #'
 #' See [tidy_add_n()] for more details.
 #'
@@ -63,7 +63,6 @@
 #' )
 #' mod |> model_get_n()
 #'
-#' dont
 #' df <- survival::lung |> dplyr::mutate(sex = factor(sex))
 #' mod <- survival::coxph(survival::Surv(time, status) ~ ph.ecog + age + sex, data = df)
 #' mod |> model_get_n()

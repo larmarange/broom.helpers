@@ -1,4 +1,4 @@
-#' Add an estimate value to references rows for categorical variables
+#' Add an estimate value to reference rows for categorical variables
 #'
 #' For categorical variables with a treatment contrast
 #' ([stats::contr.treatment()]) or a SAS contrast ([stats::contr.SAS()]),
@@ -7,7 +7,7 @@
 #'
 #' For categorical variables with a sum contrast ([stats::contr.sum()]),
 #' the estimate value of the reference row will be equal to the sum of
-#' all other coefficients multiplied by `-1` (eventually exponentiated if
+#' all other coefficients multiplied by `-1` (exponentiated if
 #' `exponentiate = TRUE`), and obtained with `emmeans::emmeans()`.
 #' The `emmeans` package should therefore be installed.
 #' For sum contrasts, the model coefficient corresponds
@@ -24,11 +24,11 @@
 #' @param x (`data.frame`)\cr
 #' A tidy tibble as produced by `tidy_*()` functions.
 #' @param exponentiate (`logical`)\cr
-#' Whether or not to exponentiate the coefficient estimates. It should be
+#' Whether to exponentiate the coefficient estimates. It should be
 #' consistent with the original call to [broom::tidy()]
 #' @param conf.level (`numeric`)\cr
-#' Confidence level, by default use the value indicated
-#' previously in [tidy_and_attach()], used only for sum contrasts.
+#' Confidence level. By default, the value previously indicated
+#' in [tidy_and_attach()] is used. It is used only for sum contrasts.
 #' @param model (a model object, e.g. `glm`)\cr
 #' The corresponding model, if not attached to `x`.
 #' @inheritParams tidy_plus_plus
@@ -71,10 +71,10 @@ tidy_add_estimate_to_reference_rows <- function(
   quiet = FALSE
 ) {
   if (is.null(exponentiate) || !is.logical(exponentiate)) {
-    cli::cli_abort("{.arg exponentiate} is not provided. You need to pass it explicitely.")
+    cli::cli_abort("{.arg exponentiate} is not provided. You need to pass it explicitly.")
   }
   if (is.null(conf.level) || !is.numeric(conf.level)) {
-    cli::cli_abort("{.arg conf.level} is not provided. You need to pass it explicitely.")
+    cli::cli_abort("{.arg conf.level} is not provided. You need to pass it explicitly.")
   }
 
   if (is.null(model)) {
