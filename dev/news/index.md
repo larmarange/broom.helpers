@@ -169,9 +169,9 @@ CRAN release: 2024-08-28
 - `.select_to_varnames()`, `.formula_list_to_named_list()`,
   `.generic_selector()` and `.is_selector_scoped()` are now deprecated
   and will be removed in a future release: you may consider
-  [`cards::process_selectors()`](https://rdrr.io/pkg/cards/man/process_selectors.html)
+  [`cards::process_selectors()`](https://pharmaverse.github.io/cards/reference/process_selectors.html)
   and
-  [`cards::process_formula_selectors()`](https://rdrr.io/pkg/cards/man/process_selectors.html)
+  [`cards::process_formula_selectors()`](https://pharmaverse.github.io/cards/reference/process_selectors.html)
   as alternatives
   ([\#270](https://github.com/larmarange/broom.helpers/issues/270))
 

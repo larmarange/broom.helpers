@@ -506,8 +506,8 @@ behavior when no value is provided to `newdata`.
 avg_predictions(mod, variables = "trt", by = "trt", type = "response")
 #> 
 #>     trt Estimate Std. Error    z Pr(>|z|)    S 2.5 % 97.5 %
-#>  Drug A    0.282     0.0486 5.79   <0.001 27.1 0.186  0.377
-#>  Drug B    0.342     0.0493 6.93   <0.001 37.8 0.245  0.439
+#>  Drug A    0.283     0.0484 5.85   <0.001 27.6 0.188  0.378
+#>  Drug B    0.343     0.0490 7.01   <0.001 38.6 0.247  0.439
 #> 
 #> Type: response
 ```
@@ -525,8 +525,8 @@ predictions.
 avg_predictions(mod, variables = "trt", by = "trt")
 #> 
 #>     trt Estimate Std. Error    z Pr(>|z|)    S 2.5 % 97.5 %
-#>  Drug A    0.282     0.0486 5.79   <0.001 27.1 0.186  0.377
-#>  Drug B    0.342     0.0493 6.93   <0.001 37.8 0.245  0.439
+#>  Drug A    0.283     0.0484 5.85   <0.001 27.6 0.188  0.378
+#>  Drug B    0.343     0.0490 7.01   <0.001 38.6 0.247  0.439
 #> 
 #> Type: response
 b <- binomial()
@@ -614,17 +614,17 @@ with `newdata = "balanced"`.
 pred <- predictions(mod, newdata = "balanced")
 pred |> dplyr::as_tibble()
 #> # A tibble: 8 × 11
-#>   rowid estimate  p.value s.value conf.low conf.high   age marker stage trt   
-#>   <int>    <dbl>    <dbl>   <dbl>    <dbl>     <dbl> <int>  <dbl> <fct> <chr> 
-#> 1     1    0.353 0.116       3.11   0.205      0.537    47  0.919 T1    Drug A
-#> 2     2    0.419 0.394       1.34   0.254      0.604    47  0.919 T1    Drug B
-#> 3     3    0.195 0.000581   10.7    0.0971     0.352    47  0.919 T2    Drug A
-#> 4     4    0.242 0.00286     8.45   0.131      0.403    47  0.919 T2    Drug B
-#> 5     5    0.318 0.0747      3.74   0.168      0.519    47  0.919 T3    Drug A
-#> 6     6    0.382 0.244       2.04   0.215      0.582    47  0.919 T3    Drug B
-#> 7     7    0.265 0.0167      5.90   0.135      0.454    47  0.919 T4    Drug A
-#> 8     8    0.323 0.0696      3.84   0.176      0.515    47  0.919 T4    Drug B
-#> # ℹ 1 more variable: df <dbl>
+#>   rowid estimate  p.value s.value conf.low conf.high    df   age marker stage
+#>   <int>    <dbl>    <dbl>   <dbl>    <dbl>     <dbl> <dbl> <int>  <dbl> <fct>
+#> 1     1    0.353 0.116       3.11   0.205      0.537   Inf    47  0.919 T1   
+#> 2     2    0.419 0.394       1.34   0.254      0.604   Inf    47  0.919 T1   
+#> 3     3    0.195 0.000581   10.7    0.0971     0.352   Inf    47  0.919 T2   
+#> 4     4    0.242 0.00286     8.45   0.131      0.403   Inf    47  0.919 T2   
+#> 5     5    0.318 0.0747      3.74   0.168      0.519   Inf    47  0.919 T3   
+#> 6     6    0.382 0.244       2.04   0.215      0.582   Inf    47  0.919 T3   
+#> 7     7    0.265 0.0167      5.90   0.135      0.454   Inf    47  0.919 T4   
+#> 8     8    0.323 0.0696      3.84   0.176      0.515   Inf    47  0.919 T4   
+#> # ℹ 1 more variable: trt <chr>
 ```
 
 As we can see, `pred` contains 8 rows, one for each combination of `trt`
@@ -802,10 +802,10 @@ pred <- avg_predictions(mod, variables = "stage", by = "stage", type = "response
 pred
 #> 
 #>  stage Estimate Std. Error    z Pr(>|z|)    S 2.5 % 97.5 %
-#>     T1    0.387     0.0723 5.36   <0.001 23.5 0.246  0.529
-#>     T2    0.223     0.0579 3.85   <0.001 13.0 0.109  0.336
-#>     T3    0.352     0.0795 4.43   <0.001 16.7 0.196  0.508
-#>     T4    0.297     0.0709 4.19   <0.001 15.2 0.158  0.436
+#>     T1    0.389     0.0715 5.44   <0.001 24.2 0.249  0.529
+#>     T2    0.225     0.0577 3.91   <0.001 13.4 0.112  0.338
+#>     T3    0.354     0.0786 4.51   <0.001 17.2 0.200  0.508
+#>     T4    0.300     0.0706 4.25   <0.001 15.5 0.161  0.438
 #> 
 #> Type: response
 ```
@@ -816,7 +816,7 @@ the two adjusted predictions:
 ``` r
 
 pred$estimate[2] - pred$estimate[1]
-#> [1] -0.1648346
+#> [1] -0.1637819
 ```
 
 The
@@ -896,8 +896,8 @@ Let’s consider a continuous variable:
 
 avg_comparisons(mod, variables = "age")
 #> 
-#>  Estimate Std. Error  z Pr(>|z|)  S 2.5 % 97.5 %
-#>         0         NA NA       NA NA    NA     NA
+#>  Estimate Std. Error    z Pr(>|z|)   S  2.5 %  97.5 %
+#>   0.00399    0.00239 1.67   0.0954 3.4 -7e-04 0.00868
 #> 
 #> Term: age
 #> Type: response
@@ -916,8 +916,8 @@ difference for an increase of 10 years:
 
 avg_comparisons(mod, variables = list(age = 10))
 #> 
-#>  Estimate Std. Error  z Pr(>|z|)  S 2.5 % 97.5 %
-#>         0         NA NA       NA NA    NA     NA
+#>  Estimate Std. Error    z Pr(>|z|)   S   2.5 % 97.5 %
+#>    0.0412     0.0288 1.43    0.152 2.7 -0.0152 0.0976
 #> 
 #> Term: age
 #> Type: response
@@ -930,20 +930,20 @@ Contrasts for all individual predictors could be easily obtained:
 
 avg_comparisons(mod)
 #> 
-#>    Term        Contrast Estimate Std. Error      z Pr(>|z|)   S     2.5 %
-#>  age    +1               0.00136   0.000826  1.651   0.0987 3.3 -0.000255
-#>  marker +1               0.07525   0.042004  1.791   0.0732 3.8 -0.007078
-#>  stage  T2 - T1         -0.16517   0.093213 -1.772   0.0764 3.7 -0.347865
-#>  stage  T3 - T1         -0.03580   0.107722 -0.332   0.7396 0.4 -0.246928
-#>  stage  T4 - T1         -0.09064   0.101313 -0.895   0.3710 1.4 -0.289212
-#>  trt    Drug B - Drug A  0.06033   0.069547  0.868   0.3857 1.4 -0.075977
+#>    Term        Contrast Estimate Std. Error      z Pr(>|z|)   S    2.5 %
+#>  age    +1               0.00399    0.00239  1.667   0.0954 3.4 -0.00070
+#>  marker +1               0.07470    0.04150  1.800   0.0719 3.8 -0.00664
+#>  stage  T2 - T1         -0.16378    0.09252 -1.770   0.0767 3.7 -0.34511
+#>  stage  T3 - T1         -0.03509    0.10646 -0.330   0.7417 0.4 -0.24374
+#>  stage  T4 - T1         -0.08947    0.10037 -0.891   0.3727 1.4 -0.28620
+#>  trt    Drug B - Drug A  0.06006    0.06893  0.871   0.3836 1.4 -0.07504
 #>   97.5 %
-#>  0.00298
-#>  0.15758
-#>  0.01752
-#>  0.17533
-#>  0.10793
-#>  0.19664
+#>  0.00868
+#>  0.15604
+#>  0.01755
+#>  0.17356
+#>  0.10726
+#>  0.19517
 #> 
 #> Type: response
 ```
@@ -961,12 +961,12 @@ tidy_avg_comparisons(mod)
 #> # A tibble: 6 × 9
 #>   variable term  estimate std.error statistic p.value s.value conf.low conf.high
 #>   <chr>    <chr>    <dbl>     <dbl>     <dbl>   <dbl>   <dbl>    <dbl>     <dbl>
-#> 1 age      +1     0.00136  0.000826     1.65   0.0987   3.34  -2.55e-4   0.00298
-#> 2 marker   +1     0.0752   0.0420       1.79   0.0732   3.77  -7.08e-3   0.158  
-#> 3 stage    T2 -… -0.165    0.0932      -1.77   0.0764   3.71  -3.48e-1   0.0175 
-#> 4 stage    T3 -… -0.0358   0.108       -0.332  0.740    0.435 -2.47e-1   0.175  
-#> 5 stage    T4 -… -0.0906   0.101       -0.895  0.371    1.43  -2.89e-1   0.108  
-#> 6 trt      Drug…  0.0603   0.0695       0.868  0.386    1.37  -7.60e-2   0.197
+#> 1 age      +1     0.00399   0.00239     1.67   0.0954   3.39  -7.00e-4   0.00868
+#> 2 marker   +1     0.0747    0.0415      1.80   0.0719   3.80  -6.64e-3   0.156  
+#> 3 stage    T2 -… -0.164     0.0925     -1.77   0.0767   3.71  -3.45e-1   0.0175 
+#> 4 stage    T3 -… -0.0351    0.106      -0.330  0.742    0.431 -2.44e-1   0.174  
+#> 5 stage    T4 -… -0.0895    0.100      -0.891  0.373    1.42  -2.86e-1   0.107  
+#> 6 trt      Drug…  0.0601    0.0689      0.871  0.384    1.38  -7.50e-2   0.195
 ```
 
 This custom tidier is compatible with
@@ -1160,8 +1160,8 @@ avg_comparisons(
 )
 #> 
 #>     trt Estimate Std. Error     z Pr(>|z|)   S   2.5 % 97.5 %
-#>  Drug A   0.0474     0.0576 0.823   0.4104 1.3 -0.0655  0.160
-#>  Drug B   0.1012     0.0595 1.701   0.0889 3.5 -0.0154  0.218
+#>  Drug A   0.0472     0.0573 0.824   0.4101 1.3 -0.0651  0.159
+#>  Drug B   0.1004     0.0590 1.703   0.0887 3.5 -0.0152  0.216
 #> 
 #> Term: marker
 #> Type: response
@@ -1304,19 +1304,19 @@ averaged with
 avg_slopes(mod)
 #> 
 #>    Term        Contrast Estimate Std. Error      z Pr(>|z|)   S     2.5 %
-#>  age    dY/dX            0.00136   0.000825  1.652   0.0986 3.3 -0.000254
-#>  marker dY/dX            0.06627   0.038681  1.713   0.0867 3.5 -0.009547
-#>  stage  T2 - T1         -0.16495   0.093234 -1.769   0.0769 3.7 -0.347685
-#>  stage  T3 - T1         -0.03551   0.107731 -0.330   0.7417 0.4 -0.246655
-#>  stage  T4 - T1         -0.09037   0.101341 -0.892   0.3725 1.4 -0.289000
-#>  trt    Drug B - Drug A  0.06061   0.069557  0.871   0.3835 1.4 -0.075716
+#>  age    dY/dX            0.00397    0.00237  1.679   0.0932 3.4 -0.000666
+#>  marker dY/dX            0.07104    0.03817  1.861   0.0627 4.0 -0.003771
+#>  stage  T2 - T1         -0.16378    0.09252 -1.770   0.0767 3.7 -0.345109
+#>  stage  T3 - T1         -0.03509    0.10646 -0.330   0.7417 0.4 -0.243740
+#>  stage  T4 - T1         -0.08947    0.10037 -0.891   0.3727 1.4 -0.286204
+#>  trt    Drug B - Drug A  0.06006    0.06893  0.871   0.3836 1.4 -0.075043
 #>   97.5 %
-#>  0.00298
-#>  0.14208
-#>  0.01779
-#>  0.17564
-#>  0.10825
-#>  0.19694
+#>  0.00861
+#>  0.14586
+#>  0.01755
+#>  0.17356
+#>  0.10726
+#>  0.19517
 #> 
 #> Type: response
 ```
