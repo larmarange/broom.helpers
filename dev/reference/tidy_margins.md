@@ -18,13 +18,13 @@ tidy_margins(x, conf.int = TRUE, conf.level = 0.95, ...)
 - conf.int:
 
   (`logical`)  
-  Whether or not to include a confidence interval in the tidied output.
+  Whether to include a confidence interval in the tidied output.
 
 - conf.level:
 
   (`numeric`)  
   The confidence level to use for the confidence interval (between `0`
-  ans `1`).
+  and `1`).
 
 - ...:
 
@@ -50,7 +50,7 @@ a list of supported models.
 
 By default,
 [`margins::margins()`](https://rdrr.io/pkg/margins/man/margins.html)
-estimate average marginal effects (AME): an effect is computed for each
+estimates average marginal effects (AME): an effect is computed for each
 observed value in the original dataset before being averaged.
 
 For more information, see
@@ -68,7 +68,7 @@ are applied to all categorical variables. Interactions are also ignored.
 
 [`margins::margins()`](https://rdrr.io/pkg/margins/man/margins.html)
 
-Other marginal_tieders:
+Other marginal_tidiers:
 [`tidy_all_effects()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_all_effects.md),
 [`tidy_avg_comparisons()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_avg_comparisons.md),
 [`tidy_avg_slopes()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_avg_slopes.md),

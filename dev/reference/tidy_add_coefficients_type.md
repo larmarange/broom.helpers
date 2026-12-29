@@ -25,7 +25,7 @@ tidy_add_coefficients_type(
 - exponentiate:
 
   (`logical`)  
-  Whether or not to exponentiate the coefficient estimates. It should be
+  Whether to exponentiate the coefficient estimates. It should be
   consistent with the original call to
   [`broom::tidy()`](https://generics.r-lib.org/reference/tidy.html).
 

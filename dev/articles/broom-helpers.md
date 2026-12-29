@@ -1,7 +1,7 @@
 # Getting Started with broom.helpers
 
-The `broom.helpers` package offers a suite of functions that make easy
-to interact, add information, and manipulate tibbles created with
+The `broom.helpers` package offers a suite of functions that make it
+easy to interact, add information, and manipulate tibbles created with
 [`broom::tidy()`](https://generics.r-lib.org/reference/tidy.html) (and
 friends).
 
@@ -21,7 +21,7 @@ library(gtsummary)
 library(ggplot2)
 library(dplyr)
 
-# paged_table() was introduced only in rmarkdwon v1.2
+# paged_table() was introduced only in rmarkdown v1.2
 print_table <- function(tab) {
   if (packageVersion("rmarkdown") >= "1.2") {
     rmarkdown::paged_table(tab)
@@ -32,9 +32,9 @@ print_table <- function(tab) {
 ```
 
 Our model predicts tumor response using chemotherapy treatment and tumor
-grade. The data set we’re utilizing has already labelled the columns
-using the [labelled package](https://larmarange.github.io/labelled/).
-The column labels will be carried through to our figure and table.
+grade. The data set we’re using has columns that are already labelled
+with the [labelled package](https://larmarange.github.io/labelled/). The
+column labels will be carried through to our figure and table.
 
 ``` r
 
@@ -54,7 +54,7 @@ broom::tidy(model_logit)
 To create the figure, we’ll need to add some information to the tidy
 tibble, i.e. we’ll need to group the terms that belong to the same
 variable, add the reference row, etc. Parsing this information can be
-difficult, but the `broom.helper` package has made it simple.
+difficult, but the `broom.helpers` package has made it simple.
 
 ``` r
 
@@ -88,13 +88,13 @@ tidy_forest
 [`tidy_and_attach()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_attach_model.md)
 instead of
 [`broom::tidy()`](https://generics.r-lib.org/reference/tidy.html).
-`broom.helpers` functions needs a copy of the original model. To avoid
-passing the model at each step, the easier way is to attach the model as
-an attribute of the tibble with
+`broom.helpers` functions need a copy of the original model. To avoid
+passing the model at each step, the easiest way is to attach the model
+as an attribute of the tibble with
 [`tidy_attach_model()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_attach_model.md).
 [`tidy_and_attach()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_attach_model.md)
 is simply a shortcut of
-`model |> broom::tidy() |> tidy_and_attach(model)`.
+`model |> broom::tidy() |> tidy_attach_model(model)`.
 
 We now have a tibble with every piece of information we need to create
 our forest plot using `ggplot2`.
@@ -121,7 +121,7 @@ tidy_forest |>
 
 ![](broom-helpers_files/figure-html/unnamed-chunk-4-1.png)
 
-**Note::** for more advanced and nicely formatted plots of model
+**Note:** for more advanced and nicely formatted plots of model
 coefficients, look at
 [`ggstats::ggcoef_model()`](https://larmarange.github.io/ggstats/reference/ggcoef_model.html)
 and its [dedicated
@@ -161,7 +161,7 @@ tidy_table |>
   print_table()
 ```
 
-**Note::** for more advanced and nicely formatted tables of model
+**Note:** for more advanced and nicely formatted tables of model
 coefficients, look at
 [`gtsummary::tbl_regression()`](https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html)
 and its [dedicated
@@ -173,8 +173,8 @@ internally uses `broom.helpers`.
 
 There is also a handy wrapper, called
 [`tidy_plus_plus()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_plus_plus.md),
-for the most commonly used `tidy_*()` functions, and they can be
-executed with a single line of code:
+that executes the most commonly used `tidy_*()` functions in a single
+call:
 
 ``` r
 
@@ -232,7 +232,7 @@ model_poly |>
 
 You also have an option to relabel polynomial terms. Be aware that, by
 default, [`stats::poly()`](https://rdrr.io/r/stats/poly.html) generates
-orthogonal polynomials. Relabels are more appropriate with raw
+orthogonal polynomials. Relabelling is more appropriate with raw
 polynomials.
 
 ``` r
@@ -250,18 +250,18 @@ model_poly2 |>
   print_table()
 ```
 
-### Different type of contrasts
+### Different types of contrasts
 
-By default, categorical variables are coded with a treatment contrasts
+By default, categorical variables are coded with treatment contrasts
 (see
 [`stats::contr.treatment()`](https://rdrr.io/r/stats/contrast.html)).
 With such contrasts, model coefficients correspond to the effect of a
 modality compared with the reference modality (by default, the first
 one).
 [`tidy_add_reference_rows()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_add_reference_rows.md)
-allows to add a row for this reference modality and
+allows adding a row for this reference modality and
 [`tidy_add_estimate_to_reference_rows()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_add_estimate_to_reference_rows.md)
-will populate the estimate value of these references rows by 0 (or 1 if
+will populate the estimate value of these reference rows with 0 (or 1 if
 `exponentiate = TRUE`).
 [`tidy_add_term_labels()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_add_term_labels.md)
 is able to retrieve the label of the factor level associated with a
@@ -285,7 +285,7 @@ model_1 |>
 
 Using
 [`stats::contr.treatment()`](https://rdrr.io/r/stats/contrast.html), it
-is possible to defined alternative reference rows. It will be properly
+is possible to define alternative reference rows. It will be properly
 managed by `broom.helpers`.
 
 ``` r
@@ -311,15 +311,15 @@ model_2 |>
 
 You can also use sum contrasts
 (cf. [`stats::contr.sum()`](https://rdrr.io/r/stats/contrast.html)). In
-that case, each model coefficient corresponds to the difference of that
-modality with the grand mean. A variable with 4 modalities will be coded
-with 3 terms. However, a value could be computed (using
+that case, each model coefficient corresponds to the difference between
+that modality and the grand mean. A variable with 4 modalities will be
+coded with 3 terms. However, a value can be computed (using
 [`emmeans::emmeans()`](https://rvlenth.github.io/emmeans/reference/emmeans.html))
-for the last modality, corresponding to the difference of that modality
-with the grand mean and equal to sum of all other coefficients
-multiplied by -1. `broom.helpers` will identify categorical variables
-coded with sum contrasts and could retrieve an estimate value for the
-reference term.
+for the last modality, corresponding to the difference between that
+modality and the grand mean and equal to the sum of all other
+coefficients multiplied by -1. `broom.helpers` will identify categorical
+variables coded with sum contrasts and can retrieve an estimate value
+for the reference term.
 
 ``` r
 
@@ -348,7 +348,7 @@ polynomial ([`contr.poly()`](https://rdrr.io/r/stats/contrast.html)).
 They are more complex as a modality will be coded with a combination of
 terms. Therefore, for such contrasts, it will not be possible to
 associate a specific model term with a level of the original factor.
-`broom.helpers` will not add a reference term in such case.
+`broom.helpers` will not add a reference term in such a case.
 
 ``` r
 
@@ -371,9 +371,9 @@ model_4 |>
   print_table()
 ```
 
-### Pairwise contrasts of categorical variable
+### Pairwise contrasts of categorical variables
 
-Pairwise contrasts of categorical variables could be computed with
+Pairwise contrasts of categorical variables can be computed with
 [`tidy_add_pairwise_contrasts()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_add_pairwise_contrasts.md).
 
 ``` r
@@ -429,9 +429,9 @@ does not create an additional column; rather, it populates the
 
 ## Additional attributes
 
-Below is a list of additional attributes that `broom.helpers` may
-attached to the results. The table includes the attribute name, the
-function that adds the attribute, and a short description.
+Below is a list of additional attributes that `broom.helpers` may attach
+to the results. The table includes the attribute name, the function that
+adds the attribute, and a short description.
 
 | Attribute | Function | Description |
 |----|----|----|
@@ -440,7 +440,7 @@ function that adds the attribute, and a short description.
 | component | [`tidy_zeroinfl()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_zeroinfl.md) | `component` argument passed to [`tidy_zeroinfl()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_zeroinfl.md) |
 | conf.level | [`tidy_and_attach()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_attach_model.md) | Level of confidence used for confidence intervals |
 | exponentiate | [`tidy_and_attach()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_attach_model.md) | Indicates if estimates were exponentiated |
-| Exposure | [`tidy_add_n()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_add_n.md) | Total of exposure time |
+| Exposure | [`tidy_add_n()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_add_n.md) | Total exposure time |
 | N_event | [`tidy_add_n()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_add_n.md) | Total number of events |
 | N_ind | [`tidy_add_n()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_add_n.md) | Total number of individuals (for Cox models) |
 | N_obs | [`tidy_add_n()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_add_n.md) | Total number of observations |

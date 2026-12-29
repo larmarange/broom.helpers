@@ -91,12 +91,12 @@ alternatively, it could also be the string <code>"auto"</code> (default), <code>
 
 <dt id="arg-conf-int">conf.int<a class="anchor" aria-label="anchor" href="#arg-conf-int"></a></dt>
 <dd><p>(<code>logical</code>)<br>
-Whether or not to include a confidence interval in the tidied output.</p></dd>
+Whether to include a confidence interval in the tidied output.</p></dd>
 
 
 <dt id="arg-conf-level">conf.level<a class="anchor" aria-label="anchor" href="#arg-conf-level"></a></dt>
 <dd><p>(<code>numeric</code>)<br>
-The confidence level to use for the confidence interval (between <code>0</code> ans <code>1</code>).</p></dd>
+The confidence level to use for the confidence interval (between <code>0</code> and <code>1</code>).</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -116,7 +116,7 @@ Should combinations of variables corresponding to interactions be returned?</p><
 
 <dt id="arg-cross">cross<a class="anchor" aria-label="anchor" href="#arg-cross"></a></dt>
 <dd><p>(<code>logical</code>)<br>
-If <code>interaction</code> is <code>TRUE</code>, should "cross-contrasts" be
+If <code>interactions</code> is <code>TRUE</code>, should "cross-contrasts" be
 computed? (if <code>FALSE</code>, only the last term of an interaction is passed to
 <code>variable</code> and the other terms are passed to <code>by</code>)</p></dd>
 
@@ -146,7 +146,7 @@ Default <code>by</code> value for continuous variables.</p></dd>
     <p>Marginal contrasts are obtained by calling, for each variable or combination
 of variables, <code><a href="https://rdrr.io/pkg/marginaleffects/man/comparisons.html" class="external-link">marginaleffects::avg_comparisons()</a></code>.</p>
 <p><code>tidy_marginal_contrasts()</code> will compute marginal contrasts for each
-variable or combination of variables, before stacking the results in a unique
+variable or combination of variables, before stacking the results in a single
 tibble. This is why <code>tidy_marginal_contrasts()</code> has a <code>variables_list</code>
 argument consisting of a list of specifications that will be passed
 sequentially to the <code>variables</code> and the <code>by</code> argument of
@@ -154,7 +154,7 @@ sequentially to the <code>variables</code> and the <code>by</code> argument of
 <p>Considering a single categorical variable named <code>cat</code>, <code>tidy_marginal_contrasts()</code>
 will call <code>avg_comparisons(model, variables = list(cat = "reference"))</code>
 to obtain average marginal contrasts for this variable.</p>
-<p>Considering a single continuous variable named <code>cont</code>, <code>tidy_marginalcontrasts()</code>
+<p>Considering a single continuous variable named <code>cont</code>, <code>tidy_marginal_contrasts()</code>
 will call <code>avg_comparisons(model, variables = list(cont = 1))</code>
 to obtain average marginal contrasts for an increase of one unit.</p>
 <p>For a combination of variables, there are several possibilities. You could
@@ -184,7 +184,7 @@ see the help file of <code><a href="https://rdrr.io/pkg/marginaleffects/man/comp
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="https://rdrr.io/pkg/marginaleffects/man/comparisons.html" class="external-link">marginaleffects::avg_comparisons()</a></code>, <code><a href="tidy_avg_comparisons.html">tidy_avg_comparisons()</a></code></p>
-<p>Other marginal_tieders:
+<p>Other marginal_tidiers:
 <code><a href="tidy_all_effects.html">tidy_all_effects()</a></code>,
 <code><a href="tidy_avg_comparisons.html">tidy_avg_comparisons()</a></code>,
 <code><a href="tidy_avg_slopes.html">tidy_avg_slopes()</a></code>,

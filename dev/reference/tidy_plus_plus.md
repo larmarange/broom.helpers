@@ -1,4 +1,4 @@
-# Tidy a model and compute additional informations
+# Tidy a model and compute additional information
 
 This function will apply sequentially:
 
@@ -102,9 +102,9 @@ tidy_plus_plus(
 - exponentiate:
 
   (`logical`)  
-  Whether or not to exponentiate the coefficient estimates. This is
-  typical for logistic, Poisson and Cox models, but a bad idea if there
-  is no log or logit link; defaults to `FALSE`.
+  Whether to exponentiate the coefficient estimates. This is typical for
+  logistic, Poisson and Cox models, but a bad idea if there is no log or
+  logit link; defaults to `FALSE`.
 
 - model_matrix_attr:
 
@@ -167,7 +167,7 @@ tidy_plus_plus(
 - no_reference_row:
 
   ([`tidy-select`](https://dplyr.tidyverse.org/reference/dplyr_tidy_select.html))  
-  Variables for those no reference row should be added, when
+  Variables for which no reference row should be added, when
   `add_reference_rows = TRUE`.
 
 - add_pairwise_contrasts:
@@ -179,7 +179,7 @@ tidy_plus_plus(
 - pairwise_variables:
 
   ([`tidy-select`](https://dplyr.tidyverse.org/reference/dplyr_tidy_select.html))  
-  Variables to add pairwise contrasts.
+  Variables for which pairwise contrasts should be added.
 
 - keep_model_terms:
 
@@ -204,7 +204,7 @@ tidy_plus_plus(
 - emmeans_args:
 
   (`list`)  
-  List of additional parameter to pass to
+  List of additional parameters to pass to
   [`emmeans::emmeans()`](https://rvlenth.github.io/emmeans/reference/emmeans.html)
   when computing pairwise contrasts.
 
@@ -272,8 +272,8 @@ tidy_plus_plus(
 - quiet:
 
   (`logical`)  
-  Whether `broom.helpers` should not return a message when requested
-  output cannot be generated. Default is `FALSE`.
+  Whether to avoid returning a message when requested output cannot be
+  generated. Default is `FALSE`.
 
 - strict:
 
@@ -283,12 +283,12 @@ tidy_plus_plus(
 
 - ...:
 
-  other arguments passed to `tidy_fun()`
+  Other arguments passed to `tidy_fun()`.
 
 ## Note
 
 `tidy_post_fun` is applied to the result at the end of
-`tidy_plus_plus()` and receive only one argument (the result of
+`tidy_plus_plus()` and receives only one argument (the result of
 `tidy_plus_plus()`). However, if needed, the model is still attached to
 the tibble as an attribute, even if `keep_model = FALSE`. Therefore, it
 is possible to use

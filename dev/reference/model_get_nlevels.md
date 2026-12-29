@@ -23,7 +23,7 @@ model_get_nlevels(model)
 
 ## Value
 
-a tibble with two columns: `"variable"` and `"var_nlevels"`
+A tibble with two columns: `"variable"` and `"var_nlevels"`
 
 ## See also
 

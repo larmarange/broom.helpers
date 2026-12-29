@@ -48,13 +48,13 @@ variables_to_contrast(
 - conf.int:
 
   (`logical`)  
-  Whether or not to include a confidence interval in the tidied output.
+  Whether to include a confidence interval in the tidied output.
 
 - conf.level:
 
   (`numeric`)  
   The confidence level to use for the confidence interval (between `0`
-  ans `1`).
+  and `1`).
 
 - ...:
 
@@ -75,7 +75,7 @@ variables_to_contrast(
 - cross:
 
   (`logical`)  
-  If `interaction` is `TRUE`, should "cross-contrasts" be computed? (if
+  If `interactions` is `TRUE`, should "cross-contrasts" be computed? (if
   `FALSE`, only the last term of an interaction is passed to `variable`
   and the other terms are passed to `by`)
 
@@ -107,7 +107,7 @@ combination of variables,
 
 `tidy_marginal_contrasts()` will compute marginal contrasts for each
 variable or combination of variables, before stacking the results in a
-unique tibble. This is why `tidy_marginal_contrasts()` has a
+single tibble. This is why `tidy_marginal_contrasts()` has a
 `variables_list` argument consisting of a list of specifications that
 will be passed sequentially to the `variables` and the `by` argument of
 [`marginaleffects::avg_comparisons()`](https://rdrr.io/pkg/marginaleffects/man/comparisons.html).
@@ -118,7 +118,7 @@ Considering a single categorical variable named `cat`,
 average marginal contrasts for this variable.
 
 Considering a single continuous variable named `cont`,
-`tidy_marginalcontrasts()` will call
+`tidy_marginal_contrasts()` will call
 `avg_comparisons(model, variables = list(cont = 1))` to obtain average
 marginal contrasts for an increase of one unit.
 
@@ -160,7 +160,7 @@ For more information, see
 [`marginaleffects::avg_comparisons()`](https://rdrr.io/pkg/marginaleffects/man/comparisons.html),
 [`tidy_avg_comparisons()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_avg_comparisons.md)
 
-Other marginal_tieders:
+Other marginal_tidiers:
 [`tidy_all_effects()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_all_effects.md),
 [`tidy_avg_comparisons()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_avg_comparisons.md),
 [`tidy_avg_slopes()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_avg_slopes.md),

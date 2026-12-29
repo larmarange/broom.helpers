@@ -22,7 +22,7 @@ seq_range(x, length.out = 25)
 
 ## Value
 
-a numeric vector
+A numeric vector
 
 ## Details
 

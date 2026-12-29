@@ -4,7 +4,7 @@ The structure of the object returned by
 [`stats::model.frame()`](https://rdrr.io/r/stats/model.frame.html) could
 slightly differ for certain types of models. `model_get_model_frame()`
 will always return an object with the same data structure or `NULL` if
-it is not possible to compute model frame from `model`.
+it is not possible to compute the model frame from `model`.
 
 ## Usage
 

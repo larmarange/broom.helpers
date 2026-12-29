@@ -52,7 +52,7 @@ model_list_terms_levels(
 
 ## Value
 
-A tibble with ten columns:
+A tibble with eleven columns:
 
 - `variable`: variable
 
@@ -75,7 +75,7 @@ A tibble with ten columns:
 
 - `dichotomous`: logical indicating if the variable is dichotomous
 
-- `label`: term label (by default equal to term level) The first nine
+- `label`: term label (by default equal to term level) The first ten
   columns can be used in `label_pattern`.
 
 ## See also

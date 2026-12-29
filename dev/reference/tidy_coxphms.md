@@ -7,8 +7,8 @@ generated with
 names will be updated to be consistent with generic models. The original
 term names are preserved in an `"original_term"` column. An additional
 column `"state"` will be added to provide status detail (i.e. the right
-part of original terms) and a column `"y.level"` will be populated by
-using values stored in `x$states`.
+part of the original terms) and a column `"y.level"` will be populated
+by using values stored in `x$states`.
 
 ## Usage
 
@@ -28,13 +28,13 @@ tidy_coxphms(x, conf.int = TRUE, conf.level = 0.95, ...)
 - conf.int:
 
   (`logical`)  
-  Whether or not to include a confidence interval in the tidied output.
+  Whether to include a confidence interval in the tidied output.
 
 - conf.level:
 
   (`numeric`)  
   The confidence level to use for the confidence interval (between `0`
-  ans `1`).
+  and `1`).
 
 - ...:
 

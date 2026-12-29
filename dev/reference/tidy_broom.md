@@ -1,8 +1,8 @@
-# Tidy with `broom::tidy()` and checks that all arguments are used
+# Tidy with `broom::tidy()` and check that all arguments are used
 
 Tidy with
 [`broom::tidy()`](https://generics.r-lib.org/reference/tidy.html) and
-checks that all arguments are used
+check that all arguments are used
 
 ## Usage
 

@@ -1,6 +1,6 @@
-# Get pairwise comparison of the levels of a categorical variable
+# Get pairwise comparisons of the levels of a categorical variable
 
-It is computed with
+They are computed with
 [`emmeans::emmeans()`](https://rvlenth.github.io/emmeans/reference/emmeans.html).
 
 ## Usage
@@ -26,7 +26,7 @@ model_get_pairwise_contrasts(
 - variables:
 
   ([`tidy-select`](https://dplyr.tidyverse.org/reference/dplyr_tidy_select.html))  
-  Variables to add pairwise contrasts.
+  Variables for which pairwise contrasts should be added.
 
 - pairwise_reverse:
 
@@ -37,7 +37,7 @@ model_get_pairwise_contrasts(
 
 - contrasts_adjust:
 
-  optional adjustment method when computing contrasts, see
+  Optional adjustment method when computing contrasts, see
   [`emmeans::contrast()`](https://rvlenth.github.io/emmeans/reference/contrast.html)
   (if `NULL`, use `emmeans` default)
 
@@ -48,8 +48,8 @@ model_get_pairwise_contrasts(
 
 - emmeans_args:
 
-  (`logical`)  
-  List of additional parameter to pass to
+  (`list`)  
+  List of additional parameters to pass to
   [`emmeans::emmeans()`](https://rvlenth.github.io/emmeans/reference/emmeans.html)
   when computing pairwise contrasts.
 

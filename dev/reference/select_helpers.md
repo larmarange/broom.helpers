@@ -14,8 +14,8 @@ selecting columns of data frames (and other items as well).
 
 - `all_intercepts()` selects intercept terms from a regression model
 
-- `all_contrasts()` selects variables in regression model based on their
-  type of contrast
+- `all_contrasts()` selects variables in a regression model based on
+  their type of contrast
 
 - `all_ran_pars()` and `all_ran_vals()` for random-effect parameters and
   values from a mixed model (see
@@ -49,7 +49,7 @@ all_contrasts(
 
   (`logical`)  
   Whether to include continuous2 variables, default is `TRUE`. For
-  compatibility with `{gtsummary}`), see
+  compatibility with `{gtsummary}`, see
   [`gtsummary::all_continuous2()`](https://www.danieldsjoberg.com/gtsummary/reference/select_helpers.html).
 
 - dichotomous:

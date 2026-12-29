@@ -27,7 +27,7 @@ For continuous variables, it corresponds to all valid observations
 contributing to the model.
 
 For categorical variables coded with treatment or sum contrasts, each
-model term could be associated to only one level of the original
+model term could be associated with only one level of the original
 categorical variable. Therefore, `n_obs` will correspond to the number
 of observations associated with that level. `n_obs` will also be
 computed for reference rows. For polynomial contrasts (defined with
@@ -47,7 +47,7 @@ interaction will be considered to compute `n_obs`.
 For binomial logistic models, `tidy_add_n()` will also return the
 corresponding number of events (`n_event`) for each term, taking into
 account any defined weights. Observed proportions could be obtained as
-`n_obs / n_event`.
+`n_event / n_obs`.
 
 Similarly, a number of events will be computed for multinomial logistic
 models
@@ -57,7 +57,7 @@ observations equal to that outcome level.
 
 For Poisson models, `n_event` will be equal to the number of counts per
 term. In addition, a third column `exposure` will be computed. If no
-offset is defined, exposure is assumed to be equal to 1 (eventually
+offset is defined, exposure is assumed to be equal to 1 (possibly
 multiplied by weights) per observation. If an offset is defined,
 `exposure` will be equal to the (weighted) sum of the exponential of the
 offset (as a reminder, to model the effect of `x` on the ratio `y / z`,
@@ -73,17 +73,17 @@ could be different from the number of individuals `n_ind`.
 `tidy_add_n()` will also compute a (weighted) number of events
 (`n_event`) according to the definition of the
 [`survival::Surv()`](https://rdrr.io/pkg/survival/man/Surv.html) object.
-Exposure time is also returned in `exposure` column. It is equal to the
-(weighted) sum of the time variable if only one variable time is passed
-to [`survival::Surv()`](https://rdrr.io/pkg/survival/man/Surv.html), and
-to the (weighted) sum of `time2 - time` if two time variables are
-defined in
-[`survival::Surv()`](https://rdrr.io/pkg/survival/man/Surv.html).
+Exposure time is also returned in the `exposure` column. It is equal to
+the (weighted) sum of the time variable if only one time variable is
+passed to
+[`survival::Surv()`](https://rdrr.io/pkg/survival/man/Surv.html), and to
+the (weighted) sum of `time2 - time` if two time variables are defined
+in [`survival::Surv()`](https://rdrr.io/pkg/survival/man/Surv.html).
 
 For competing risk regression models
 ([`tidycmprsk::crr()`](https://mskcc-epi-bio.github.io/tidycmprsk/reference/crr.html)),
 `n_event` takes into account only the event of interest defined by
-`failcode.`
+`failcode`.
 
 The (weighted) total number of observations (`N_obs`), of individuals
 (`N_ind`), of events (`N_event`) and of exposure time (`Exposure`) are
@@ -286,30 +286,29 @@ glm(
 #> Warning: glm.fit: fitted probabilities numerically 0 or 1 occurred
 #> Warning: glm.fit: fitted probabilities numerically 0 or 1 occurred
 #> Warning: glm.fit: fitted probabilities numerically 0 or 1 occurred
-#> Warning: collapsing to unique 'x' values
 #> # A tibble: 20 × 9
 #>    term    n_obs n_event estimate std.error statistic p.value conf.low conf.high
 #>    <chr>   <dbl>   <dbl>    <dbl>     <dbl>     <dbl>   <dbl>    <dbl>     <dbl>
-#>  1 (Inter…  2201     711  1.03e+1  294.       3.52e-2  0.972  -11.4       NA    
-#>  2 Class1    285     118  3.33e-1  440.       7.57e-4  0.999  -13.3      125.   
-#>  3 Class2    706     178 -5.62e+0  147.      -3.83e-2  0.969   NA          5.23 
-#>  4 Class3    885     212  8.48e-2    0.0354   2.40e+0  0.0166   0.0167     0.156
-#>  5 AgeAdu…   425     316 -8.56e+0  294.      -2.92e-2  0.977   NA         29.5  
-#>  6 AgeChi…    45      28 -7.90e-3  461.      -1.71e-5  1.000   -7.05       6.14 
-#>  7 AgeAdu…  1667     338 -1.18e+1  294.      -4.03e-2  0.968   NA          9.82 
-#>  8 AgeChi…    64      29 NA         NA       NA       NA       NA         NA    
-#>  9 Class1…    93      80 -1.20e+0  440.      -2.73e-3  0.998  -13.1        9.59 
-#> 10 Class2…   165      76  4.67e+0  147.       3.18e-2  0.975  -11.8       NA    
-#> 11 Class3…    23      20 -4.50e-2    0.167   -2.70e-1  0.787   -0.343      0.333
-#> 12 Class1…    13      13  5.60e-1  692.       8.10e-4  0.999  -14.8       15.9  
-#> 13 Class2…    31      14  4.02e-1  231.       1.74e-3  0.999   -3.32       5.93 
-#> 14 Class3…     0       0 NA         NA       NA       NA       NA         NA    
-#> 15 Class1…   168      14 -1.17e+0  440.      -2.65e-3  0.998   -8.54       6.24 
-#> 16 Class2…   462      75  5.59e+0  147.       3.81e-2  0.970   -3.13      NA    
-#> 17 Class3…   862     192 NA         NA       NA       NA       NA         NA    
-#> 18 Class1…    11      11 NA         NA       NA       NA       NA         NA    
-#> 19 Class2…    48      13 NA         NA       NA       NA       NA         NA    
-#> 20 Class3…     0       0 NA         NA       NA       NA       NA         NA    
+#>  1 (Inter…  2201     711  1.03e+1  294.       3.52e-2  0.972  -1.14e+1    NA    
+#>  2 Class1    285     118  3.33e-1  440.       7.57e-4  0.999  -8.08e+0     9.09 
+#>  3 Class2    706     178 -5.62e+0  147.      -3.83e-2  0.969  NA           5.22 
+#>  4 Class3    885     212  8.48e-2    0.0354   2.40e+0  0.0166  1.67e-2     0.156
+#>  5 AgeAdu…   425     316 -8.56e+0  294.      -2.92e-2  0.977  NA          30.8  
+#>  6 AgeChi…    45      28 -7.90e-3  461.      -1.71e-5  1.000  -7.60e+0     6.41 
+#>  7 AgeAdu…  1667     338 -1.18e+1  294.      -4.03e-2  0.968  NA           9.86 
+#>  8 AgeChi…    64      29 NA         NA       NA       NA      NA          NA    
+#>  9 Class1…    93      80 -1.20e+0  440.      -2.73e-3  0.998  -1.58e+2     5.74 
+#> 10 Class2…   165      76  4.67e+0  147.       3.18e-2  0.975  -1.93e+0    51.2  
+#> 11 Class3…    23      20 -4.50e-2    0.167   -2.70e-1  0.787  -3.43e-1     0.333
+#> 12 Class1…    13      13  5.60e-1  692.       8.10e-4  0.999  -6.77e+0     9.32 
+#> 13 Class2…    31      14  4.02e-1  231.       1.74e-3  0.999  -1.34e+0     2.89 
+#> 14 Class3…     0       0 NA         NA       NA       NA      NA          NA    
+#> 15 Class1…   168      14 -1.17e+0  440.      -2.65e-3  0.998  -1.10e+1     9.91 
+#> 16 Class2…   462      75  5.59e+0  147.       3.81e-2  0.970  -9.43e+0    NA    
+#> 17 Class3…   862     192 NA         NA       NA       NA      NA          NA    
+#> 18 Class1…    11      11 NA         NA       NA       NA      NA          NA    
+#> 19 Class2…    48      13 NA         NA       NA       NA      NA          NA    
+#> 20 Class3…     0       0 NA         NA       NA       NA      NA          NA    
 
 glm(response ~ age + grade * trt, gtsummary::trial, family = poisson) |>
   tidy_and_attach() |>

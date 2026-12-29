@@ -44,7 +44,7 @@ model_identify_variables(model)
 
 ## Value
 
-A tibble with four columns:
+A tibble with five columns:
 
 - `term`: coefficients of the model
 

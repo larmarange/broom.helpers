@@ -67,12 +67,12 @@ A model to be tidied.</p></dd>
 
 <dt id="arg-conf-int">conf.int<a class="anchor" aria-label="anchor" href="#arg-conf-int"></a></dt>
 <dd><p>(<code>logical</code>)<br>
-Whether or not to include a confidence interval in the tidied output.</p></dd>
+Whether to include a confidence interval in the tidied output.</p></dd>
 
 
 <dt id="arg-conf-level">conf.level<a class="anchor" aria-label="anchor" href="#arg-conf-level"></a></dt>
 <dd><p>(<code>numeric</code>)<br>
-The confidence level to use for the confidence interval (between <code>0</code> ans <code>1</code>).</p></dd>
+The confidence level to use for the confidence interval (between <code>0</code> and <code>1</code>).</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -82,7 +82,7 @@ The confidence level to use for the confidence interval (between <code>0</code> 
 </dl></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>By default, <code><a href="https://rdrr.io/pkg/marginaleffects/man/comparisons.html" class="external-link">marginaleffects::avg_comparisons()</a></code> estimate average marginal
+    <p>By default, <code><a href="https://rdrr.io/pkg/marginaleffects/man/comparisons.html" class="external-link">marginaleffects::avg_comparisons()</a></code> estimates average marginal
 contrasts: a contrast is computed for each observed value in the original
 dataset (counterfactual approach) before being averaged.
 Marginal Contrasts at the Mean could be computed by specifying
@@ -95,7 +95,7 @@ For more information, see <code>vignette("marginal_tidiers", "broom.helpers")</c
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="https://rdrr.io/pkg/marginaleffects/man/comparisons.html" class="external-link">marginaleffects::avg_comparisons()</a></code></p>
-<p>Other marginal_tieders:
+<p>Other marginal_tidiers:
 <code><a href="tidy_all_effects.html">tidy_all_effects()</a></code>,
 <code><a href="tidy_avg_slopes.html">tidy_avg_slopes()</a></code>,
 <code><a href="tidy_ggpredict.html">tidy_ggpredict()</a></code>,
@@ -151,7 +151,7 @@ For more information, see <code>vignette("marginal_tidiers", "broom.helpers")</c
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> Species     virginica …    1.91      0.373      5.12 3.02<span style="color: #949494;">e</span><span style="color: #BB0000;">- 7</span>    21.7    1.18 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 1 more variable: conf.high &lt;dbl&gt;</span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Custumizing the type of contrasts</span></span></span>
+<span class="r-in"><span><span class="co"># Customizing the type of contrasts</span></span></span>
 <span class="r-in"><span><span class="fu">tidy_avg_comparisons</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="va">mod2</span>,</span></span>
 <span class="r-in"><span>  variables <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>Petal.Width <span class="op">=</span> <span class="fl">2</span>, Species <span class="op">=</span> <span class="st">"pairwise"</span><span class="op">)</span></span></span>

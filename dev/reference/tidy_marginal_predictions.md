@@ -47,13 +47,13 @@ plot_marginal_predictions(x, variables_list = "auto", conf.level = 0.95, ...)
 - conf.int:
 
   (`logical`)  
-  Whether or not to include a confidence interval in the tidied output.
+  Whether to include a confidence interval in the tidied output.
 
 - conf.level:
 
   (`numeric`)  
   The confidence level to use for the confidence interval (between `0`
-  ans `1`).
+  and `1`).
 
 - ...:
 
@@ -109,7 +109,7 @@ assumptions are possible, see the help file of
 
 `tidy_marginal_predictions()` will compute marginal predictions for each
 variable or combination of variables, before stacking the results in a
-unique tibble. This is why `tidy_marginal_predictions()` has a
+single tibble. This is why `tidy_marginal_predictions()` has a
 `variables_list` argument consisting of a list of specifications that
 will be passed sequentially to the `variables` argument of
 [`marginaleffects::avg_predictions()`](https://rdrr.io/pkg/marginaleffects/man/predictions.html).
@@ -120,7 +120,7 @@ By default, all unique values are retained for categorical variables and
 `fivenum` (i.e. Tukey's five numbers, minimum, quartiles and maximum)
 for continuous variables. When `interactions = FALSE`,
 `variables_to_predict()` will return a list of all individual variables
-used in the model. If `interactions = FALSE`, it will search for higher
+used in the model. If `interactions = TRUE`, it will search for higher
 order combinations of variables (see
 [`model_list_higher_order_variables()`](https://larmarange.github.io/broom.helpers/dev/reference/model_list_higher_order_variables.md)).
 
@@ -142,7 +142,7 @@ For more information, see
 
 [`marginaleffects::avg_predictions()`](https://rdrr.io/pkg/marginaleffects/man/predictions.html)
 
-Other marginal_tieders:
+Other marginal_tidiers:
 [`tidy_all_effects()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_all_effects.md),
 [`tidy_avg_comparisons()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_avg_comparisons.md),
 [`tidy_avg_slopes()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_avg_slopes.md),

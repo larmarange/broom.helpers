@@ -23,13 +23,13 @@ tidy_avg_comparisons(x, conf.int = TRUE, conf.level = 0.95, ...)
 - conf.int:
 
   (`logical`)  
-  Whether or not to include a confidence interval in the tidied output.
+  Whether to include a confidence interval in the tidied output.
 
 - conf.level:
 
   (`numeric`)  
   The confidence level to use for the confidence interval (between `0`
-  ans `1`).
+  and `1`).
 
 - ...:
 
@@ -40,7 +40,7 @@ tidy_avg_comparisons(x, conf.int = TRUE, conf.level = 0.95, ...)
 
 By default,
 [`marginaleffects::avg_comparisons()`](https://rdrr.io/pkg/marginaleffects/man/comparisons.html)
-estimate average marginal contrasts: a contrast is computed for each
+estimates average marginal contrasts: a contrast is computed for each
 observed value in the original dataset (counterfactual approach) before
 being averaged. Marginal Contrasts at the Mean could be computed by
 specifying `newdata = "mean"`. The `variables` argument can be used to
@@ -57,7 +57,7 @@ for taking into account interactions. For more information, see
 
 [`marginaleffects::avg_comparisons()`](https://rdrr.io/pkg/marginaleffects/man/comparisons.html)
 
-Other marginal_tieders:
+Other marginal_tidiers:
 [`tidy_all_effects()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_all_effects.md),
 [`tidy_avg_slopes()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_avg_slopes.md),
 [`tidy_ggpredict()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_ggpredict.md),
@@ -113,7 +113,7 @@ tidy_avg_comparisons(mod2)
 #> 3 Species     virginica …    1.91      0.373      5.12 3.02e- 7    21.7    1.18 
 #> # ℹ 1 more variable: conf.high <dbl>
 
-# Custumizing the type of contrasts
+# Customizing the type of contrasts
 tidy_avg_comparisons(
   mod2,
   variables = list(Petal.Width = 2, Species = "pairwise")

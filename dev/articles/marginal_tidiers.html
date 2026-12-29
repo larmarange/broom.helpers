@@ -71,10 +71,10 @@
 <div class="section level2">
 <h2 id="terminology">Terminology<a class="anchor" aria-label="anchor" href="#terminology"></a>
 </h2>
-<p>The overall idea of “marginal effects” is too provide tools to better
+<p>The overall idea of “marginal effects” is to provide tools to better
 interpret the results of a model by estimating several quantities at the
 margins. However, it has been implemented in many different ways by
-different ways and there is a bunch of quasi-synonyms for the idea of
+different authors and there is a bunch of quasi-synonyms for the idea of
 “marginal effects”: statistical effects, marginal effects, marginal
 means, contrasts, marginal slopes, conditional effects, conditional
 marginal effects, marginal effects at the mean, and many other
@@ -86,14 +86,14 @@ Heiss’ Marginalia blog post</a> published in May 2022.</p>
 <p><strong>Adjusted Predictions</strong> correspond to the outcome
 predicted by a fitted model on a specified scale for a given combination
 of values of the predictor variables, such as their observed values,
-their means, or factor levels (a.k.a. “reference grid”). When prediction
-are averaged according to a specific regressor, we will then refer to
-<strong>Marginal Predictions</strong>.</p>
-<p><strong>Marginal Contrasts</strong> are referring to a comparison
+their means, or factor levels (a.k.a. “reference grid”). When
+predictions are averaged according to a specific regressor, we will then
+refer to <strong>Marginal Predictions</strong>.</p>
+<p><strong>Marginal Contrasts</strong> refer to a comparison
 (e.g. difference) of the outcome for a certain regressor, considering
 “meaningfully” or “typical” values for the other predictors (at the
 mean/mode, at custom values, averaged over observed values…). Contrasts
-could be computed for categorical variables (e.g. difference between two
+can be computed for categorical variables (e.g. difference between two
 specific levels) or for continuous variables (change in the outcome for
 a certain change of the regressor).</p>
 <p><strong>Marginal Effects</strong> <strong>/ Slopes</strong> are
@@ -106,10 +106,10 @@ the marginal contrasts.</p>
 <p><strong>Marginal Means</strong> are adjusted predictions of a model,
 averaged across a “reference grid” of categorical predictors. They are
 similar to marginal predictions, but with subtle differences.</p>
-<p><a href="https://larmarange.github.io/broom.helpers/">broom.helpers</a> embed several custom tidiers to compute
+<p><a href="https://larmarange.github.io/broom.helpers/">broom.helpers</a> embeds several custom tidiers to compute
 such quantities and to return a tibble compatible with
 <code><a href="../reference/tidy_plus_plus.html">tidy_plus_plus()</a></code> and all others
-<a href="https://larmarange.github.io/broom.helpers/">broom.helpers</a>’s <code>tidy_*()</code> function.
+<a href="https://larmarange.github.io/broom.helpers/">broom.helpers</a>’s <code>tidy_*()</code> functions.
 Therefore, it is possible to produce nicely formatted tables with
 <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html" class="external-link">gtsummary::tbl_regression()</a></code> or forest plots with
 <code><a href="https://larmarange.github.io/ggstats/reference/ggcoef_model.html" class="external-link">ggstats::ggcoef_model()</a></code>.</p>
@@ -120,7 +120,7 @@ Therefore, it is possible to produce nicely formatted tables with
 <p>Let’s consider the <code>trial</code> dataset from the
 <a href="https://github.com/ddsjoberg/gtsummary" class="external-link">gtsummary</a> package and build a logistic regression model
 with two categorical predictors (<code>trt</code> and
-<code>stage</code>) and two continuous predictor (<code>marker</code>
+<code>stage</code>) and two continuous predictors (<code>marker</code>
 and <code>age</code>). We will include an interaction between
 <code>trt</code> and <code>marker</code> and polynomial terms for
 <code>age</code> (i.e. <code>age</code> and <code>age^2</code>).</p>
@@ -697,18 +697,18 @@ and <code>age</code>). We will include an interaction between
 <h3 id="marginal-predictions-at-the-mean">Marginal Predictions at the Mean<a class="anchor" aria-label="anchor" href="#marginal-predictions-at-the-mean"></a>
 </h3>
 <p>A first approach to better understand / interpret the model consists
-to predict the value of a regressor, on the model scale, at “typical
+in predicting the value of a regressor, on the model scale, at “typical
 values” of the other regressors. The estimates are therefore easier to
-interpret, as they are expressed on the the scale of the outcome (here,
-for a binary logistic regression, as probabilities). The differences
+interpret, as they are expressed on the scale of the outcome (here, for
+a binary logistic regression, as probabilities). The differences
 observed between the predictions at different modalities will depend
-only on the “effect” of that regressor as the others regressors will be
-fixed at the same “typical values”. However, all packages do not use the
+only on the “effect” of that regressor as the other regressors will be
+fixed at the same “typical values”. However, not all packages use the
 same definition of “typical values”.</p>
 <div class="section level4">
 <h4 id="the-effectss-approach">the <code>{effects}</code>’s approach<a class="anchor" aria-label="anchor" href="#the-effectss-approach"></a>
 </h4>
-<p>The <a href="https://cran.r-project.org/package=effects" class="external-link">effects</a> package offer an
+<p>The <a href="https://cran.r-project.org/package=effects" class="external-link">effects</a> package offers an
 <code><a href="https://rdrr.io/pkg/effects/man/effect.html" class="external-link">effects::Effect()</a></code> function to compute marginal predictions
 at typical values. Although the function is named <code><a href="https://rdrr.io/pkg/effects/man/effect.html" class="external-link">Effect()</a></code>,
 the produced estimates are marginal predictions according to the
@@ -752,8 +752,8 @@ generated by the package and used for predictions.</p>
 <p>The other continuous regressors are set to their observed mean while
 the other categorical regressors are weighted according to their
 observed proportions. Somehow, an artificial “averaged” individual is
-created, of mean age and mean marker level, and being partly receiving
-Drug A and Drug B. And then, we predict the probability of
+created, with mean age and mean marker level, and partly receiving Drug
+A and Drug B. And then, we predict the probability of
 <code>response</code> if this individual would be in stage T1, T2, T3 or
 T4.</p>
 <p>For a continuous variable, <code><a href="https://rdrr.io/pkg/effects/man/effect.html" class="external-link">effects::Effect()</a></code> will
@@ -770,7 +770,7 @@ values) to estimate marginal predictions at these different values.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">e2</span><span class="op">)</span></span></code></pre></div>
 <p><img src="marginal_tidiers_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="" width="700"></p>
 <p>The <code><a href="https://rdrr.io/pkg/effects/man/effect.html" class="external-link">effects::allEffects()</a></code> will build all marginal
-predictions of all regressors, taking into account eventual interactions
+predictions of all regressors, taking into account possible interactions
 within the model.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/effects/man/effect.html" class="external-link">allEffects</a></span><span class="op">(</span><span class="va">mod</span><span class="op">)</span></span>
@@ -803,11 +803,11 @@ individual variables from the model and not existing interactions.</p>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">plot</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">patchwork</span><span class="fu">::</span><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_plots.html" class="external-link">wrap_plots</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="marginal_tidiers_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="" width="700"></p>
-<p>To generate a tibble of these results formatted in a way that it
-could be use with <code><a href="../reference/tidy_plus_plus.html">tidy_plus_plus()</a></code> and other
+<p>To generate a tibble of these results formatted in a way that it can
+be used with <code><a href="../reference/tidy_plus_plus.html">tidy_plus_plus()</a></code> and other
 <a href="https://larmarange.github.io/broom.helpers/">broom.helpers</a>’s <code>tidy_*()</code> helpers,
 <a href="https://larmarange.github.io/broom.helpers/">broom.helpers</a> provides a <code><a href="../reference/tidy_all_effects.html">tidy_all_effects()</a></code>
-tieder.</p>
+tidier.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/tidy_all_effects.html">tidy_all_effects</a></span><span class="op">(</span><span class="va">mod</span><span class="op">)</span></span>
 <span><span class="co">#&gt;       variable         term  estimate  std.error   conf.low conf.high</span></span>
@@ -1393,7 +1393,7 @@ tieder.</p>
 <div class="section level4">
 <h4 id="the-marginaleffectss-approach-at-the-mean">the <code>{marginaleffects}</code>’s approach at the Mean<a class="anchor" aria-label="anchor" href="#the-marginaleffectss-approach-at-the-mean"></a>
 </h4>
-<p>The <a href="https://marginaleffects.com/" class="external-link">marginaleffects</a> package allows to compute marginal
+<p>The <a href="https://marginaleffects.com/" class="external-link">marginaleffects</a> package allows computing marginal
 predictions “at the mean”, i.e. by considering the mean of the other
 continuous regressors and the mode (i.e. the most frequent observed
 modality) of categorical regressors. For that, we should call
@@ -1440,7 +1440,7 @@ the third quartile and the maximum.</p>
 <p><a href="https://larmarange.github.io/broom.helpers/">broom.helpers</a> provides a global tidier
 <code><a href="../reference/tidy_marginal_predictions.html">tidy_marginal_predictions()</a></code> to compute the marginal
 predictions for each variable or combination of variables before
-stacking them in a unique tibble. You should specify
+stacking them in a single tibble. You should specify
 <code>newdata = "mean"</code> to get marginal predictions at the mean.
 By default, as <code><a href="https://rdrr.io/pkg/effects/man/effect.html" class="external-link">effects::allEffects()</a></code>, it will consider all
 higher order combinations of variables (as identified with
@@ -2606,7 +2606,7 @@ considering existing interactions.</p>
     </tr></tfoot>
 </table>
 </div>
-<p><a href="https://larmarange.github.io/broom.helpers/">broom.helpers</a> also include
+<p><a href="https://larmarange.github.io/broom.helpers/">broom.helpers</a> also includes
 <code><a href="../reference/tidy_marginal_predictions.html">plot_marginal_predictions()</a></code> to generate a list of plots to
 visualize all marginal predictions. Use
 <code><a href="https://patchwork.data-imaginist.com/reference/wrap_plots.html" class="external-link">patchwork::wrap_plots()</a></code> to combine all plots together.</p>
@@ -2660,11 +2660,11 @@ using <code>tidy_args</code> to pass arguments to
 <h3 id="average-marginal-predictions">Average Marginal Predictions<a class="anchor" aria-label="anchor" href="#average-marginal-predictions"></a>
 </h3>
 <p>Instead of averaging observed values to generate “typical
-observations” before predicting the outcome, an alternative consists to
+observations” before predicting the outcome, an alternative is to
 predict the outcome on the overall observed values before averaging the
 results.</p>
 <p>More precisely, the purpose is to adopt a counterfactual approach.
-Let’s take an example. Let’s consider <code>d</code> our observed data
+Let’s take an example. Let’s consider our observed data <code>d</code>
 used to estimate the model. We can make a copy of this dataset, where
 all variables would be identical, but considering that all individuals
 have received Drug A. Similarly, we could generate a dataset where all
@@ -2682,8 +2682,8 @@ individuals would have received Drug B.</p>
 <span><span class="co">#&gt; [1] 0.2830866</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">mod</span>, newdata <span class="op">=</span> <span class="va">dB</span>, type <span class="op">=</span> <span class="st">"response"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0.3431492</span></span></code></pre></div>
-<p>We, then, obtain <strong>Average Marginal Predictions</strong> for
-<code>trt</code>. The same results could be computed with
+<p>We then obtain <strong>Average Marginal Predictions</strong> for
+<code>trt</code>. The same results can be computed with
 <code><a href="https://rdrr.io/pkg/marginaleffects/man/predictions.html" class="external-link">marginaleffects::avg_predictions()</a></code>. Note that the
 counterfactual approach corresponds to the default behavior when no
 value is provided to <code>newdata</code>.</p>
@@ -2699,7 +2699,7 @@ value is provided to <code>newdata</code>.</p>
 <code>marginaleffects</code>, we had to add
 <code>type = "response"</code> to get this result: for <code>glm</code>
 models, predictions are done on the response scale, before being
-averaged. If <code>type</code> are not specified, predictions will be
+averaged. If <code>type</code> is not specified, predictions will be
 made on the link scale, before being averaged and then back transformed
 on the response scale. Thus, the average prediction may not be exactly
 identical to the average of predictions.</p>
@@ -3901,8 +3901,8 @@ representation.</p>
 approach based on <strong>marginal means</strong> or <em>estimated
 marginal means</em> (a.k.a. emmeans).</p>
 <p>It will consider a grid of predictors with all combinations of the
-observed modalities of the categorical variables and fixing continuous
-variables at their means.</p>
+observed modalities of the categorical variables, and will fix
+continuous variables at their means.</p>
 <p>Let’s call <code><a href="https://rdrr.io/pkg/marginaleffects/man/predictions.html" class="external-link">marginaleffects::predictions()</a></code> with
 <code>newdata = "balanced"</code>.</p>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
@@ -3950,8 +3950,8 @@ modalities). <code>age</code> is fixed at its mean
 <span><span class="co">#&gt; Results are averaged over the levels of: trt </span></span>
 <span><span class="co">#&gt; Confidence level used: 0.95 </span></span>
 <span><span class="co">#&gt; Intervals are back-transformed from the logit scale</span></span></code></pre></div>
-<p>These estimates could be computed, for each categorical variable,
-with <code>marginaleffects::prediction()</code> using
+<p>These estimates can be computed, for each categorical variable, with
+<code><a href="https://rdrr.io/pkg/marginaleffects/man/predictions.html" class="external-link">marginaleffects::predictions()</a></code> using
 <code>datagrid(grid_type = "balanced")</code><a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;The function
 &lt;code&gt;marginaleffects::marginalmeans()&lt;/code&gt; is now deprecated.&lt;/p&gt;"><sup>1</sup></a>.</p>
 <div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
@@ -6826,7 +6826,7 @@ simply the difference between the two adjusted predictions:</p>
 <code class="sourceCode R"><span><span class="va">pred</span><span class="op">$</span><span class="va">estimate</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span> <span class="op">-</span> <span class="va">pred</span><span class="op">$</span><span class="va">estimate</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span></span>
 <span><span class="co">#&gt; [1] -0.1637819</span></span></code></pre></div>
 <p>The <code><a href="https://rdrr.io/pkg/marginaleffects/man/comparisons.html" class="external-link">marginaleffects::avg_comparisons()</a></code> function allows
-to compute all differences between adjusted predictions.</p>
+computing all differences between adjusted predictions.</p>
 <div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">comp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/marginaleffects/man/comparisons.html" class="external-link">avg_comparisons</a></span><span class="op">(</span><span class="va">mod</span>, variables <span class="op">=</span> <span class="st">"stage"</span><span class="op">)</span></span>
 <span><span class="va">comp</span></span>
@@ -6839,11 +6839,11 @@ to compute all differences between adjusted predictions.</p>
 <span><span class="co">#&gt; Term: stage</span></span>
 <span><span class="co">#&gt; Type: response</span></span></code></pre></div>
 <p><em>Note:</em> in fact, <code><a href="https://rdrr.io/pkg/marginaleffects/man/comparisons.html" class="external-link">avg_comparisons()</a></code> has computed
-the contrasts for each observed values before averaging it. By
+the contrasts for each observed value before averaging them. By
 construction, it is equivalent to the difference of the average marginal
 predictions.</p>
 <p>As the contrast has been averaged over the observed values, we can
-call them <strong>average marginal contrast</strong>.</p>
+call them <strong>average marginal contrasts</strong>.</p>
 <p>By default, each modality is contrasted with the first one taken as a
 reference.</p>
 <div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
@@ -6856,7 +6856,7 @@ reference.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Term: stage</span></span>
 <span><span class="co">#&gt; Type: response</span></span></code></pre></div>
-<p>Other types of contrasts could be specified using the
+<p>Other types of contrasts can be specified using the
 <code>variables</code> argument.</p>
 <div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/marginaleffects/man/comparisons.html" class="external-link">avg_comparisons</a></span><span class="op">(</span><span class="va">mod</span>, variables <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>stage <span class="op">=</span> <span class="st">"sequential"</span><span class="op">)</span><span class="op">)</span></span>
@@ -6905,7 +6905,7 @@ difference for an increase of 10 years:</p>
 <span><span class="co">#&gt; Term: age</span></span>
 <span><span class="co">#&gt; Type: response</span></span>
 <span><span class="co">#&gt; Comparison: +10</span></span></code></pre></div>
-<p>Contrasts for all individual predictors could be easily obtained:</p>
+<p>Contrasts for all individual predictors can be easily obtained:</p>
 <div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/marginaleffects/man/comparisons.html" class="external-link">avg_comparisons</a></span><span class="op">(</span><span class="va">mod</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -6942,7 +6942,7 @@ tidiers used by <code>broom.helpers</code>. Therefore, a
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> stage    T4 -… -<span style="color: #BB0000;">0.089</span><span style="color: #BB0000; text-decoration: underline;">5</span>    0.100      -<span style="color: #BB0000;">0.891</span>  0.373    1.42  -<span style="color: #BB0000;">2.86</span><span style="color: #949494;">e</span><span style="color: #BB0000;">-1</span>   0.107  </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> trt      Drug…  0.060<span style="text-decoration: underline;">1</span>    0.068<span style="text-decoration: underline;">9</span>      0.871  0.384    1.38  -<span style="color: #BB0000;">7.50</span><span style="color: #949494;">e</span><span style="color: #BB0000;">-2</span>   0.195</span></span></code></pre></div>
 <p>This custom tidier is compatible with <code><a href="../reference/tidy_plus_plus.html">tidy_plus_plus()</a></code>
-and the suit of other functions provided by
+and the suite of other functions provided by
 <a href="https://larmarange.github.io/broom.helpers/">broom.helpers</a>.</p>
 <div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mod</span> <span class="op">|&gt;</span></span>
@@ -7493,7 +7493,7 @@ and the suit of other functions provided by
     </tr></tfoot>
 </table>
 </div>
-<p>Similarly, a forest plot could be produced with
+<p>Similarly, a forest plot can be produced with
 <code><a href="https://larmarange.github.io/ggstats/reference/ggcoef_model.html" class="external-link">ggstats::ggcoef_model()</a></code>.</p>
 <div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">ggstats</span><span class="fu">::</span><span class="fu"><a href="https://larmarange.github.io/ggstats/reference/ggcoef_model.html" class="external-link">ggcoef_model</a></span><span class="op">(</span></span>
@@ -7511,15 +7511,15 @@ and the suit of other functions provided by
 <div class="section level3">
 <h3 id="marginal-contrasts-at-the-mean">Marginal Contrasts at the Mean<a class="anchor" aria-label="anchor" href="#marginal-contrasts-at-the-mean"></a>
 </h3>
-<p>Instead of computing contrasts for each observed values before
-averaging, another approach consist of considering an hypothetical
+<p>Instead of computing contrasts for each observed value before
+averaging, another approach consists of considering a hypothetical
 individual whose characteristics correspond to the “average” before
 predicting results and computing contrasts.</p>
-<p>It could be achieved with <a href="https://marginaleffects.com/" class="external-link">marginaleffects</a> by using
+<p>It can be achieved with <a href="https://marginaleffects.com/" class="external-link">marginaleffects</a> by using
 <code>newdata = "mean"</code>. In that case, it will consider an
 individual where continuous predictors are equal to the mean of observed
-values and where categorical predictors will be set to the mode
-(i.e. most frequent value) of the observed values.</p>
+values and where categorical predictors are set to the mode (i.e. most
+frequent value) of the observed values.</p>
 <div class="sourceCode" id="cb44"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pred</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/marginaleffects/man/predictions.html" class="external-link">predictions</a></span><span class="op">(</span><span class="va">mod</span>, variables <span class="op">=</span> <span class="st">"trt"</span>, newdata <span class="op">=</span> <span class="st">"mean"</span><span class="op">)</span></span>
 <span><span class="va">pred</span></span>
@@ -8094,7 +8094,7 @@ to pass <code>newdata = "mean"</code>.</p>
 <h3 id="alternative-approaches-1">Alternative approaches<a class="anchor" aria-label="anchor" href="#alternative-approaches-1"></a>
 </h3>
 <p>Other assumptions, such as <code>"balanced"</code> or
-<code>"median"</code>, could be defined using <code>newdata</code>. See
+<code>"median"</code>, can be defined using <code>newdata</code>. See
 the documentation of <code><a href="https://rdrr.io/pkg/marginaleffects/man/comparisons.html" class="external-link">marginaleffects::comparisons()</a></code>.</p>
 <div class="sourceCode" id="cb47"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mod</span> <span class="op">|&gt;</span></span>
@@ -8646,7 +8646,7 @@ the documentation of <code><a href="https://rdrr.io/pkg/marginaleffects/man/comp
 <h3 id="dealing-with-interactions">Dealing with interactions<a class="anchor" aria-label="anchor" href="#dealing-with-interactions"></a>
 </h3>
 <p>In our model, we defined an interaction between <code>trt</code> and
-<code>marker</code>. Therefore, we could be interested to compute the
+<code>marker</code>. Therefore, we may be interested in computing the
 contrast of <code>marker</code> for each value of <code>trt</code>.</p>
 <div class="sourceCode" id="cb49"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/marginaleffects/man/comparisons.html" class="external-link">avg_comparisons</a></span><span class="op">(</span></span>
@@ -8681,9 +8681,9 @@ changing.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Term: cross</span></span>
 <span><span class="co">#&gt; Type: response</span></span></code></pre></div>
-<p>The tidier <code><a href="../reference/tidy_marginal_contrasts.html">tidy_marginal_contrasts()</a></code> allows to compute
+<p>The tidier <code><a href="../reference/tidy_marginal_contrasts.html">tidy_marginal_contrasts()</a></code> allows computing
 directly several combinations of variables and to stack all the results
-in a unique tibble.</p>
+in a single tibble.</p>
 <div class="sourceCode" id="cb51"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mod</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html" class="external-link">tbl_regression</a></span><span class="op">(</span></span>
@@ -9218,9 +9218,9 @@ in a unique tibble.</p>
 <p><img src="marginal_tidiers_files/figure-html/unnamed-chunk-53-1.png" class="r-plt" alt="" width="700"></p>
 <p>By default, when there is an interaction, contrasts are computed for
 the last variable of the interaction according to the different values
-of the first variables (if one of this variable is continuous, using
-Tukey’s five numbers).</p>
-<p>The option <code>variables_list = "cross"</code> could be used to get
+of the first variable (if this variable is continuous, using Tukey’s
+five numbers).</p>
+<p>The option <code>variables_list = "cross"</code> can be used to get
 “cross-contrasts” for interactions.</p>
 <div class="sourceCode" id="cb53"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mod</span> <span class="op">|&gt;</span></span>
@@ -9742,8 +9742,8 @@ Tukey’s five numbers).</p>
     </tr></tfoot>
 </table>
 </div>
-<p>The option <code>variables_list = "no_interaction"</code> could be
-used to get the average marginal contrasts for each variable without
+<p>The option <code>variables_list = "no_interaction"</code> can be used
+to get the average marginal contrasts for each variable without
 considering interactions.</p>
 <div class="sourceCode" id="cb54"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mod</span> <span class="op">|&gt;</span></span>
@@ -10305,7 +10305,7 @@ measured at a specific value of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
 i.e. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>∂</mi><mi>y</mi></mrow><mi>/</mi><mrow><mi>∂</mi><mi>x</mi></mrow></mrow><annotation encoding="application/x-tex">{\partial y}/{\partial x}</annotation></semantics></math>.</p>
 <p>Marginal effects are expressed according to the scale of the model
-and represent the expected change on the outcome for an increase of one
+and represent the expected change in the outcome for an increase of one
 unit of the regressor.</p>
 <p>By definition, marginal effects are not defined for categorical
 variables, marginal contrasts being reported instead.</p>
@@ -10315,7 +10315,7 @@ vignette</a> of the <a href="https://marginaleffects.com/" class="external-link"
 <div class="section level3">
 <h3 id="average-marginal-effects-ame">Average Marginal Effects (AME)<a class="anchor" aria-label="anchor" href="#average-marginal-effects-ame"></a>
 </h3>
-<p>A marginal effect will be computed for each observed values before
+<p>A marginal effect will be computed for each observed value before
 being averaged with <code><a href="https://rdrr.io/pkg/marginaleffects/man/slopes.html" class="external-link">marginaleffects::avg_slopes()</a></code>.</p>
 <div class="sourceCode" id="cb56"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/marginaleffects/man/slopes.html" class="external-link">avg_slopes</a></span><span class="op">(</span><span class="va">mod</span><span class="op">)</span></span>
@@ -10884,9 +10884,10 @@ instead.</p>
 <p><img src="marginal_tidiers_files/figure-html/unnamed-chunk-59-1.png" class="r-plt" alt="" width="700"></p>
 <p>Please note that for categorical variables, marginal contrasts are
 returned.</p>
-<p>Same results could be obtained with <code><a href="https://rdrr.io/pkg/margins/man/margins.html" class="external-link">margins::margins()</a></code>
-function inspired by <strong>Stata</strong>’s <code>margins</code>
-command. As <code><a href="https://rdrr.io/pkg/margins/man/margins.html" class="external-link">margins::margins()</a></code> is not compatible with
+<p>The same results can be obtained with the
+<code><a href="https://rdrr.io/pkg/margins/man/margins.html" class="external-link">margins::margins()</a></code> function, inspired by
+<strong>Stata</strong>’s <code>margins</code> command. As
+<code><a href="https://rdrr.io/pkg/margins/man/margins.html" class="external-link">margins::margins()</a></code> is not compatible with
 <code><a href="https://rdrr.io/r/stats/poly.html" class="external-link">stats::poly()</a></code>, we will rewrite our model, replacing
 <code>poly(age, 2)</code> by <code>age + age^2</code>.</p>
 <div class="sourceCode" id="cb59"><pre class="downlit sourceCode r">
@@ -11442,8 +11443,8 @@ command. As <code><a href="https://rdrr.io/pkg/margins/man/margins.html" class="
 <h3 id="marginal-effects-at-the-mean-mem">Marginal Effects at the Mean (MEM)<a class="anchor" aria-label="anchor" href="#marginal-effects-at-the-mean-mem"></a>
 </h3>
 <p>For marginal effects at the mean<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;More precisely,
-&lt;code&gt;marginaleffects::marginaleffects()&lt;/code&gt; use the mean of
-continuous variables and the mode of categorical variables.&lt;/p&gt;"><sup>2</sup></a>, simple use
+&lt;code&gt;marginaleffects::marginaleffects()&lt;/code&gt; uses the mean of
+continuous variables and the mode of categorical variables.&lt;/p&gt;"><sup>2</sup></a>, simply use
 <code>newdata = "mean"</code>.</p>
 <div class="sourceCode" id="cb61"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mod</span> <span class="op">|&gt;</span></span>
@@ -12543,7 +12544,7 @@ continuous variables and the mode of categorical variables.&lt;/p&gt;"><sup>2</s
 </div>
 </div>
 <div class="section level2">
-<h2 id="further-readings">Further readings<a class="anchor" aria-label="anchor" href="#further-readings"></a>
+<h2 id="further-reading">Further reading<a class="anchor" aria-label="anchor" href="#further-reading"></a>
 </h2>
 <ul>
 <li>

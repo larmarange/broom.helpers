@@ -2,8 +2,8 @@
 
 Used for
 [`model_get_n()`](https://larmarange.github.io/broom.helpers/dev/reference/model_get_n.md).
-For each row and term, equal 1 if this row should be taken into account
-in the estimate of the number of observations, 0 otherwise.
+For each row and term, the value is 1 if this row should be taken into
+account in the estimate of the number of observations, and 0 otherwise.
 
 ## Usage
 

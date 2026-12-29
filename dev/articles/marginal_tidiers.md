@@ -2,10 +2,10 @@
 
 ## Terminology
 
-The overall idea of “marginal effects” is too provide tools to better
+The overall idea of “marginal effects” is to provide tools to better
 interpret the results of a model by estimating several quantities at the
 margins. However, it has been implemented in many different ways by
-different ways and there is a bunch of quasi-synonyms for the idea of
+different authors and there is a bunch of quasi-synonyms for the idea of
 “marginal effects”: statistical effects, marginal effects, marginal
 means, contrasts, marginal slopes, conditional effects, conditional
 marginal effects, marginal effects at the mean, and many other
@@ -22,14 +22,14 @@ in May 2022.
 **Adjusted Predictions** correspond to the outcome predicted by a fitted
 model on a specified scale for a given combination of values of the
 predictor variables, such as their observed values, their means, or
-factor levels (a.k.a. “reference grid”). When prediction are averaged
+factor levels (a.k.a. “reference grid”). When predictions are averaged
 according to a specific regressor, we will then refer to **Marginal
 Predictions**.
 
-**Marginal Contrasts** are referring to a comparison (e.g. difference)
-of the outcome for a certain regressor, considering “meaningfully” or
-“typical” values for the other predictors (at the mean/mode, at custom
-values, averaged over observed values…). Contrasts could be computed for
+**Marginal Contrasts** refer to a comparison (e.g. difference) of the
+outcome for a certain regressor, considering “meaningfully” or “typical”
+values for the other predictors (at the mean/mode, at custom values,
+averaged over observed values…). Contrasts can be computed for
 categorical variables (e.g. difference between two specific levels) or
 for continuous variables (change in the outcome for a certain change of
 the regressor).
@@ -45,13 +45,13 @@ in the same toolbox as the marginal contrasts.
 a “reference grid” of categorical predictors. They are similar to
 marginal predictions, but with subtle differences.
 
-[broom.helpers](https://larmarange.github.io/broom.helpers/) embed
+[broom.helpers](https://larmarange.github.io/broom.helpers/) embeds
 several custom tidiers to compute such quantities and to return a tibble
 compatible with
 [`tidy_plus_plus()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_plus_plus.md)
 and all others
 [broom.helpers](https://larmarange.github.io/broom.helpers/)’s
-`tidy_*()` function. Therefore, it is possible to produce nicely
+`tidy_*()` functions. Therefore, it is possible to produce nicely
 formatted tables with
 [`gtsummary::tbl_regression()`](https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html)
 or forest plots with
@@ -62,7 +62,7 @@ or forest plots with
 Let’s consider the `trial` dataset from the
 [gtsummary](https://github.com/ddsjoberg/gtsummary) package and build a
 logistic regression model with two categorical predictors (`trt` and
-`stage`) and two continuous predictor (`marker` and `age`). We will
+`stage`) and two continuous predictors (`marker` and `age`). We will
 include an interaction between `trt` and `marker` and polynomial terms
 for `age` (i.e. `age` and `age^2`).
 
@@ -93,19 +93,19 @@ mod |>
 
 ### Marginal Predictions at the Mean
 
-A first approach to better understand / interpret the model consists to
-predict the value of a regressor, on the model scale, at “typical
+A first approach to better understand / interpret the model consists in
+predicting the value of a regressor, on the model scale, at “typical
 values” of the other regressors. The estimates are therefore easier to
-interpret, as they are expressed on the the scale of the outcome (here,
-for a binary logistic regression, as probabilities). The differences
+interpret, as they are expressed on the scale of the outcome (here, for
+a binary logistic regression, as probabilities). The differences
 observed between the predictions at different modalities will depend
-only on the “effect” of that regressor as the others regressors will be
-fixed at the same “typical values”. However, all packages do not use the
+only on the “effect” of that regressor as the other regressors will be
+fixed at the same “typical values”. However, not all packages use the
 same definition of “typical values”.
 
 #### the `{effects}`’s approach
 
-The [effects](https://cran.r-project.org/package=effects) package offer
+The [effects](https://cran.r-project.org/package=effects) package offers
 an [`effects::Effect()`](https://rdrr.io/pkg/effects/man/effect.html)
 function to compute marginal predictions at typical values. Although the
 function is named
@@ -160,8 +160,8 @@ e$model.matrix
 
 The other continuous regressors are set to their observed mean while the
 other categorical regressors are weighted according to their observed
-proportions. Somehow, an artificial “averaged” individual is created, of
-mean age and mean marker level, and being partly receiving Drug A and
+proportions. Somehow, an artificial “averaged” individual is created,
+with mean age and mean marker level, and partly receiving Drug A and
 Drug B. And then, we predict the probability of `response` if this
 individual would be in stage T1, T2, T3 or T4.
 
@@ -187,7 +187,7 @@ plot(e2)
 The
 [`effects::allEffects()`](https://rdrr.io/pkg/effects/man/effect.html)
 will build all marginal predictions of all regressors, taking into
-account eventual interactions within the model.
+account possible interactions within the model.
 
 ``` r
 
@@ -231,14 +231,14 @@ mod |>
 
 ![](marginal_tidiers_files/figure-html/unnamed-chunk-7-1.png)
 
-To generate a tibble of these results formatted in a way that it could
-be use with
+To generate a tibble of these results formatted in a way that it can be
+used with
 [`tidy_plus_plus()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_plus_plus.md)
 and other [broom.helpers](https://larmarange.github.io/broom.helpers/)’s
 `tidy_*()` helpers,
 [broom.helpers](https://larmarange.github.io/broom.helpers/) provides a
 [`tidy_all_effects()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_all_effects.md)
-tieder.
+tidier.
 
 ``` r
 
@@ -295,10 +295,11 @@ ggstats::ggcoef_model(
 
 #### the `{marginaleffects}`’s approach at the Mean
 
-The [marginaleffects](https://marginaleffects.com/) package allows to
-compute marginal predictions “at the mean”, i.e. by considering the mean
-of the other continuous regressors and the mode (i.e. the most frequent
-observed modality) of categorical regressors. For that, we should call
+The [marginaleffects](https://marginaleffects.com/) package allows
+computing marginal predictions “at the mean”, i.e. by considering the
+mean of the other continuous regressors and the mode (i.e. the most
+frequent observed modality) of categorical regressors. For that, we
+should call
 [`marginaleffects::predictions()`](https://rdrr.io/pkg/marginaleffects/man/predictions.html)
 with `newdata = "mean"`.
 
@@ -352,7 +353,7 @@ predictions(
 global tidier
 [`tidy_marginal_predictions()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_marginal_predictions.md)
 to compute the marginal predictions for each variable or combination of
-variables before stacking them in a unique tibble. You should specify
+variables before stacking them in a single tibble. You should specify
 `newdata = "mean"` to get marginal predictions at the mean. By default,
 as
 [`effects::allEffects()`](https://rdrr.io/pkg/effects/man/effect.html),
@@ -399,7 +400,7 @@ mod |>
 [TABLE]
 
 [broom.helpers](https://larmarange.github.io/broom.helpers/) also
-include
+includes
 [`plot_marginal_predictions()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_marginal_predictions.md)
 to generate a list of plots to visualize all marginal predictions. Use
 [`patchwork::wrap_plots()`](https://patchwork.data-imaginist.com/reference/wrap_plots.html)
@@ -466,11 +467,11 @@ ggstats::ggcoef_model(
 ### Average Marginal Predictions
 
 Instead of averaging observed values to generate “typical observations”
-before predicting the outcome, an alternative consists to predict the
-outcome on the overall observed values before averaging the results.
+before predicting the outcome, an alternative is to predict the outcome
+on the overall observed values before averaging the results.
 
 More precisely, the purpose is to adopt a counterfactual approach. Let’s
-take an example. Let’s consider `d` our observed data used to estimate
+take an example. Let’s consider our observed data `d` used to estimate
 the model. We can make a copy of this dataset, where all variables would
 be identical, but considering that all individuals have received Drug A.
 Similarly, we could generate a dataset where all individuals would have
@@ -495,8 +496,8 @@ predict(mod, newdata = dB, type = "response") |> mean()
 #> [1] 0.3431492
 ```
 
-We, then, obtain **Average Marginal Predictions** for `trt`. The same
-results could be computed with
+We then obtain **Average Marginal Predictions** for `trt`. The same
+results can be computed with
 [`marginaleffects::avg_predictions()`](https://rdrr.io/pkg/marginaleffects/man/predictions.html).
 Note that the counterfactual approach corresponds to the default
 behavior when no value is provided to `newdata`.
@@ -514,7 +515,7 @@ avg_predictions(mod, variables = "trt", by = "trt", type = "response")
 
 **Important:** since version 0.10.0 of `marginaleffects`, we had to add
 `type = "response"` to get this result: for `glm` models, predictions
-are done on the response scale, before being averaged. If `type` are not
+are done on the response scale, before being averaged. If `type` is not
 specified, predictions will be made on the link scale, before being
 averaged and then back transformed on the response scale. Thus, the
 average prediction may not be exactly identical to the average of
@@ -602,8 +603,8 @@ default, another approach based on **marginal means** or *estimated
 marginal means* (a.k.a. emmeans).
 
 It will consider a grid of predictors with all combinations of the
-observed modalities of the categorical variables and fixing continuous
-variables at their means.
+observed modalities of the categorical variables, and will fix
+continuous variables at their means.
 
 Let’s call
 [`marginaleffects::predictions()`](https://rdrr.io/pkg/marginaleffects/man/predictions.html)
@@ -664,9 +665,9 @@ emmeans::emmeans(mod, "stage", type = "response")
 #> Intervals are back-transformed from the logit scale
 ```
 
-These estimates could be computed, for each categorical variable, with
-`marginaleffects::prediction()` using
-`datagrid(grid_type = "balanced")`[^1].
+These estimates can be computed, for each categorical variable, with
+[`marginaleffects::predictions()`](https://rdrr.io/pkg/marginaleffects/man/predictions.html)
+using `datagrid(grid_type = "balanced")`[^1].
 
 ``` r
 
@@ -821,7 +822,7 @@ pred$estimate[2] - pred$estimate[1]
 
 The
 [`marginaleffects::avg_comparisons()`](https://rdrr.io/pkg/marginaleffects/man/comparisons.html)
-function allows to compute all differences between adjusted predictions.
+function allows computing all differences between adjusted predictions.
 
 ``` r
 
@@ -839,12 +840,12 @@ comp
 
 *Note:* in fact,
 [`avg_comparisons()`](https://rdrr.io/pkg/marginaleffects/man/comparisons.html)
-has computed the contrasts for each observed values before averaging it.
-By construction, it is equivalent to the difference of the average
+has computed the contrasts for each observed value before averaging
+them. By construction, it is equivalent to the difference of the average
 marginal predictions.
 
 As the contrast has been averaged over the observed values, we can call
-them **average marginal contrast**.
+them **average marginal contrasts**.
 
 By default, each modality is contrasted with the first one taken as a
 reference.
@@ -862,7 +863,7 @@ avg_comparisons(mod, variables = "stage")
 #> Type: response
 ```
 
-Other types of contrasts could be specified using the `variables`
+Other types of contrasts can be specified using the `variables`
 argument.
 
 ``` r
@@ -924,7 +925,7 @@ avg_comparisons(mod, variables = list(age = 10))
 #> Comparison: +10
 ```
 
-Contrasts for all individual predictors could be easily obtained:
+Contrasts for all individual predictors can be easily obtained:
 
 ``` r
 
@@ -971,7 +972,7 @@ tidy_avg_comparisons(mod)
 
 This custom tidier is compatible with
 [`tidy_plus_plus()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_plus_plus.md)
-and the suit of other functions provided by
+and the suite of other functions provided by
 [broom.helpers](https://larmarange.github.io/broom.helpers/).
 
 ``` r
@@ -1009,7 +1010,7 @@ mod |>
 
 [TABLE]
 
-Similarly, a forest plot could be produced with
+Similarly, a forest plot can be produced with
 [`ggstats::ggcoef_model()`](https://larmarange.github.io/ggstats/reference/ggcoef_model.html).
 
 ``` r
@@ -1030,17 +1031,16 @@ ggstats::ggcoef_model(
 
 ### Marginal Contrasts at the Mean
 
-Instead of computing contrasts for each observed values before
-averaging, another approach consist of considering an hypothetical
-individual whose characteristics correspond to the “average” before
-predicting results and computing contrasts.
+Instead of computing contrasts for each observed value before averaging,
+another approach consists of considering a hypothetical individual whose
+characteristics correspond to the “average” before predicting results
+and computing contrasts.
 
-It could be achieved with
-[marginaleffects](https://marginaleffects.com/) by using
-`newdata = "mean"`. In that case, it will consider an individual where
-continuous predictors are equal to the mean of observed values and where
-categorical predictors will be set to the mode (i.e. most frequent
-value) of the observed values.
+It can be achieved with [marginaleffects](https://marginaleffects.com/)
+by using `newdata = "mean"`. In that case, it will consider an
+individual where continuous predictors are equal to the mean of observed
+values and where categorical predictors are set to the mode (i.e. most
+frequent value) of the observed values.
 
 ``` r
 
@@ -1106,7 +1106,7 @@ mod |>
 
 ### Alternative approaches
 
-Other assumptions, such as `"balanced"` or `"median"`, could be defined
+Other assumptions, such as `"balanced"` or `"median"`, can be defined
 using `newdata`. See the documentation of
 [`marginaleffects::comparisons()`](https://rdrr.io/pkg/marginaleffects/man/comparisons.html).
 
@@ -1144,7 +1144,7 @@ mod |>
 ### Dealing with interactions
 
 In our model, we defined an interaction between `trt` and `marker`.
-Therefore, we could be interested to compute the contrast of `marker`
+Therefore, we may be interested in computing the contrast of `marker`
 for each value of `trt`.
 
 ``` r
@@ -1188,8 +1188,8 @@ avg_comparisons(
 
 The tidier
 [`tidy_marginal_contrasts()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_marginal_contrasts.md)
-allows to compute directly several combinations of variables and to
-stack all the results in a unique tibble.
+allows computing directly several combinations of variables and to stack
+all the results in a single tibble.
 
 ``` r
 
@@ -1217,10 +1217,10 @@ ggstats::ggcoef_model(
 
 By default, when there is an interaction, contrasts are computed for the
 last variable of the interaction according to the different values of
-the first variables (if one of this variable is continuous, using
-Tukey’s five numbers).
+the first variable (if this variable is continuous, using Tukey’s five
+numbers).
 
-The option `variables_list = "cross"` could be used to get
+The option `variables_list = "cross"` can be used to get
 “cross-contrasts” for interactions.
 
 ``` r
@@ -1237,7 +1237,7 @@ mod |>
 
 [TABLE]
 
-The option `variables_list = "no_interaction"` could be used to get the
+The option `variables_list = "no_interaction"` can be used to get the
 average marginal contrasts for each variable without considering
 interactions.
 
@@ -1282,7 +1282,7 @@ the **slope** of the prediction function $`y`$, measured at a specific
 value of $`x`$, i.e. $`{\partial y}/{\partial x}`$.
 
 Marginal effects are expressed according to the scale of the model and
-represent the expected change on the outcome for an increase of one unit
+represent the expected change in the outcome for an increase of one unit
 of the regressor.
 
 By definition, marginal effects are not defined for categorical
@@ -1295,7 +1295,7 @@ of the [marginaleffects](https://marginaleffects.com/) package.
 
 ### Average Marginal Effects (AME)
 
-A marginal effect will be computed for each observed values before being
+A marginal effect will be computed for each observed value before being
 averaged with
 [`marginaleffects::avg_slopes()`](https://rdrr.io/pkg/marginaleffects/man/slopes.html).
 
@@ -1358,9 +1358,9 @@ mod |>
 Please note that for categorical variables, marginal contrasts are
 returned.
 
-Same results could be obtained with
+The same results can be obtained with the
 [`margins::margins()`](https://rdrr.io/pkg/margins/man/margins.html)
-function inspired by **Stata**’s `margins` command. As
+function, inspired by **Stata**’s `margins` command. As
 [`margins::margins()`](https://rdrr.io/pkg/margins/man/margins.html) is
 not compatible with
 [`stats::poly()`](https://rdrr.io/r/stats/poly.html), we will rewrite
@@ -1404,7 +1404,7 @@ mod_alt |>
 
 ### Marginal Effects at the Mean (MEM)
 
-For marginal effects at the mean[^2], simple use `newdata = "mean"`.
+For marginal effects at the mean[^2], simply use `newdata = "mean"`.
 
 ``` r
 
@@ -1472,7 +1472,7 @@ mod |>
 
 ![](marginal_tidiers_files/figure-html/unnamed-chunk-65-1.png)
 
-## Further readings
+## Further reading
 
 - [Documentation of the `marginaleffects`
   package](https://vincentarelbundock.github.io/marginaleffects/) by
@@ -1490,5 +1490,5 @@ mod |>
 
 [^1]: The function `marginaleffects::marginalmeans()` is now deprecated.
 
-[^2]: More precisely, `marginaleffects::marginaleffects()` use the mean
+[^2]: More precisely, `marginaleffects::marginaleffects()` uses the mean
     of continuous variables and the mode of categorical variables.

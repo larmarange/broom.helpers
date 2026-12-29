@@ -61,9 +61,9 @@ tidy_detach_model(x)
 - exponentiate:
 
   (`logical`)  
-  Whether or not to exponentiate the coefficient estimates. This is
-  typical for logistic, Poisson and Cox models, but a bad idea if there
-  is no log or logit link; defaults to `FALSE`.
+  Whether to exponentiate the coefficient estimates. This is typical for
+  logistic, Poisson and Cox models, but a bad idea if there is no log or
+  logit link; defaults to `FALSE`.
 
 - model_matrix_attr:
 
@@ -78,7 +78,7 @@ tidy_detach_model(x)
 
 ## Details
 
-`tidy_attach_model()` attach the model to a tibble already generated
+`tidy_attach_model()` attaches the model to a tibble already generated
 while `tidy_and_attach()` will apply
 [`broom::tidy()`](https://generics.r-lib.org/reference/tidy.html) and
 attach the model.

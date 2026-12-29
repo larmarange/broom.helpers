@@ -3,7 +3,7 @@
 Indicates that results should be grouped. By default
 (`group_by = auto_group_by()`), results will be grouped according to the
 `y.level` column (for multinomial models) or the `component` column
-(multi-components models) if any.
+(multi-component models) if any.
 
 ## Usage
 

@@ -23,13 +23,13 @@ tidy_ggpredict(x, conf.int = TRUE, conf.level = 0.95, ...)
 - conf.int:
 
   (`logical`)  
-  Whether or not to include a confidence interval in the tidied output.
+  Whether to include a confidence interval in the tidied output.
 
 - conf.level:
 
   (`numeric`)  
   The confidence level to use for the confidence interval (between `0`
-  ans `1`).
+  and `1`).
 
 - ...:
 
@@ -40,7 +40,7 @@ tidy_ggpredict(x, conf.int = TRUE, conf.level = 0.95, ...)
 
 By default,
 [`ggeffects::ggpredict()`](https://strengejacke.github.io/ggeffects/reference/ggpredict.html)
-estimate marginal predictions at the observed mean of continuous
+estimates marginal predictions at the observed mean of continuous
 variables and at the first modality of categorical variables (regardless
 of the type of contrasts used in the model).
 
@@ -52,13 +52,13 @@ For more information, see
 By default,
 [`ggeffects::ggpredict()`](https://strengejacke.github.io/ggeffects/reference/ggpredict.html)
 estimates marginal predictions for each individual variable, regardless
-of eventual interactions.
+of possible interactions.
 
 ## See also
 
 [`ggeffects::ggpredict()`](https://strengejacke.github.io/ggeffects/reference/ggpredict.html)
 
-Other marginal_tieders:
+Other marginal_tidiers:
 [`tidy_all_effects()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_all_effects.md),
 [`tidy_avg_comparisons()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_avg_comparisons.md),
 [`tidy_avg_slopes()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_avg_slopes.md),

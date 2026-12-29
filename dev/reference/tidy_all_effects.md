@@ -23,13 +23,13 @@ tidy_all_effects(x, conf.int = TRUE, conf.level = 0.95, ...)
 - conf.int:
 
   (`logical`)  
-  Whether or not to include a confidence interval in the tidied output.
+  Whether to include a confidence interval in the tidied output.
 
 - conf.level:
 
   (`numeric`)  
   The confidence level to use for the confidence interval (between `0`
-  ans `1`).
+  and `1`).
 
 - ...:
 
@@ -40,7 +40,7 @@ tidy_all_effects(x, conf.int = TRUE, conf.level = 0.95, ...)
 
 By default,
 [`effects::allEffects()`](https://rdrr.io/pkg/effects/man/effect.html)
-estimate marginal predictions at the mean at the observed means for
+estimates marginal predictions at the mean at the observed means for
 continuous variables and weighting modalities of categorical variables
 according to their observed distribution in the original dataset.
 Marginal predictions are therefore computed at a sort of averaged
@@ -60,7 +60,7 @@ interactions.
 
 [`effects::allEffects()`](https://rdrr.io/pkg/effects/man/effect.html)
 
-Other marginal_tieders:
+Other marginal_tidiers:
 [`tidy_avg_comparisons()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_avg_comparisons.md),
 [`tidy_avg_slopes()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_avg_slopes.md),
 [`tidy_ggpredict()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_ggpredict.md),

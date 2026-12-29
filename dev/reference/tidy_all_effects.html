@@ -70,12 +70,12 @@ A model to be tidied.</p></dd>
 
 <dt id="arg-conf-int">conf.int<a class="anchor" aria-label="anchor" href="#arg-conf-int"></a></dt>
 <dd><p>(<code>logical</code>)<br>
-Whether or not to include a confidence interval in the tidied output.</p></dd>
+Whether to include a confidence interval in the tidied output.</p></dd>
 
 
 <dt id="arg-conf-level">conf.level<a class="anchor" aria-label="anchor" href="#arg-conf-level"></a></dt>
 <dd><p>(<code>numeric</code>)<br>
-The confidence level to use for the confidence interval (between <code>0</code> ans <code>1</code>).</p></dd>
+The confidence level to use for the confidence interval (between <code>0</code> and <code>1</code>).</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -84,7 +84,7 @@ The confidence level to use for the confidence interval (between <code>0</code> 
 </dl></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>By default, <code><a href="https://rdrr.io/pkg/effects/man/effect.html" class="external-link">effects::allEffects()</a></code> estimate marginal predictions at the mean
+    <p>By default, <code><a href="https://rdrr.io/pkg/effects/man/effect.html" class="external-link">effects::allEffects()</a></code> estimates marginal predictions at the mean
 at the observed means for continuous variables and weighting modalities
 of categorical variables according to their observed distribution in the
 original dataset. Marginal predictions are therefore computed at
@@ -100,7 +100,7 @@ marginal predictions for the different levels of the interactions.</p>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="https://rdrr.io/pkg/effects/man/effect.html" class="external-link">effects::allEffects()</a></code></p>
-<p>Other marginal_tieders:
+<p>Other marginal_tidiers:
 <code><a href="tidy_avg_comparisons.html">tidy_avg_comparisons()</a></code>,
 <code><a href="tidy_avg_slopes.html">tidy_avg_slopes()</a></code>,
 <code><a href="tidy_ggpredict.html">tidy_ggpredict()</a></code>,

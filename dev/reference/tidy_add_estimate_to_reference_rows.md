@@ -1,4 +1,4 @@
-# Add an estimate value to references rows for categorical variables
+# Add an estimate value to reference rows for categorical variables
 
 For categorical variables with a treatment contrast
 ([`stats::contr.treatment()`](https://rdrr.io/r/stats/contrast.html)) or
@@ -29,16 +29,16 @@ tidy_add_estimate_to_reference_rows(
 - exponentiate:
 
   (`logical`)  
-  Whether or not to exponentiate the coefficient estimates. It should be
+  Whether to exponentiate the coefficient estimates. It should be
   consistent with the original call to
   [`broom::tidy()`](https://generics.r-lib.org/reference/tidy.html)
 
 - conf.level:
 
   (`numeric`)  
-  Confidence level, by default use the value indicated previously in
-  [`tidy_and_attach()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_attach_model.md),
-  used only for sum contrasts.
+  Confidence level. By default, the value previously indicated in
+  [`tidy_and_attach()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_attach_model.md)
+  is used. It is used only for sum contrasts.
 
 - model:
 
@@ -48,15 +48,15 @@ tidy_add_estimate_to_reference_rows(
 - quiet:
 
   (`logical`)  
-  Whether `broom.helpers` should not return a message when requested
-  output cannot be generated. Default is `FALSE`.
+  Whether to avoid returning a message when requested output cannot be
+  generated. Default is `FALSE`.
 
 ## Details
 
 For categorical variables with a sum contrast
 ([`stats::contr.sum()`](https://rdrr.io/r/stats/contrast.html)), the
 estimate value of the reference row will be equal to the sum of all
-other coefficients multiplied by `-1` (eventually exponentiated if
+other coefficients multiplied by `-1` (exponentiated if
 `exponentiate = TRUE`), and obtained with
 [`emmeans::emmeans()`](https://rvlenth.github.io/emmeans/reference/emmeans.html).
 The `emmeans` package should therefore be installed. For sum contrasts,

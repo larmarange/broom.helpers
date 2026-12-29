@@ -1,6 +1,6 @@
 # Identify the variable corresponding to each model coefficient
 
-`tidy_identify_variables()` will add to the tidy tibble three additional
+`tidy_identify_variables()` will add to the tidy tibble four additional
 columns: `variable`, `var_class`, `var_type` and `var_nlevels`.
 
 ## Usage
@@ -24,8 +24,8 @@ tidy_identify_variables(x, model = tidy_get_model(x), quiet = FALSE)
 - quiet:
 
   (`logical`)  
-  Whether `broom.helpers` should not return a message when requested
-  output cannot be generated. Default is `FALSE`.
+  Whether to avoid returning a message when requested output cannot be
+  generated. Default is `FALSE`.
 
 ## Details
 
@@ -43,7 +43,7 @@ It will also identify interaction terms and intercept(s).
 
 - `"interaction"`
 
-- `"ran_pars` (random-effect parameters for mixed models)
+- `"ran_pars"` (random-effect parameters for mixed models)
 
 - `"ran_vals"` (random-effect values for mixed models)
 

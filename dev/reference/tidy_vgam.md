@@ -5,8 +5,8 @@
 [`VGAM::vgam()`](https://rdrr.io/pkg/VGAM/man/vgam.html). Term names
 will be updated to be consistent with generic models. The original term
 names are preserved in an `"original_term"` column. Depending on the
-model, additional column `"group"`, `"component"` and/or `"y.level"` may
-be added to the results.
+model, additional columns `"group"`, `"component"` and/or `"y.level"`
+may be added to the results.
 
 ## Usage
 
@@ -25,13 +25,13 @@ tidy_vgam(x, conf.int = TRUE, conf.level = 0.95, ...)
 - conf.int:
 
   (`logical`)  
-  Whether or not to include a confidence interval in the tidied output.
+  Whether to include a confidence interval in the tidied output.
 
 - conf.level:
 
   (`numeric`)  
   The confidence level to use for the confidence interval (between `0`
-  ans `1`).
+  and `1`).
 
 - ...:
 

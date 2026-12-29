@@ -2,7 +2,7 @@
 
 For mixed models, the `term` column returned by `broom.mixed` may have
 duplicated values for random-effect parameters and random-effect values.
-In such case, the terms could be disambiguated be prefixing them with
+In such a case, the terms could be disambiguated by prefixing them with
 the value of the `group` column. `tidy_disambiguate_terms()` will not
 change any term if there is no `group` column in `x`. The original term
 value is kept in a new column `original_term`.
@@ -33,8 +33,8 @@ tidy_disambiguate_terms(x, sep = ".", model = tidy_get_model(x), quiet = FALSE)
 - quiet:
 
   (`logical`)  
-  Whether `broom.helpers` should not return a message when requested
-  output cannot be generated. Default is `FALSE`.
+  Whether to avoid returning a message when requested output cannot be
+  generated. Default is `FALSE`.
 
 ## See also
 

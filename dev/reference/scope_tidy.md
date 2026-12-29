@@ -1,10 +1,10 @@
-# Scoping a tidy tibble allowing to tidy select
+# Scoping a tidy tibble to allow tidy selection
 
 This function uses the information from a model tidy tibble to generate
-a data frame exposing the different variables of the model, data frame
-that could be used for tidy selection. In addition, columns
-`"var_type"`, `"var_class"` and `"contrasts_type"` are scoped and their
-values are added as attributes to the data frame. For example, if
+a data frame exposing the different variables of the model, which could
+be used for tidy selection. In addition, columns `"var_type"`,
+`"var_class"` and `"contrasts_type"` are scoped and their values are
+added as attributes to the data frame. For example, if
 `var_type='continuous'` for variable `"age"`, then the attribute
 `attr(.$age, 'gtsummary.var_type') <- 'continuous'` is set. That
 attribute is then used in a selector like
@@ -78,7 +78,7 @@ scope_tidy(tt, data = model_get_model_frame(mod)) |> str()
 #>   .. ..- attr(*, "order")= int [1:3] 1 1 2
 #>   .. ..- attr(*, "intercept")= int 1
 #>   .. ..- attr(*, "response")= int 1
-#>   .. ..- attr(*, ".Environment")=<environment: 0x55b61b5f58a0> 
+#>   .. ..- attr(*, ".Environment")=<environment: 0x5622c3d58b38> 
 #>   .. ..- attr(*, "predvars")= language list(Sepal.Length, Sepal.Width, Species)
 #>   .. ..- attr(*, "dataClasses")= Named chr [1:3] "numeric" "numeric" "factor"
 #>   .. .. ..- attr(*, "names")= chr [1:3] "Sepal.Length" "Sepal.Width" "Species"

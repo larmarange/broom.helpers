@@ -21,7 +21,7 @@ Remove backticks around variable names
   Optional vector of variable names, could be obtained with
   [model_list_variables(only_variable =
   TRUE)](https://larmarange.github.io/broom.helpers/dev/reference/model_list_variables.md),
-  to properly take into account interaction only terms/variables.
+  to properly take into account interaction-only terms/variables.
 
 ## See also
 

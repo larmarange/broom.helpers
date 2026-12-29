@@ -1,14 +1,14 @@
-# Add references rows for categorical variables
+# Add reference rows for categorical variables
 
 For categorical variables with a treatment contrast
 ([`stats::contr.treatment()`](https://rdrr.io/r/stats/contrast.html)), a
 SAS contrast
-([`stats::contr.SAS()`](https://rdrr.io/r/stats/contrast.html)) a sum
+([`stats::contr.SAS()`](https://rdrr.io/r/stats/contrast.html)), a sum
 contrast
-([`stats::contr.sum()`](https://rdrr.io/r/stats/contrast.html)), or
+([`stats::contr.sum()`](https://rdrr.io/r/stats/contrast.html)), or a
 successive differences contrast
-([`MASS::contr.sdif()`](https://rdrr.io/pkg/MASS/man/contr.sdif.html))
-add a reference row.
+([`MASS::contr.sdif()`](https://rdrr.io/pkg/MASS/man/contr.sdif.html)),
+a reference row will be added.
 
 ## Usage
 
@@ -31,7 +31,7 @@ tidy_add_reference_rows(
 - no_reference_row:
 
   ([`tidy-select`](https://dplyr.tidyverse.org/reference/dplyr_tidy_select.html))  
-  Variables for those no reference row should be added. See also
+  Variables for which no reference row should be added. See also
   [`all_categorical()`](https://larmarange.github.io/broom.helpers/dev/reference/select_helpers.md)
   and
   [`all_dichotomous()`](https://larmarange.github.io/broom.helpers/dev/reference/select_helpers.md).
@@ -44,8 +44,8 @@ tidy_add_reference_rows(
 - quiet:
 
   (`logical`)  
-  Whether `broom.helpers` should not return a message when requested
-  output cannot be generated. Default is `FALSE`.
+  Whether to avoid returning a message when requested output cannot be
+  generated. Default is `FALSE`.
 
 ## Details
 

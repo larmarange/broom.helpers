@@ -64,12 +64,12 @@ A <code><a href="https://rdrr.io/pkg/multgee/man/nomLORgee.html" class="external
 
 <dt id="arg-conf-int">conf.int<a class="anchor" aria-label="anchor" href="#arg-conf-int"></a></dt>
 <dd><p>(<code>logical</code>)<br>
-Whether or not to include a confidence interval in the tidied output.</p></dd>
+Whether to include a confidence interval in the tidied output.</p></dd>
 
 
 <dt id="arg-conf-level">conf.level<a class="anchor" aria-label="anchor" href="#arg-conf-level"></a></dt>
 <dd><p>(<code>numeric</code>)<br>
-The confidence level to use for the confidence interval (between <code>0</code> ans <code>1</code>).</p></dd>
+The confidence level to use for the confidence interval (between <code>0</code> and <code>1</code>).</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -78,7 +78,7 @@ The confidence level to use for the confidence interval (between <code>0</code> 
 </dl></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>To be noted, for <code><a href="https://rdrr.io/pkg/multgee/man/nomLORgee.html" class="external-link">multgee::nomLORgee()</a></code>, the baseline <code>y</code> category is the
+    <p>Note that, for <code><a href="https://rdrr.io/pkg/multgee/man/nomLORgee.html" class="external-link">multgee::nomLORgee()</a></code>, the baseline <code>y</code> category is the
 latest modality of <code>y</code>.</p>
     </div>
     <div class="section level2">
@@ -102,7 +102,7 @@ latest modality of <code>y</code>.</p>
 <span class="r-in"><span>  <span class="va">h</span> <span class="op">&lt;-</span> <span class="va">housing</span></span></span>
 <span class="r-in"><span>  <span class="va">h</span><span class="op">$</span><span class="va">status</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>    <span class="va">h</span><span class="op">$</span><span class="va">y</span>,</span></span>
-<span class="r-in"><span>    labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"street"</span>, <span class="st">"community"</span>, <span class="st">"independant"</span><span class="op">)</span></span></span>
+<span class="r-in"><span>    labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"street"</span>, <span class="st">"community"</span>, <span class="st">"independent"</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span>  <span class="va">mod</span> <span class="op">&lt;-</span> <span class="fu">multgee</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/multgee/man/nomLORgee.html" class="external-link">nomLORgee</a></span><span class="op">(</span></span></span>

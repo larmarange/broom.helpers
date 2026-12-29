@@ -2,7 +2,7 @@
 
 Computes pairwise contrasts with
 [`emmeans::emmeans()`](https://rvlenth.github.io/emmeans/reference/emmeans.html)
-and add them to the results tibble. Works only with models supported by
+and adds them to the results tibble. Works only with models supported by
 `emmeans`, see
 [`vignette("models", package = "emmeans")`](https://rvlenth.github.io/emmeans/articles/models.html).
 
@@ -31,9 +31,8 @@ tidy_add_pairwise_contrasts(
 
 - variables:
 
-  include
   ([`tidy-select`](https://dplyr.tidyverse.org/reference/dplyr_tidy_select.html))  
-  Variables for those pairwise contrasts should be added. Default is
+  Variables for which pairwise contrasts should be added. Default is
   [`all_categorical()`](https://larmarange.github.io/broom.helpers/dev/reference/select_helpers.md).
 
 - keep_model_terms:
@@ -58,13 +57,14 @@ tidy_add_pairwise_contrasts(
 - conf.level:
 
   (`numeric`)  
-  Confidence level, by default use the value indicated previously in
-  [`tidy_and_attach()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_attach_model.md).
+  Confidence level. By default, the value previously indicated in
+  [`tidy_and_attach()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_attach_model.md)
+  is used.
 
 - emmeans_args:
 
   (`list`)  
-  List of additional parameter to pass to
+  List of additional parameters to pass to
   [`emmeans::emmeans()`](https://rvlenth.github.io/emmeans/reference/emmeans.html)
   when computing pairwise contrasts.
 
@@ -76,8 +76,8 @@ tidy_add_pairwise_contrasts(
 - quiet:
 
   (`logical`)  
-  Whether `broom.helpers` should not return a message when requested
-  output cannot be generated. Default is `FALSE`.
+  Whether to avoid returning a message when requested output cannot be
+  generated. Default is `FALSE`.
 
 ## Note
 
@@ -85,7 +85,7 @@ If the `contrasts` column is not yet available in `x`,
 [`tidy_add_contrasts()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_add_contrasts.md)
 will be automatically applied.
 
-For multi-components models, such as zero-inflated Poisson or beta
+For multi-component models, such as zero-inflated Poisson or beta
 regression, support of pairwise contrasts is still experimental.
 
 ## See also

@@ -36,7 +36,7 @@ tidy_select_variables(x, include = everything(), model = tidy_get_model(x))
 
 ## Value
 
-The `x` tibble limited to the included variables (and eventually the
+The `x` tibble limited to the included variables (and possibly the
 intercept), sorted according to the `include` parameter.
 
 ## Details

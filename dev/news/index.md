@@ -2,6 +2,17 @@
 
 ## broom.helpers (development version)
 
+**Fixes**
+
+- [`tidy_coxphms()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_coxphms.md)
+  fixed when variable names contain underscores
+- [`model_get_coefficients_type()`](https://larmarange.github.io/broom.helpers/dev/reference/model_get_coefficients_type.md)
+  fixed for `brmsfit` models with the `dirichlet_multinomial` family
+- many fixes in documentation and user-facing messages (typos, grammar,
+  incorrect column counts, inverted observed-proportion formula in
+  [`tidy_add_n()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_add_n.md)
+  documentation)
+
 ## broom.helpers 1.23.0
 
 CRAN release: 2026-08-20

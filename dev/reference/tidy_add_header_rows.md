@@ -1,10 +1,10 @@
-# Add header rows variables with several terms
+# Add header rows for variables with several terms
 
 For variables with several terms (usually categorical variables but
 could also be the case of continuous variables with polynomial terms or
 splines), `tidy_add_header_rows()` will add an additional row per
 variable, where `label` will be equal to `var_label`. These additional
-rows could be identified with `header_row` column.
+rows could be identified with the `header_row` column.
 
 ## Usage
 
@@ -40,8 +40,8 @@ tidy_add_header_rows(
 - quiet:
 
   (`logical`)  
-  Whether `broom.helpers` should not return a message when requested
-  output cannot be generated. Default is `FALSE`.
+  Whether to avoid returning a message when requested output cannot be
+  generated. Default is `FALSE`.
 
 - strict:
 
@@ -51,16 +51,17 @@ tidy_add_header_rows(
 
 ## Details
 
-The `show_single_row` argument allows to specify a list of dichotomous
-variables that should be displayed on a single row instead of two rows.
+The `show_single_row` argument allows you to specify a list of
+dichotomous variables that should be displayed on a single row instead
+of two rows.
 
 The added `header_row` column will be equal to:
 
-- `TRUE` for an header row;
+- `TRUE` for a header row;
 
-- `FALSE` for a normal row of a variable with an header row;
+- `FALSE` for a normal row of a variable with a header row;
 
-- `NA` for variables without an header row.
+- `NA` for variables without a header row.
 
 If the `label` column is not yet available in `x`,
 [`tidy_add_term_labels()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_add_term_labels.md)

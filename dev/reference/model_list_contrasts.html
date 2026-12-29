@@ -61,17 +61,17 @@ A model object.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A tibble with three columns:</p><ul><li><p><code>variable</code>: variable name</p></li>
+    <p>A tibble with four columns:</p><ul><li><p><code>variable</code>: variable name</p></li>
 <li><p><code>contrasts</code>: contrasts used</p></li>
 <li><p><code>contrasts_type</code>: type of contrasts
-("treatment", "sum", "poly", "helmert", "sdiff, "other" or "no.contrast")</p></li>
+("treatment", "sum", "poly", "helmert", "sdif", "other" or "no.contrast")</p></li>
 <li><p><code>reference</code>: for variables with treatment, SAS
 or sum contrasts, position of the reference level</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>For models with no intercept, no contrasts will be applied to one of the
-categorical variable. In such case, one dummy term will be returned for each
+categorical variables. In such a case, one dummy term will be returned for each
 level of the categorical variable.</p>
     </div>
     <div class="section level2">

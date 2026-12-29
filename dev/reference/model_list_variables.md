@@ -71,7 +71,7 @@ model_list_variables(
 
 ## Value
 
-A tibble with three columns:
+A tibble with four columns:
 
 - `variable`: the corresponding variable
 

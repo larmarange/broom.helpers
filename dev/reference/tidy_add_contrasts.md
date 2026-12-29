@@ -25,9 +25,9 @@ tidy_add_contrasts(x, model = tidy_get_model(x), quiet = FALSE)
 - quiet:
 
   (`logical`)  
-  Whether broom.helpers should not return a message when
+  Whether to avoid returning a message when
   [`tidy_disambiguate_terms()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_disambiguate_terms.md)
-  was already applied
+  was already applied.
 
 ## Details
 
