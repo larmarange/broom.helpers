@@ -1,5 +1,11 @@
 # broom.helpers (development version)
 
+**Compatibility**
+
+- use lavaan public interface (`lavaan::parTable()` and `lavaan::varTable()`)
+  instead of internal slots of fitted lavaan objects, for future compatibility
+  with lavaan 2.0 (#318)
+
 **Fixes**
 
 - `tidy_coxphms()` fixed when variable names contain underscores

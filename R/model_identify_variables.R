@@ -86,14 +86,18 @@ model_identify_variables.default <- function(model) {
 #' @export
 model_identify_variables.lavaan <- function(model) {
   tibble::tibble(
-    term = paste(model@ParTable$lhs, model@ParTable$op, model@ParTable$rhs),
-    variable = .clean_backticks(model@ParTable$lhs)
+    term = paste(
+      lavaan::parTable(model)$lhs,
+      lavaan::parTable(model)$op,
+      lavaan::parTable(model)$rhs
+    ),
+    variable = .clean_backticks(lavaan::parTable(model)$lhs)
   ) |>
     dplyr::left_join(
       tibble::tibble(
-        variable = .clean_backticks(model@Data@ov$name),
-        var_class = model@Data@ov$type,
-        var_nlevels = model@Data@ov$nlev
+        variable = .clean_backticks(lavaan::varTable(model)$name),
+        var_class = lavaan::varTable(model)$type,
+        var_nlevels = lavaan::varTable(model)$nlev
       ),
       by = "variable"
     ) |>

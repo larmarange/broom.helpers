@@ -143,12 +143,12 @@ model_list_variables.lavaan <- function(model,
                                         add_var_type = FALSE,
                                         instrumental_suffix = " (instrumental)") {
   res <- tibble::tibble(
-    variable = .clean_backticks(unique(model@ParTable$lhs))
+    variable = .clean_backticks(unique(lavaan::parTable(model)$lhs))
   ) |>
     dplyr::left_join(
       tibble::tibble(
-        variable = .clean_backticks(model@Data@ov$name),
-        var_class = model@Data@ov$type
+        variable = .clean_backticks(lavaan::varTable(model)$name),
+        var_class = lavaan::varTable(model)$type
       ),
       by = "variable"
     ) |>
