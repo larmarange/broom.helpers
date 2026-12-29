@@ -1,5 +1,11 @@
 # broom.helpers (development version)
 
+**Compatibility**
+
+- use lavaan public interface (`lavaan::parTable()` and `lavaan::varTable()`)
+  instead of internal slots of fitted lavaan objects, for future compatibility
+  with lavaan 2.0 (#318)
+
 # broom.helpers 1.23.0
 
 **New supported models**

@@ -551,7 +551,7 @@ test_that("model_identify_variables() works with lavaan::lavaan", {
   res <- mod |> model_identify_variables()
   expect_equal(
     res$variable,
-    mod@ParTable$lhs
+    lavaan::parTable(mod)$lhs
   )
   expect_no_error(mod |> tidy_and_attach() |> tidy_identify_variables())
   expect_vector(
