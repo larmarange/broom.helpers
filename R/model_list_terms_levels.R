@@ -15,7 +15,7 @@
 #' For successive differences contrasts, how should term
 #' levels be named? `"diff"` for `"B - A"` (default), `"ratio"` for `"B / A"`.
 #' @return
-#' A tibble with ten columns:
+#' A tibble with eleven columns:
 #' * `variable`: variable
 #' * `contrasts_type`: type of contrasts ("sum" or "treatment")
 #' * `term`: term name
@@ -27,7 +27,7 @@
 #' * `var_nlevels`: number of levels in this variable
 #' * `dichotomous`: logical indicating if the variable is dichotomous
 #' * `label`: term label (by default equal to term level)
-#' The first nine columns can be used in `label_pattern`.
+#' The first ten columns can be used in `label_pattern`.
 #' @export
 #' @family model_helpers
 #' @examples

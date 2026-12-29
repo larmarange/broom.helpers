@@ -8,7 +8,7 @@
 #' @param x (`data.frame`)\cr
 #' A tidy tibble as produced by `tidy_*()` functions.
 #' @param exponentiate (`logical`)\cr
-#' Whether or not to exponentiate the coefficient estimates. It should be
+#' Whether to exponentiate the coefficient estimates. It should be
 #' consistent with the original call to [broom::tidy()].
 #' @param model (a model object, e.g. `glm`)\cr
 #' The corresponding model, if not attached to `x`.
@@ -40,7 +40,7 @@ tidy_add_coefficients_type <- function(
   model = tidy_get_model(x)
 ) {
   if (is.null(exponentiate) || !is.logical(exponentiate)) {
-    cli::cli_abort("'exponentiate' is not provided. You need to pass it explicitely.")
+    cli::cli_abort("'exponentiate' is not provided. You need to pass it explicitly.")
   }
 
   if (is.null(model)) {

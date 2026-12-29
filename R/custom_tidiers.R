@@ -5,9 +5,9 @@
 #' @param x (a model object, e.g. `glm`)\cr
 #' A model to be tidied.
 #' @param conf.int (`logical`)\cr
-#' Whether or not to include a confidence interval in the tidied output.
+#' Whether to include a confidence interval in the tidied output.
 #' @param conf.level (`numeric`)\cr
-#' The confidence level to use for the confidence interval (between `0` ans `1`).
+#' The confidence level to use for the confidence interval (between `0` and `1`).
 #' @param ... Additional parameters passed to [parameters::model_parameters()].
 #' @note
 #' For [betareg::betareg()] models, the component column in the results is
@@ -76,9 +76,9 @@ tidy_parameters <- function(x, conf.int = TRUE, conf.level = .95, ...) {
 #' @param x (a model object, e.g. `glm`)\cr
 #' A model to be tidied.
 #' @param conf.int (`logical`)\cr
-#' Whether or not to include a confidence interval in the tidied output.
+#' Whether to include a confidence interval in the tidied output.
 #' @param conf.level (`numeric`)\cr
-#' The confidence level to use for the confidence interval (between `0` ans `1`).
+#' The confidence level to use for the confidence interval (between `0` and `1`).
 #' @param ... Additional parameters passed to `broom::tidy()` or
 #' `parameters::model_parameters()`.
 #' @note
@@ -300,7 +300,7 @@ tidy_with_broom_or_parameters <- function(x, conf.int = TRUE, conf.level = .95, 
   res
 }
 
-#' Tidy with `broom::tidy()` and checks that all arguments are used
+#' Tidy with `broom::tidy()` and check that all arguments are used
 #'
 #' @param x (a model object, e.g. `glm`)\cr
 #' A model to be tidied.
@@ -320,12 +320,12 @@ tidy_broom <- function(x, ...) {
 #' @param x (`LORgee`)\cr
 #' A `multgee::nomLORgee()` or a `multgee::ordLORgee()` model.
 #' @param conf.int (`logical`)\cr
-#' Whether or not to include a confidence interval in the tidied output.
+#' Whether to include a confidence interval in the tidied output.
 #' @param conf.level (`numeric`)\cr
-#' The confidence level to use for the confidence interval (between `0` ans `1`).
+#' The confidence level to use for the confidence interval (between `0` and `1`).
 #' @param ... Additional parameters passed to `parameters::model_parameters()`.
 #' @details
-#' To be noted, for `multgee::nomLORgee()`, the baseline `y` category is the
+#' Note that, for `multgee::nomLORgee()`, the baseline `y` category is the
 #' latest modality of `y`.
 #'
 #' @export
@@ -337,7 +337,7 @@ tidy_broom <- function(x, ...) {
 #'   h <- housing
 #'   h$status <- factor(
 #'     h$y,
-#'     labels = c("street", "community", "independant")
+#'     labels = c("street", "community", "independent")
 #'   )
 #'
 #'   mod <- multgee::nomLORgee(
@@ -399,9 +399,9 @@ tidy_multgee <- function(x, conf.int = TRUE, conf.level = .95, ...) {
 #' @param x (`zeroinfl` or `hurdle`)\cr
 #' A `pscl::zeroinfl()` or a `pscl::hurdle()` model.
 #' @param conf.int (`logical`)\cr
-#' Whether or not to include a confidence interval in the tidied output.
+#' Whether to include a confidence interval in the tidied output.
 #' @param conf.level (`numeric`)\cr
-#' The confidence level to use for the confidence interval (between `0` ans `1`).
+#' The confidence level to use for the confidence interval (between `0` and `1`).
 #' @param component (`string`)\cr
 #' `NULL` or one of `"all"`, `"conditional"`, `"zi"`, or `"zero_inflated"`.
 #' @param ... Additional parameters passed to `parameters::model_parameters()`.
@@ -458,14 +458,14 @@ tidy_zeroinfl <- function(
 #' A tidier for models generated with `VGAM::vglm()` or `VGAM::vgam()`.
 #' Term names will be updated to be consistent with generic models. The original
 #' term names are preserved in an `"original_term"` column. Depending on the
-#' model, additional column `"group"`, `"component"` and/or `"y.level"` may be
+#' model, additional columns `"group"`, `"component"` and/or `"y.level"` may be
 #' added to the results.
 #' @param x (`vglm` or `vgam`)\cr
 #' A `VGAM::vglm()` or a `VGAM::vgam()` model.
 #' @param conf.int (`logical`)\cr
-#' Whether or not to include a confidence interval in the tidied output.
+#' Whether to include a confidence interval in the tidied output.
 #' @param conf.level (`numeric`)\cr
-#' The confidence level to use for the confidence interval (between `0` ans `1`).
+#' The confidence level to use for the confidence interval (between `0` and `1`).
 #' @param ... Additional parameters passed to `parameters::model_parameters()`.
 #' @export
 #' @family custom_tidiers
@@ -577,14 +577,14 @@ tidy_vgam <- function(
 #' A tidier for models generated with `svyVGAM::svy_vglm()`.
 #' Term names will be updated to be consistent with generic models. The original
 #' term names are preserved in an `"original_term"` column. Depending on the
-#' model, additional column `"group"`, `"component"` and/or `"y.level"` may be
+#' model, additional columns `"group"`, `"component"` and/or `"y.level"` may be
 #' added to the results.
 #' @param x (`svy_vglm`)\cr
 #' A `svyVGAM::svy_vglm()` model.
 #' @param conf.int (`logical`)\cr
-#' Whether or not to include a confidence interval in the tidied output.
+#' Whether to include a confidence interval in the tidied output.
 #' @param conf.level (`numeric`)\cr
-#' The confidence level to use for the confidence interval (between `0` ans `1`).
+#' The confidence level to use for the confidence interval (between `0` and `1`).
 #' @param ... Additional parameters passed to `parameters::model_parameters()`.
 #' @export
 #' @family custom_tidiers
@@ -628,15 +628,15 @@ tidy_svy_vglm <- function(
 #' Term names will be updated to be consistent with generic models. The original
 #' term names are preserved in an `"original_term"` column. An additional column
 #' `"state"` will be added to provide status detail (i.e. the right part of
-#' original terms) and a column `"y.level"` will be populated by using values
+#' the original terms) and a column `"y.level"` will be populated by using values
 #' stored in `x$states`.
 #' @param x (`coxphms`)\cr
 #' A `survival::coxphms.object` model.
 #' @param conf.int (`logical`)\cr
-#' Whether or not to include a confidence interval in the tidied output.
+#' Whether to include a confidence interval in the tidied output.
 #' @param conf.level (`numeric`)\cr
 #' The confidence level to use for the confidence interval
-#' (between `0` ans `1`).
+#' (between `0` and `1`).
 #' @param ... Additional parameters passed to `parameters::model_parameters()`.
 #' @export
 #' @family custom_tidiers

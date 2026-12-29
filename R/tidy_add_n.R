@@ -7,7 +7,7 @@
 #' contributing to the model.
 #'
 #' For categorical variables coded with treatment or sum contrasts,
-#' each model term could be associated to only one level of the original
+#' each model term could be associated with only one level of the original
 #' categorical variable. Therefore, `n_obs` will correspond to the number of
 #' observations associated with that level. `n_obs` will also be computed for
 #' reference rows. For polynomial contrasts (defined with [stats::contr.poly()]),
@@ -24,7 +24,7 @@
 #'
 #' For binomial logistic models, `tidy_add_n()` will also return the
 #' corresponding number of events (`n_event`) for each term, taking into account
-#' any defined weights. Observed proportions could be obtained as `n_obs / n_event`.
+#' any defined weights. Observed proportions could be obtained as `n_event / n_obs`.
 #'
 #' Similarly, a number of events will be computed for multinomial logistic
 #' models (`nnet::multinom()`) for each level of the outcome (`y.level`),
@@ -32,7 +32,7 @@
 #'
 #' For Poisson models, `n_event` will be equal to the number of counts per term.
 #' In addition, a third column `exposure` will be computed. If no offset is
-#' defined, exposure is assumed to be equal to 1 (eventually multiplied by
+#' defined, exposure is assumed to be equal to 1 (possibly multiplied by
 #' weights) per observation. If an offset is defined, `exposure` will be equal
 #' to the (weighted) sum of the exponential of the offset (as a reminder, to
 #' model the effect of `x` on the ratio `y / z`, a Poisson model will be defined
@@ -45,13 +45,13 @@
 #' individuals `n_ind`. `tidy_add_n()` will also compute a (weighted) number of
 #' events (`n_event`) according to the definition of the [survival::Surv()]
 #' object.
-#' Exposure time is also returned in `exposure` column. It is equal to the
-#' (weighted) sum of the time variable if only one variable time is passed to
+#' Exposure time is also returned in the `exposure` column. It is equal to the
+#' (weighted) sum of the time variable if only one time variable is passed to
 #' [survival::Surv()], and to the (weighted) sum of `time2 - time` if two time
 #' variables are defined in [survival::Surv()].
 #'
 #' For competing risk regression models ([tidycmprsk::crr()]), `n_event` takes
-#' into account only the event of interest defined by `failcode.`
+#' into account only the event of interest defined by `failcode`.
 #'
 #' The (weighted) total number of observations (`N_obs`), of individuals
 #' (`N_ind`), of events (`N_event`) and of exposure time (`Exposure`) are

@@ -1,20 +1,20 @@
-#' Get pairwise comparison of the levels of a categorical variable
+#' Get pairwise comparisons of the levels of a categorical variable
 #'
-#' It is computed with [emmeans::emmeans()].
+#' They are computed with [emmeans::emmeans()].
 #'
 #' @param model (a model object, e.g. `glm`)\cr
 #' A model object.
 #' @param variables ([`tidy-select`][dplyr::dplyr_tidy_select])\cr
-#' Variables to add pairwise contrasts.
+#' Variables for which pairwise contrasts should be added.
 #' @param pairwise_reverse (`logical`)\cr
 #' Determines whether to use `"pairwise"` (if `TRUE`)
 #' or `"revpairwise"` (if `FALSE`), see [emmeans::contrast()].
-#' @param contrasts_adjust optional adjustment method when computing contrasts,
+#' @param contrasts_adjust Optional adjustment method when computing contrasts,
 #' see [emmeans::contrast()] (if `NULL`, use `emmeans` default)
 #' @param conf.level (`numeric`)\cr
 #' Level of confidence for confidence intervals (default: 95%).
-#' @param emmeans_args (`logical`)\cr
-#' List of additional parameter to pass to
+#' @param emmeans_args (`list`)\cr
+#' List of additional parameters to pass to
 #' [emmeans::emmeans()] when computing pairwise contrasts.
 #' @details
 #' For `pscl::zeroinfl()` and `pscl::hurdle()` models, pairwise contrasts are
@@ -118,7 +118,7 @@ model_get_pairwise_contrasts.default <- function(
 #' @export
 model_get_pairwise_contrasts.zeroinfl <- function(model, ...) {
   cli::cli_abort(c(
-    "Pairwise contrasts are not supported for multi-components model.",
+    "Pairwise contrasts are not supported for multi-component models.",
     "Use directly {.fn emmeans::emmeans}."
   ))
 }

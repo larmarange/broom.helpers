@@ -7,7 +7,7 @@
 #' - `all_dichotomous()` selects only type `"dichotomous"`
 #' - `all_interaction()` selects interaction terms from a regression model
 #' - `all_intercepts()` selects intercept terms from a regression model
-#' - `all_contrasts()` selects variables in regression model based on their type
+#' - `all_contrasts()` selects variables in a regression model based on their type
 #'   of contrast
 #' - `all_ran_pars()` and `all_ran_vals()` for random-effect parameters and
 #'   values from a mixed model
@@ -22,7 +22,7 @@
 #' `c("treatment", "sum", "poly", "helmert", "sdif", "other")`.
 #' @param continuous2 (`logical`)\cr
 #' Whether to include continuous2 variables, default is `TRUE`.
-#' For compatibility with `{gtsummary}`), see [`gtsummary::all_continuous2()`].
+#' For compatibility with `{gtsummary}`, see [`gtsummary::all_continuous2()`].
 #'
 #' @return A character vector of column names selected.
 #' @seealso [scope_tidy()]

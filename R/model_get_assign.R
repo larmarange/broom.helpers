@@ -1,4 +1,4 @@
-#' Get the assign attribute of model matrix of a model
+#' Get the assign attribute of the model matrix of a model
 #'
 #' Return the assign attribute attached to the object returned by
 #' [stats::model.matrix()].

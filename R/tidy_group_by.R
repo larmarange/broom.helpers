@@ -3,7 +3,7 @@
 #' Indicates that results should be grouped. By default
 #' (`group_by = auto_group_by()`), results will be grouped according to the
 #' `y.level` column (for multinomial models) or the `component` column
-#' (multi-components models) if any.
+#' (multi-component models) if any.
 #' @param x (`data.frame`)\cr
 #' A tidy tibble as produced by `tidy_*()` functions.
 #' @param group_by ([`tidy-select`][dplyr::dplyr_tidy_select])\cr

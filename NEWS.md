@@ -5,6 +5,9 @@
 - `tidy_coxphms()` fixed when variable names contain underscores
 - `model_get_coefficients_type()` fixed for `brmsfit` models with the
   `dirichlet_multinomial` family
+- many fixes in documentation and user-facing messages (typos, grammar,
+  incorrect column counts, inverted observed-proportion formula in
+  `tidy_add_n()` documentation)
 
 # broom.helpers 1.23.0
 
