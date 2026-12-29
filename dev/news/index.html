@@ -39,7 +39,9 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="broomhelpers-development-version">broom.helpers (development version)<a class="anchor" aria-label="anchor" href="#broomhelpers-development-version"></a></h2>
-<p><strong>Fixes</strong></p>
+<p><strong>Compatibility</strong></p>
+<ul><li>use lavaan public interface (<code><a href="https://rdrr.io/pkg/lavaan/man/parTable.html" class="external-link">lavaan::parTable()</a></code> and <code><a href="https://rdrr.io/pkg/lavaan/man/varTable.html" class="external-link">lavaan::varTable()</a></code>) instead of internal slots of fitted lavaan objects, for future compatibility with lavaan 2.0 (<a href="https://github.com/larmarange/broom.helpers/issues/318" class="external-link">#318</a>)</li>
+</ul><p><strong>Fixes</strong></p>
 <ul><li>
 <code><a href="../reference/tidy_coxphms.html">tidy_coxphms()</a></code> fixed when variable names contain underscores</li>
 <li>

@@ -2,6 +2,16 @@
 
 ## broom.helpers (development version)
 
+**Compatibility**
+
+- use lavaan public interface
+  ([`lavaan::parTable()`](https://rdrr.io/pkg/lavaan/man/parTable.html)
+  and
+  [`lavaan::varTable()`](https://rdrr.io/pkg/lavaan/man/varTable.html))
+  instead of internal slots of fitted lavaan objects, for future
+  compatibility with lavaan 2.0
+  ([\#318](https://github.com/larmarange/broom.helpers/issues/318))
+
 **Fixes**
 
 - [`tidy_coxphms()`](https://larmarange.github.io/broom.helpers/dev/reference/tidy_coxphms.md)
