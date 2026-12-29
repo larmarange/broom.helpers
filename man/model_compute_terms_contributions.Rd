@@ -14,9 +14,9 @@ model_compute_terms_contributions(model)
 A model object.}
 }
 \description{
-Used for \code{\link[=model_get_n]{model_get_n()}}. For each row and term, equal 1 if this row should
-be taken into account in the estimate of the number of observations,
-0 otherwise.
+Used for \code{\link[=model_get_n]{model_get_n()}}. For each row and term, the value is 1 if this row
+should be taken into account in the estimate of the number of observations,
+and 0 otherwise.
 }
 \details{
 This function does not cover \code{lavaan} models (\code{NULL} is returned).

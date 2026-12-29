@@ -34,10 +34,10 @@ alternatively, it could also be the string \code{"auto"} (default) or
 \code{"no_interaction"}.}
 
 \item{conf.int}{(\code{logical})\cr
-Whether or not to include a confidence interval in the tidied output.}
+Whether to include a confidence interval in the tidied output.}
 
 \item{conf.level}{(\code{numeric})\cr
-The confidence level to use for the confidence interval (between \code{0} ans \code{1}).}
+The confidence level to use for the confidence interval (between \code{0} and \code{1}).}
 
 \item{...}{Additional parameters passed to
 \code{marginaleffects::avg_predictions()}.}
@@ -83,7 +83,7 @@ obtained by indicating \code{newdata = "mean"}. Other assumptions are possible,
 see the help file of \code{marginaleffects::avg_predictions()}.
 
 \code{tidy_marginal_predictions()} will compute marginal predictions for each
-variable or combination of variables, before stacking the results in a unique
+variable or combination of variables, before stacking the results in a single
 tibble. This is why \code{tidy_marginal_predictions()} has a \code{variables_list}
 argument consisting of a list of specifications that will be passed
 sequentially to the \code{variables} argument of \code{marginaleffects::avg_predictions()}.
@@ -93,7 +93,7 @@ generate a suitable list to be used with \code{variables_list}. By default, all
 unique values are retained for categorical variables and \code{fivenum} (i.e.
 Tukey's five numbers, minimum, quartiles and maximum) for continuous variables.
 When \code{interactions = FALSE}, \code{variables_to_predict()} will return a list of
-all individual variables used in the model. If \code{interactions = FALSE}, it
+all individual variables used in the model. If \code{interactions = TRUE}, it
 will search for higher order combinations of variables (see
 \code{model_list_higher_order_variables()}).
 

@@ -33,7 +33,7 @@ all_contrasts(
 \arguments{
 \item{continuous2}{(\code{logical})\cr
 Whether to include continuous2 variables, default is \code{TRUE}.
-For compatibility with \code{{gtsummary}}), see \code{\link[gtsummary:all_continuous2]{gtsummary::all_continuous2()}}.}
+For compatibility with \code{{gtsummary}}, see \code{\link[gtsummary:all_continuous2]{gtsummary::all_continuous2()}}.}
 
 \item{dichotomous}{(\code{logical})\cr
 Whether to include dichotomous variables, default is \code{TRUE}.}
@@ -55,7 +55,7 @@ functions for selecting columns of data frames (and other items as well).
 \item \code{all_dichotomous()} selects only type \code{"dichotomous"}
 \item \code{all_interaction()} selects interaction terms from a regression model
 \item \code{all_intercepts()} selects intercept terms from a regression model
-\item \code{all_contrasts()} selects variables in regression model based on their type
+\item \code{all_contrasts()} selects variables in a regression model based on their type
 of contrast
 \item \code{all_ran_pars()} and \code{all_ran_vals()} for random-effect parameters and
 values from a mixed model

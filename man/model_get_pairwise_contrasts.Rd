@@ -2,7 +2,7 @@
 % Please edit documentation in R/model_get_pairwise_contrasts.R
 \name{model_get_pairwise_contrasts}
 \alias{model_get_pairwise_contrasts}
-\title{Get pairwise comparison of the levels of a categorical variable}
+\title{Get pairwise comparisons of the levels of a categorical variable}
 \usage{
 model_get_pairwise_contrasts(
   model,
@@ -18,24 +18,24 @@ model_get_pairwise_contrasts(
 A model object.}
 
 \item{variables}{(\code{\link[dplyr:dplyr_tidy_select]{tidy-select}})\cr
-Variables to add pairwise contrasts.}
+Variables for which pairwise contrasts should be added.}
 
 \item{pairwise_reverse}{(\code{logical})\cr
 Determines whether to use \code{"pairwise"} (if \code{TRUE})
 or \code{"revpairwise"} (if \code{FALSE}), see \code{\link[emmeans:contrast]{emmeans::contrast()}}.}
 
-\item{contrasts_adjust}{optional adjustment method when computing contrasts,
+\item{contrasts_adjust}{Optional adjustment method when computing contrasts,
 see \code{\link[emmeans:contrast]{emmeans::contrast()}} (if \code{NULL}, use \code{emmeans} default)}
 
 \item{conf.level}{(\code{numeric})\cr
 Level of confidence for confidence intervals (default: 95\%).}
 
-\item{emmeans_args}{(\code{logical})\cr
-List of additional parameter to pass to
+\item{emmeans_args}{(\code{list})\cr
+List of additional parameters to pass to
 \code{\link[emmeans:emmeans]{emmeans::emmeans()}} when computing pairwise contrasts.}
 }
 \description{
-It is computed with \code{\link[emmeans:emmeans]{emmeans::emmeans()}}.
+They are computed with \code{\link[emmeans:emmeans]{emmeans::emmeans()}}.
 }
 \details{
 For \code{pscl::zeroinfl()} and \code{pscl::hurdle()} models, pairwise contrasts are

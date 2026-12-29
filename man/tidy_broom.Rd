@@ -2,7 +2,7 @@
 % Please edit documentation in R/custom_tidiers.R
 \name{tidy_broom}
 \alias{tidy_broom}
-\title{Tidy with \code{broom::tidy()} and checks that all arguments are used}
+\title{Tidy with \code{broom::tidy()} and check that all arguments are used}
 \usage{
 tidy_broom(x, ...)
 }
@@ -13,7 +13,7 @@ A model to be tidied.}
 \item{...}{Additional parameters passed to \code{broom::tidy()}.}
 }
 \description{
-Tidy with \code{broom::tidy()} and checks that all arguments are used
+Tidy with \code{broom::tidy()} and check that all arguments are used
 }
 \seealso{
 Other custom_tidiers:

@@ -17,7 +17,7 @@ model_get_nlevels(model)
 A model object.}
 }
 \value{
-a tibble with two columns: \code{"variable"} and \code{"var_nlevels"}
+A tibble with two columns: \code{"variable"} and \code{"var_nlevels"}
 }
 \description{
 Get the number of levels for each factor used in \code{xlevels}

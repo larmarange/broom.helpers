@@ -20,8 +20,8 @@ tidy_add_pairwise_contrasts(
 \item{x}{(\code{data.frame})\cr
 A tidy tibble as produced by \verb{tidy_*()} functions.}
 
-\item{variables}{include (\code{\link[dplyr:dplyr_tidy_select]{tidy-select}})\cr
-Variables for those pairwise contrasts should be added.
+\item{variables}{(\code{\link[dplyr:dplyr_tidy_select]{tidy-select}})\cr
+Variables for which pairwise contrasts should be added.
 Default is  \code{\link[=all_categorical]{all_categorical()}}.}
 
 \item{keep_model_terms}{(\code{logical})\cr
@@ -36,22 +36,22 @@ Optional adjustment method when computing contrasts,
 see \code{\link[emmeans:contrast]{emmeans::contrast()}} (if \code{NULL}, use \code{emmeans} default).}
 
 \item{conf.level}{(\code{numeric})\cr
-Confidence level, by default use the value indicated
-previously in \code{\link[=tidy_and_attach]{tidy_and_attach()}}.}
+Confidence level. By default, the value previously indicated
+in \code{\link[=tidy_and_attach]{tidy_and_attach()}} is used.}
 
 \item{emmeans_args}{(\code{list})\cr
-List of additional parameter to pass to
+List of additional parameters to pass to
 \code{\link[emmeans:emmeans]{emmeans::emmeans()}} when computing pairwise contrasts.}
 
 \item{model}{(a model object, e.g. \code{glm})\cr
 The corresponding model, if not attached to \code{x}.}
 
 \item{quiet}{(\code{logical})\cr
-Whether \code{broom.helpers} should not return a message when requested output
+Whether to avoid returning a message when requested output
 cannot be generated. Default is \code{FALSE}.}
 }
 \description{
-Computes pairwise contrasts with \code{\link[emmeans:emmeans]{emmeans::emmeans()}} and add them to the
+Computes pairwise contrasts with \code{\link[emmeans:emmeans]{emmeans::emmeans()}} and adds them to the
 results tibble. Works only with models supported by \code{emmeans}, see
 \code{vignette("models", package = "emmeans")}.
 }
@@ -59,7 +59,7 @@ results tibble. Works only with models supported by \code{emmeans}, see
 If the \code{contrasts} column is not yet available in \code{x},
 \code{\link[=tidy_add_contrasts]{tidy_add_contrasts()}} will be automatically applied.
 
-For multi-components models, such as zero-inflated Poisson or beta
+For multi-component models, such as zero-inflated Poisson or beta
 regression, support of pairwise contrasts is still experimental.
 }
 \examples{

@@ -38,7 +38,7 @@ model_identify_variables(model)
 A model object.}
 }
 \value{
-A tibble with four columns:
+A tibble with five columns:
 \itemize{
 \item \code{term}: coefficients of the model
 \item \code{variable}: the corresponding variable

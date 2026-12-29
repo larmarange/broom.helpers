@@ -2,7 +2,7 @@
 % Please edit documentation in R/tidy_add_header_rows.R
 \name{tidy_add_header_rows}
 \alias{tidy_add_header_rows}
-\title{Add header rows variables with several terms}
+\title{Add header rows for variables with several terms}
 \usage{
 tidy_add_header_rows(
   x,
@@ -24,7 +24,7 @@ See also \code{\link[=all_dichotomous]{all_dichotomous()}}.}
 The corresponding model, if not attached to \code{x}.}
 
 \item{quiet}{(\code{logical})\cr
-Whether \code{broom.helpers} should not return a message when requested output
+Whether to avoid returning a message when requested output
 cannot be generated. Default is \code{FALSE}.}
 
 \item{strict}{(\code{logical})\cr
@@ -36,18 +36,18 @@ For variables with several terms (usually categorical variables but
 could also be the case of continuous variables with polynomial terms
 or splines), \code{tidy_add_header_rows()} will add an additional row
 per variable, where \code{label} will be equal to \code{var_label}.
-These additional rows could be identified with \code{header_row} column.
+These additional rows could be identified with the \code{header_row} column.
 }
 \details{
-The \code{show_single_row} argument allows to specify a list
+The \code{show_single_row} argument allows you to specify a list
 of dichotomous variables that should be displayed on a single row
 instead of two rows.
 
 The added \code{header_row} column will be equal to:
 \itemize{
-\item \code{TRUE} for an header row;
-\item \code{FALSE} for a normal row of a variable with an header row;
-\item \code{NA} for variables without an header row.
+\item \code{TRUE} for a header row;
+\item \code{FALSE} for a normal row of a variable with a header row;
+\item \code{NA} for variables without a header row.
 }
 
 If the \code{label} column is not yet available in \code{x},

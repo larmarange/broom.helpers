@@ -32,7 +32,7 @@ The corresponding model, if not attached to \code{x}.}
 \description{
 Will add variable labels in a \code{var_label} column, based on:
 \enumerate{
-\item labels provided in \code{labels} argument if provided;
+\item labels provided in the \code{labels} argument if provided;
 \item variable labels defined in the original data frame with
 the \code{label} attribute (cf. \code{\link[labelled:var_label]{labelled::var_label()}});
 \item variable name otherwise.

@@ -2,7 +2,7 @@
 % Please edit documentation in R/scope_tidy.R
 \name{scope_tidy}
 \alias{scope_tidy}
-\title{Scoping a tidy tibble allowing to tidy select}
+\title{Scoping a tidy tibble to allow tidy selection}
 \usage{
 scope_tidy(x, data = NULL)
 }
@@ -20,7 +20,7 @@ A data frame.
 \description{
 This function uses the information from a model tidy tibble to generate
 a data frame exposing the different variables of the model,
-data frame that could be used for tidy selection. In addition, columns
+which could be used for tidy selection. In addition, columns
 \code{"var_type"}, \code{"var_class"} and \code{"contrasts_type"} are scoped and their
 values are added as attributes to the data frame.
 For example, if \code{var_type='continuous'} for variable \code{"age"}, then the

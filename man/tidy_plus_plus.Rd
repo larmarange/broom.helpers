@@ -2,7 +2,7 @@
 % Please edit documentation in R/tidy_plus_plus.R
 \name{tidy_plus_plus}
 \alias{tidy_plus_plus}
-\title{Tidy a model and compute additional informations}
+\title{Tidy a model and compute additional information}
 \usage{
 tidy_plus_plus(
   model,
@@ -56,7 +56,7 @@ Should confidence intervals be computed? (see \code{\link[broom:tidy]{broom::tid
 Level of confidence for confidence intervals (default: 95\%).}
 
 \item{exponentiate}{(\code{logical})\cr
-Whether or not to exponentiate the coefficient estimates.
+Whether to exponentiate the coefficient estimates.
 This is typical for logistic, Poisson and Cox models,
 but a bad idea if there is no log or logit link; defaults to \code{FALSE}.}
 
@@ -94,14 +94,14 @@ Separator for \code{\link[=tidy_disambiguate_terms]{tidy_disambiguate_terms()}}.
 Should reference rows be added?}
 
 \item{no_reference_row}{(\code{\link[dplyr:dplyr_tidy_select]{tidy-select}})\cr
-Variables for those no reference row should be added,
+Variables for which no reference row should be added,
 when \code{add_reference_rows = TRUE}.}
 
 \item{add_pairwise_contrasts}{(\code{logical})\cr
 Apply \code{\link[=tidy_add_pairwise_contrasts]{tidy_add_pairwise_contrasts()}}?}
 
 \item{pairwise_variables}{(\code{\link[dplyr:dplyr_tidy_select]{tidy-select}})\cr
-Variables to add pairwise contrasts.}
+Variables for which pairwise contrasts should be added.}
 
 \item{keep_model_terms}{(\code{logical})\cr
 Keep original model terms for variables where
@@ -116,7 +116,7 @@ Optional adjustment method when computing contrasts,
 see \code{\link[emmeans:contrast]{emmeans::contrast()}} (if \code{NULL}, use \code{emmeans} default).}
 
 \item{emmeans_args}{(\code{list})\cr
-List of additional parameter to pass to
+List of additional parameters to pass to
 \code{\link[emmeans:emmeans]{emmeans::emmeans()}} when computing pairwise contrasts.}
 
 \item{add_estimate_to_reference_rows}{(\code{logical})\cr
@@ -155,14 +155,14 @@ Custom function applied to the results at the end of
 \code{tidy_plus_plus()} (see note)}
 
 \item{quiet}{(\code{logical})\cr
-Whether \code{broom.helpers} should not return a message when requested output
+Whether to avoid returning a message when requested output
 cannot be generated. Default is \code{FALSE}.}
 
 \item{strict}{(\code{logical})\cr
 Whether \code{broom.helpers} should return an error
 when requested output cannot be generated. Default is \code{FALSE}.}
 
-\item{...}{other arguments passed to \code{tidy_fun()}}
+\item{...}{Other arguments passed to \code{tidy_fun()}.}
 }
 \description{
 This function will apply sequentially:
@@ -187,7 +187,7 @@ This function will apply sequentially:
 }
 \note{
 \code{tidy_post_fun} is applied to the result at the end of \code{tidy_plus_plus()}
-and receive only one argument (the result of \code{tidy_plus_plus()}). However,
+and receives only one argument (the result of \code{tidy_plus_plus()}). However,
 if needed, the model is still attached to the tibble as an attribute, even
 if \code{keep_model = FALSE}. Therefore, it is possible to use \code{\link[=tidy_get_model]{tidy_get_model()}}
 within \code{tidy_fun} if, for any reason, you need to access the source model.

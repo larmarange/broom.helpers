@@ -14,12 +14,12 @@ A tidy tibble as produced by \verb{tidy_*()} functions.}
 The corresponding model, if not attached to \code{x}.}
 
 \item{quiet}{(\code{logical})\cr
-Whether \code{broom.helpers} should not return a message when requested output
+Whether to avoid returning a message when requested output
 cannot be generated. Default is \code{FALSE}.}
 }
 \description{
 \code{tidy_identify_variables()} will add to the tidy tibble
-three additional columns: \code{variable}, \code{var_class}, \code{var_type} and \code{var_nlevels}.
+four additional columns: \code{variable}, \code{var_class}, \code{var_type} and \code{var_nlevels}.
 }
 \details{
 It will also identify interaction terms and intercept(s).
@@ -31,7 +31,7 @@ It will also identify interaction terms and intercept(s).
 \item \code{"categorical"} (categorical variable with 3 levels or more),
 \item \code{"intercept"}
 \item \code{"interaction"}
-\item \verb{"ran_pars} (random-effect parameters for mixed models)
+\item \code{"ran_pars"} (random-effect parameters for mixed models)
 \item \code{"ran_vals"} (random-effect values for mixed models)
 \item \code{"unknown"} in the rare cases where \code{tidy_identify_variables()}
 will fail to identify the list of variables
