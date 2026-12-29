@@ -11,11 +11,11 @@ tidy_coxphms(x, conf.int = TRUE, conf.level = 0.95, ...)
 A \code{survival::coxphms.object} model.}
 
 \item{conf.int}{(\code{logical})\cr
-Whether or not to include a confidence interval in the tidied output.}
+Whether to include a confidence interval in the tidied output.}
 
 \item{conf.level}{(\code{numeric})\cr
 The confidence level to use for the confidence interval
-(between \code{0} ans \code{1}).}
+(between \code{0} and \code{1}).}
 
 \item{...}{Additional parameters passed to \code{parameters::model_parameters()}.}
 }
@@ -26,7 +26,7 @@ with \code{survival::coxph()}.
 Term names will be updated to be consistent with generic models. The original
 term names are preserved in an \code{"original_term"} column. An additional column
 \code{"state"} will be added to provide status detail (i.e. the right part of
-original terms) and a column \code{"y.level"} will be populated by using values
+the original terms) and a column \code{"y.level"} will be populated by using values
 stored in \code{x$states}.
 }
 \examples{

@@ -13,7 +13,7 @@
 #' return a tibble tidied in a way that it could be used by `broom.helpers`
 #' functions. See `margins::margins()` for a list of supported models.
 #' @details
-#' By default, `margins::margins()` estimate average marginal effects (AME): an
+#' By default, `margins::margins()` estimates average marginal effects (AME): an
 #' effect is computed for each observed value in the original dataset before
 #' being averaged.
 #'
@@ -24,11 +24,11 @@
 #' @param x (a model object, e.g. `glm`)\cr
 #' A model to be tidied.
 #' @param conf.int (`logical`)\cr
-#' Whether or not to include a confidence interval in the tidied output.
+#' Whether to include a confidence interval in the tidied output.
 #' @param conf.level (`numeric`)\cr
-#' The confidence level to use for the confidence interval (between `0` ans `1`).
+#' The confidence level to use for the confidence interval (between `0` and `1`).
 #' @param ... Additional parameters passed to `margins::margins()`.
-#' @family marginal_tieders
+#' @family marginal_tidiers
 #' @seealso `margins::margins()`
 #' @export
 #' @examplesIf .assert_package("margins", boolean = TRUE)
@@ -70,7 +70,7 @@ tidy_margins <- function(x, conf.int = TRUE, conf.level = 0.95, ...) {
 #' See `vignette("functions-supported-by-effects", package = "effects")` for
 #' a list of supported models.
 #' @details
-#' By default, `effects::allEffects()` estimate marginal predictions at the mean
+#' By default, `effects::allEffects()` estimates marginal predictions at the mean
 #' at the observed means for continuous variables and weighting modalities
 #' of categorical variables according to their observed distribution in the
 #' original dataset. Marginal predictions are therefore computed at
@@ -84,11 +84,11 @@ tidy_margins <- function(x, conf.int = TRUE, conf.level = 0.95, ...) {
 #' @param x (a model object, e.g. `glm`)\cr
 #' A model to be tidied.
 #' @param conf.int (`logical`)\cr
-#' Whether or not to include a confidence interval in the tidied output.
+#' Whether to include a confidence interval in the tidied output.
 #' @param conf.level (`numeric`)\cr
-#' The confidence level to use for the confidence interval (between `0` ans `1`).
+#' The confidence level to use for the confidence interval (between `0` and `1`).
 #' @param ... Additional parameters passed to `effects::allEffects()`.
-#' @family marginal_tieders
+#' @family marginal_tidiers
 #' @seealso `effects::allEffects()`
 #' @export
 #' @examplesIf .assert_package("effects", boolean = TRUE)
@@ -187,22 +187,22 @@ effpoly_to_df <- function(x) {
 #' See <https://strengejacke.github.io/ggeffects/> for a list of supported
 #' models.
 #' @details
-#' By default, `ggeffects::ggpredict()` estimate marginal predictions at the
+#' By default, `ggeffects::ggpredict()` estimates marginal predictions at the
 #' observed mean of continuous variables and at the first modality of categorical
 #' variables (regardless of the type of contrasts used in the model).
 #'
 #' For more information, see `vignette("marginal_tidiers", "broom.helpers")`.
 #' @note
 #' By default, `ggeffects::ggpredict()` estimates marginal predictions for each
-#' individual variable, regardless of eventual interactions.
+#' individual variable, regardless of possible interactions.
 #' @param x (a model object, e.g. `glm`)\cr
 #' A model to be tidied.
 #' @param conf.int (`logical`)\cr
-#' Whether or not to include a confidence interval in the tidied output.
+#' Whether to include a confidence interval in the tidied output.
 #' @param conf.level (`numeric`)\cr
-#' The confidence level to use for the confidence interval (between `0` ans `1`).
+#' The confidence level to use for the confidence interval (between `0` and `1`).
 #' @param ... Additional parameters passed to `ggeffects::ggpredict()`.
-#' @family marginal_tieders
+#' @family marginal_tidiers
 #' @seealso `ggeffects::ggpredict()`
 #' @export
 #' @examplesIf .assert_package("ggeffects", boolean = TRUE)
@@ -259,7 +259,7 @@ tidy_ggpredict <- function(x, conf.int = TRUE, conf.level = .95, ...) {
 #' functions. See `marginaleffects::avg_slopes()` for a list of supported
 #' models.
 #' @details
-#' By default, `marginaleffects::avg_slopes()` estimate average marginal
+#' By default, `marginaleffects::avg_slopes()` estimates average marginal
 #' effects (AME): an effect is computed for each observed value in the original
 #' dataset before being averaged. Marginal Effects at the Mean (MEM) could be
 #' computed by specifying `newdata = "mean"`. Other types of marginal effects
@@ -270,12 +270,12 @@ tidy_ggpredict <- function(x, conf.int = TRUE, conf.level = .95, ...) {
 #' @param x (a model object, e.g. `glm`)\cr
 #' A model to be tidied.
 #' @param conf.int (`logical`)\cr
-#' Whether or not to include a confidence interval in the tidied output.
+#' Whether to include a confidence interval in the tidied output.
 #' @param conf.level (`numeric`)\cr
-#' The confidence level to use for the confidence interval (between `0` ans `1`).
+#' The confidence level to use for the confidence interval (between `0` and `1`).
 #' @param ... Additional parameters passed to
 #' `marginaleffects::avg_slopes()`.
-#' @family marginal_tieders
+#' @family marginal_tidiers
 #' @seealso `marginaleffects::avg_slopes()`
 #' @export
 #' @examplesIf .assert_package("marginaleffects", boolean = TRUE)
@@ -346,7 +346,7 @@ tidy_avg_slopes <- function(x, conf.int = TRUE, conf.level = 0.95, ...) {
 #' functions. See `marginaleffects::avg_comparisons()` for a list of supported
 #' models.
 #' @details
-#' By default, `marginaleffects::avg_comparisons()` estimate average marginal
+#' By default, `marginaleffects::avg_comparisons()` estimates average marginal
 #' contrasts: a contrast is computed for each observed value in the original
 #' dataset (counterfactual approach) before being averaged.
 #' Marginal Contrasts at the Mean could be computed by specifying
@@ -359,12 +359,12 @@ tidy_avg_slopes <- function(x, conf.int = TRUE, conf.level = 0.95, ...) {
 #' @param x (a model object, e.g. `glm`)\cr
 #' A model to be tidied.
 #' @param conf.int (`logical`)\cr
-#' Whether or not to include a confidence interval in the tidied output.
+#' Whether to include a confidence interval in the tidied output.
 #' @param conf.level (`numeric`)\cr
-#' The confidence level to use for the confidence interval (between `0` ans `1`).
+#' The confidence level to use for the confidence interval (between `0` and `1`).
 #' @param ... Additional parameters passed to
 #' `marginaleffects::avg_comparisons()`.
-#' @family marginal_tieders
+#' @family marginal_tidiers
 #' @seealso `marginaleffects::avg_comparisons()`
 #' @export
 #' @examplesIf .assert_package("marginaleffects", boolean = TRUE)
@@ -385,7 +385,7 @@ tidy_avg_slopes <- function(x, conf.int = TRUE, conf.level = 0.95, ...) {
 #' mod2 <- lm(Petal.Length ~ poly(Petal.Width, 2) + Species, data = iris)
 #' tidy_avg_comparisons(mod2)
 #'
-#' # Custumizing the type of contrasts
+#' # Customizing the type of contrasts
 #' tidy_avg_comparisons(
 #'   mod2,
 #'   variables = list(Petal.Width = 2, Species = "pairwise")
@@ -437,15 +437,15 @@ tidy_avg_comparisons <- function(x, conf.int = TRUE, conf.level = 0.95, ...) {
 #' Marginal Means with deprecated `marginaleffects::marginal_means()`
 #'
 #' `r lifecycle::badge("deprecated")`
-#' This function is deprecated. `marginal_means()` is not anymore exported
+#' This function is deprecated. `marginal_means()` is no longer exported
 #' by `marginaleffects`. Use instead `tidy_marginal_predictions()` with
 #' the option `newdata = "balanced"`.
 #' @param x (a model object, e.g. `glm`)\cr
 #' A model to be tidied.
 #' @param conf.int (`logical`)\cr
-#' Whether or not to include a confidence interval in the tidied output.
+#' Whether to include a confidence interval in the tidied output.
 #' @param conf.level (`numeric`)\cr
-#' The confidence level to use for the confidence interval (between `0` ans `1`).
+#' The confidence level to use for the confidence interval (between `0` and `1`).
 #' @param ... Additional parameters.
 #' @export
 tidy_marginal_means <- function(x, conf.int = TRUE, conf.level = 0.95, ...) {
@@ -485,7 +485,7 @@ tidy_marginal_means <- function(x, conf.int = TRUE, conf.level = 0.95, ...) {
 #' see the help file of `marginaleffects::avg_predictions()`.
 #'
 #' `tidy_marginal_predictions()` will compute marginal predictions for each
-#' variable or combination of variables, before stacking the results in a unique
+#' variable or combination of variables, before stacking the results in a single
 #' tibble. This is why `tidy_marginal_predictions()` has a `variables_list`
 #' argument consisting of a list of specifications that will be passed
 #' sequentially to the `variables` argument of `marginaleffects::avg_predictions()`.
@@ -495,7 +495,7 @@ tidy_marginal_means <- function(x, conf.int = TRUE, conf.level = 0.95, ...) {
 #' unique values are retained for categorical variables and `fivenum` (i.e.
 #' Tukey's five numbers, minimum, quartiles and maximum) for continuous variables.
 #' When `interactions = FALSE`, `variables_to_predict()` will return a list of
-#' all individual variables used in the model. If `interactions = FALSE`, it
+#' all individual variables used in the model. If `interactions = TRUE`, it
 #' will search for higher order combinations of variables (see
 #' `model_list_higher_order_variables()`).
 #'
@@ -517,12 +517,12 @@ tidy_marginal_means <- function(x, conf.int = TRUE, conf.level = 0.95, ...) {
 #' alternatively, it could also be the string `"auto"` (default) or
 #' `"no_interaction"`.
 #' @param conf.int (`logical`)\cr
-#' Whether or not to include a confidence interval in the tidied output.
+#' Whether to include a confidence interval in the tidied output.
 #' @param conf.level (`numeric`)\cr
-#' The confidence level to use for the confidence interval (between `0` ans `1`).
+#' The confidence level to use for the confidence interval (between `0` and `1`).
 #' @param ... Additional parameters passed to
 #' `marginaleffects::avg_predictions()`.
-#' @family marginal_tieders
+#' @family marginal_tidiers
 #' @seealso `marginaleffects::avg_predictions()`
 #' @export
 #' @examplesIf .assert_package("marginaleffects", boolean = TRUE)
@@ -836,7 +836,7 @@ plot_marginal_predictions <- function(x, variables_list = "auto",
 #' of variables, `marginaleffects::avg_comparisons()`.
 #'
 #' `tidy_marginal_contrasts()` will compute marginal contrasts for each
-#' variable or combination of variables, before stacking the results in a unique
+#' variable or combination of variables, before stacking the results in a single
 #' tibble. This is why `tidy_marginal_contrasts()` has a `variables_list`
 #' argument consisting of a list of specifications that will be passed
 #' sequentially to the `variables` and the `by` argument of
@@ -846,7 +846,7 @@ plot_marginal_predictions <- function(x, variables_list = "auto",
 #' will call `avg_comparisons(model, variables = list(cat = "reference"))`
 #' to obtain average marginal contrasts for this variable.
 #'
-#' Considering a single continuous variable named `cont`, `tidy_marginalcontrasts()`
+#' Considering a single continuous variable named `cont`, `tidy_marginal_contrasts()`
 #' will call `avg_comparisons(model, variables = list(cont = 1))`
 #' to obtain average marginal contrasts for an increase of one unit.
 #'
@@ -886,12 +886,12 @@ plot_marginal_predictions <- function(x, variables_list = "auto",
 #' alternatively, it could also be the string `"auto"` (default), `"cross"` or
 #' `"no_interaction"`
 #' @param conf.int (`logical`)\cr
-#' Whether or not to include a confidence interval in the tidied output.
+#' Whether to include a confidence interval in the tidied output.
 #' @param conf.level (`numeric`)\cr
-#' The confidence level to use for the confidence interval (between `0` ans `1`).
+#' The confidence level to use for the confidence interval (between `0` and `1`).
 #' @param ... Additional parameters passed to
 #' `marginaleffects::avg_comparisons()`.
-#' @family marginal_tieders
+#' @family marginal_tidiers
 #' @seealso `marginaleffects::avg_comparisons()`, `tidy_avg_comparisons()`
 #' @export
 #' @examplesIf .assert_package("marginaleffects", boolean = TRUE)
@@ -1072,7 +1072,7 @@ tidy_marginal_contrasts <- function(x, variables_list = "auto",
 #' @param interactions (`logical`)\cr
 #' Should combinations of variables corresponding to interactions be returned?
 #' @param cross (`logical`)\cr
-#' If `interaction` is `TRUE`, should "cross-contrasts" be
+#' If `interactions` is `TRUE`, should "cross-contrasts" be
 #' computed? (if `FALSE`, only the last term of an interaction is passed to
 #' `variable` and the other terms are passed to `by`)
 #' @param var_categorical ([`predictor values`][marginaleffects::comparisons()])\cr

@@ -11,10 +11,10 @@ tidy_svy_vglm(x, conf.int = TRUE, conf.level = 0.95, ...)
 A \code{svyVGAM::svy_vglm()} model.}
 
 \item{conf.int}{(\code{logical})\cr
-Whether or not to include a confidence interval in the tidied output.}
+Whether to include a confidence interval in the tidied output.}
 
 \item{conf.level}{(\code{numeric})\cr
-The confidence level to use for the confidence interval (between \code{0} ans \code{1}).}
+The confidence level to use for the confidence interval (between \code{0} and \code{1}).}
 
 \item{...}{Additional parameters passed to \code{parameters::model_parameters()}.}
 }
@@ -23,7 +23,7 @@ The confidence level to use for the confidence interval (between \code{0} ans \c
 A tidier for models generated with \code{svyVGAM::svy_vglm()}.
 Term names will be updated to be consistent with generic models. The original
 term names are preserved in an \code{"original_term"} column. Depending on the
-model, additional column \code{"group"}, \code{"component"} and/or \code{"y.level"} may be
+model, additional columns \code{"group"}, \code{"component"} and/or \code{"y.level"} may be
 added to the results.
 }
 \examples{

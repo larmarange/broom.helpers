@@ -58,7 +58,7 @@ Suffix added to variable labels for instrumental variables (\code{fixest} models
 \code{NULL} to add nothing.}
 }
 \value{
-A tibble with three columns:
+A tibble with four columns:
 \itemize{
 \item \code{variable}: the corresponding variable
 \item \code{var_class}: class of the variable (cf. \code{\link[stats:.MFclass]{stats::.MFclass()}})

@@ -11,10 +11,10 @@ tidy_multgee(x, conf.int = TRUE, conf.level = 0.95, ...)
 A \code{multgee::nomLORgee()} or a \code{multgee::ordLORgee()} model.}
 
 \item{conf.int}{(\code{logical})\cr
-Whether or not to include a confidence interval in the tidied output.}
+Whether to include a confidence interval in the tidied output.}
 
 \item{conf.level}{(\code{numeric})\cr
-The confidence level to use for the confidence interval (between \code{0} ans \code{1}).}
+The confidence level to use for the confidence interval (between \code{0} and \code{1}).}
 
 \item{...}{Additional parameters passed to \code{parameters::model_parameters()}.}
 }
@@ -24,7 +24,7 @@ Term names will be updated to be consistent with generic models. The original
 term names are preserved in an \code{"original_term"} column.
 }
 \details{
-To be noted, for \code{multgee::nomLORgee()}, the baseline \code{y} category is the
+Note that, for \code{multgee::nomLORgee()}, the baseline \code{y} category is the
 latest modality of \code{y}.
 }
 \examples{
@@ -35,7 +35,7 @@ latest modality of \code{y}.
   h <- housing
   h$status <- factor(
     h$y,
-    labels = c("street", "community", "independant")
+    labels = c("street", "community", "independent")
   )
 
   mod <- multgee::nomLORgee(

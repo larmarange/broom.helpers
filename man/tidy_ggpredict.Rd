@@ -11,10 +11,10 @@ tidy_ggpredict(x, conf.int = TRUE, conf.level = 0.95, ...)
 A model to be tidied.}
 
 \item{conf.int}{(\code{logical})\cr
-Whether or not to include a confidence interval in the tidied output.}
+Whether to include a confidence interval in the tidied output.}
 
 \item{conf.level}{(\code{numeric})\cr
-The confidence level to use for the confidence interval (between \code{0} ans \code{1}).}
+The confidence level to use for the confidence interval (between \code{0} and \code{1}).}
 
 \item{...}{Additional parameters passed to \code{ggeffects::ggpredict()}.}
 }
@@ -26,7 +26,7 @@ See \url{https://strengejacke.github.io/ggeffects/} for a list of supported
 models.
 }
 \details{
-By default, \code{ggeffects::ggpredict()} estimate marginal predictions at the
+By default, \code{ggeffects::ggpredict()} estimates marginal predictions at the
 observed mean of continuous variables and at the first modality of categorical
 variables (regardless of the type of contrasts used in the model).
 
@@ -34,7 +34,7 @@ For more information, see \code{vignette("marginal_tidiers", "broom.helpers")}.
 }
 \note{
 By default, \code{ggeffects::ggpredict()} estimates marginal predictions for each
-individual variable, regardless of eventual interactions.
+individual variable, regardless of possible interactions.
 }
 \examples{
 \dontshow{if (.assert_package("ggeffects", boolean = TRUE)) withAutoprint(\{ # examplesIf}
@@ -55,7 +55,7 @@ tidy_plus_plus(mod, tidy_fun = tidy_ggpredict)
 \seealso{
 \code{ggeffects::ggpredict()}
 
-Other marginal_tieders:
+Other marginal_tidiers:
 \code{\link[=tidy_all_effects]{tidy_all_effects()}},
 \code{\link[=tidy_avg_comparisons]{tidy_avg_comparisons()}},
 \code{\link[=tidy_avg_slopes]{tidy_avg_slopes()}},
@@ -63,4 +63,4 @@ Other marginal_tieders:
 \code{\link[=tidy_marginal_predictions]{tidy_marginal_predictions()}},
 \code{\link[=tidy_margins]{tidy_margins()}}
 }
-\concept{marginal_tieders}
+\concept{marginal_tidiers}

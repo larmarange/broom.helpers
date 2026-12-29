@@ -1,5 +1,5 @@
 ## usethis namespace: start
-#' @importFrom cli cli_alert_info cli_alert_info cli_alert_danger cli_code cli_ul
+#' @importFrom cli cli_alert_info cli_alert_danger cli_code cli_ul
 #' @importFrom rlang .data .env
 #' @importFrom purrr %||%
 ## usethis namespace: end
@@ -84,7 +84,7 @@ utils::globalVariables(c("."))
 #' `seq_range(x, length.out)` is a shortcut for
 #' `seq(min(x, na.rm = TRUE), max(x, na.rm = TRUE), length.out = length.out)`
 #' @return
-#' a numeric vector
+#' A numeric vector
 #' @export
 #' @examples
 #' seq_range(iris$Petal.Length)

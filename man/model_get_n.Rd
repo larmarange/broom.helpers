@@ -49,7 +49,7 @@ For Cox models (\code{\link[survival:coxph]{survival::coxph()}}), will return th
 exposure time and the number of individuals.
 
 For competing risk regression models (\code{\link[tidycmprsk:crr]{tidycmprsk::crr()}}), \code{n_event} takes
-into account only the event of interest defined by \code{failcode.}
+into account only the event of interest defined by \code{failcode}.
 
 See \code{\link[=tidy_add_n]{tidy_add_n()}} for more details.
 
@@ -98,7 +98,6 @@ mod <- glm(
 )
 mod |> model_get_n()
 
-dont
 df <- survival::lung |> dplyr::mutate(sex = factor(sex))
 mod <- survival::coxph(survival::Surv(time, status) ~ ph.ecog + age + sex, data = df)
 mod |> model_get_n()

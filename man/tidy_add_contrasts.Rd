@@ -14,8 +14,8 @@ A tidy tibble as produced by \verb{tidy_*()} functions.}
 The corresponding model, if not attached to \code{x}.}
 
 \item{quiet}{(\code{logical})\cr
-Whether broom.helpers should not return a message
-when \code{tidy_disambiguate_terms()} was already applied}
+Whether to avoid returning a message
+when \code{tidy_disambiguate_terms()} was already applied.}
 }
 \description{
 Add a \code{contrasts} column corresponding to contrasts used for a

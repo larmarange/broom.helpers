@@ -13,8 +13,8 @@
 #' @param model (a model object, e.g. `glm`)\cr
 #' The corresponding model, if not attached to `x`.
 #' @param quiet (`logical`)\cr
-#' Whether broom.helpers should not return a message
-#' when `tidy_disambiguate_terms()` was already applied
+#' Whether to avoid returning a message
+#' when `tidy_disambiguate_terms()` was already applied.
 #' @export
 #' @family tidy_helpers
 #' @examples

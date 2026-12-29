@@ -2,7 +2,7 @@
 #'
 #' @param model (a model object, e.g. `glm`)\cr
 #' A model object.
-#' @return a tibble with two columns: `"variable"` and `"var_nlevels"`
+#' @return A tibble with two columns: `"variable"` and `"var_nlevels"`
 #' @export
 #' @family model_helpers
 #' @examples

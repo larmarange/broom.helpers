@@ -1,7 +1,7 @@
 #' Identify the variable corresponding to each model coefficient
 #'
 #' `tidy_identify_variables()` will add to the tidy tibble
-#' three additional columns: `variable`, `var_class`, `var_type` and `var_nlevels`.
+#' four additional columns: `variable`, `var_class`, `var_type` and `var_nlevels`.
 #'
 #' It will also identify interaction terms and intercept(s).
 #'
@@ -12,7 +12,7 @@
 #' * `"categorical"` (categorical variable with 3 levels or more),
 #' * `"intercept"`
 #' * `"interaction"`
-#' * `"ran_pars` (random-effect parameters for mixed models)
+#' * `"ran_pars"` (random-effect parameters for mixed models)
 #' * `"ran_vals"` (random-effect values for mixed models)
 #' * `"unknown"` in the rare cases where `tidy_identify_variables()`
 #'   will fail to identify the list of variables
@@ -144,7 +144,7 @@ tidy_identify_variables <- function(x, model = tidy_get_model(x),
         "or {.code stats::model.matrix(x)}.\n",
         "It could be the case if that type of model does not implement these methods.\n",
         "Rarely, this error may occur if the model object was created within\na ",
-        "functional programming framework (e.g. using {.code lappy()}, ",
+        "functional programming framework (e.g. using {.code lapply()}, ",
         "{.code purrr::map()}, etc.)."
       ))
     }

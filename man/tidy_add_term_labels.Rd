@@ -35,7 +35,7 @@ or sum contrasts (see examples and \code{\link[=model_list_terms_levels]{model_l
 The corresponding model, if not attached to \code{x}.}
 
 \item{quiet}{(\code{logical})\cr
-Whether \code{broom.helpers} should not return a message when requested output
+Whether to avoid returning a message when requested output
 cannot be generated. Default is \code{FALSE}.}
 
 \item{strict}{(\code{logical})\cr
@@ -45,16 +45,16 @@ when requested output cannot be generated. Default is \code{FALSE}.}
 \description{
 Will add term labels in a \code{label} column, based on:
 \enumerate{
-\item labels provided in \code{labels} argument if provided;
+\item labels provided in the \code{labels} argument if provided;
 \item factor levels for categorical variables coded with
 treatment, SAS or sum contrasts (the label could be
-customized with \code{categorical_terms_pattern} argument);
+customized with the \code{categorical_terms_pattern} argument);
 \item variable labels when there is only one term per variable;
 \item term name otherwise.
 }
 }
 \details{
-If the \code{variable_label} column is not yet available in \code{x},
+If the \code{var_label} column is not yet available in \code{x},
 \code{\link[=tidy_add_variable_labels]{tidy_add_variable_labels()}} will be automatically applied.
 If the \code{contrasts} column is not yet available in \code{x},
 \code{\link[=tidy_add_contrasts]{tidy_add_contrasts()}} will be automatically applied.

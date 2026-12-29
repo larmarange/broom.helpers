@@ -11,10 +11,10 @@ tidy_margins(x, conf.int = TRUE, conf.level = 0.95, ...)
 A model to be tidied.}
 
 \item{conf.int}{(\code{logical})\cr
-Whether or not to include a confidence interval in the tidied output.}
+Whether to include a confidence interval in the tidied output.}
 
 \item{conf.level}{(\code{numeric})\cr
-The confidence level to use for the confidence interval (between \code{0} ans \code{1}).}
+The confidence level to use for the confidence interval (between \code{0} and \code{1}).}
 
 \item{...}{Additional parameters passed to \code{margins::margins()}.}
 }
@@ -33,7 +33,7 @@ Use \code{margins::margins()} to estimate average marginal effects (AME) and
 return a tibble tidied in a way that it could be used by \code{broom.helpers}
 functions. See \code{margins::margins()} for a list of supported models.
 
-By default, \code{margins::margins()} estimate average marginal effects (AME): an
+By default, \code{margins::margins()} estimates average marginal effects (AME): an
 effect is computed for each observed value in the original dataset before
 being averaged.
 
@@ -63,7 +63,7 @@ tidy_plus_plus(mod, tidy_fun = tidy_margins)
 \seealso{
 \code{margins::margins()}
 
-Other marginal_tieders:
+Other marginal_tidiers:
 \code{\link[=tidy_all_effects]{tidy_all_effects()}},
 \code{\link[=tidy_avg_comparisons]{tidy_avg_comparisons()}},
 \code{\link[=tidy_avg_slopes]{tidy_avg_slopes()}},
@@ -71,4 +71,4 @@ Other marginal_tieders:
 \code{\link[=tidy_marginal_contrasts]{tidy_marginal_contrasts()}},
 \code{\link[=tidy_marginal_predictions]{tidy_marginal_predictions()}}
 }
-\concept{marginal_tieders}
+\concept{marginal_tidiers}

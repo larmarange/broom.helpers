@@ -11,10 +11,10 @@ tidy_avg_slopes(x, conf.int = TRUE, conf.level = 0.95, ...)
 A model to be tidied.}
 
 \item{conf.int}{(\code{logical})\cr
-Whether or not to include a confidence interval in the tidied output.}
+Whether to include a confidence interval in the tidied output.}
 
 \item{conf.level}{(\code{numeric})\cr
-The confidence level to use for the confidence interval (between \code{0} ans \code{1}).}
+The confidence level to use for the confidence interval (between \code{0} and \code{1}).}
 
 \item{...}{Additional parameters passed to
 \code{marginaleffects::avg_slopes()}.}
@@ -26,7 +26,7 @@ functions. See \code{marginaleffects::avg_slopes()} for a list of supported
 models.
 }
 \details{
-By default, \code{marginaleffects::avg_slopes()} estimate average marginal
+By default, \code{marginaleffects::avg_slopes()} estimates average marginal
 effects (AME): an effect is computed for each observed value in the original
 dataset before being averaged. Marginal Effects at the Mean (MEM) could be
 computed by specifying \code{newdata = "mean"}. Other types of marginal effects
@@ -63,7 +63,7 @@ tidy_plus_plus(mod, tidy_fun = tidy_avg_slopes, newdata = "mean")
 \seealso{
 \code{marginaleffects::avg_slopes()}
 
-Other marginal_tieders:
+Other marginal_tidiers:
 \code{\link[=tidy_all_effects]{tidy_all_effects()}},
 \code{\link[=tidy_avg_comparisons]{tidy_avg_comparisons()}},
 \code{\link[=tidy_ggpredict]{tidy_ggpredict()}},
@@ -71,4 +71,4 @@ Other marginal_tieders:
 \code{\link[=tidy_marginal_predictions]{tidy_marginal_predictions()}},
 \code{\link[=tidy_margins]{tidy_margins()}}
 }
-\concept{marginal_tieders}
+\concept{marginal_tidiers}

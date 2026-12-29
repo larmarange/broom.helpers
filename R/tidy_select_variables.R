@@ -15,7 +15,7 @@
 #' @param model (a model object, e.g. `glm`)\cr
 #' The corresponding model, if not attached to `x`.
 #' @return
-#' The `x` tibble limited to the included variables (and eventually the intercept),
+#' The `x` tibble limited to the included variables (and possibly the intercept),
 #' sorted according to the `include` parameter.
 #' @export
 #' @family tidy_helpers

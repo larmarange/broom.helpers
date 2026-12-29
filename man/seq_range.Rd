@@ -14,7 +14,7 @@ A numeric vector.}
 Desired length of the sequence (a positive integer).}
 }
 \value{
-a numeric vector
+A numeric vector
 }
 \description{
 Sequence generation between min and max

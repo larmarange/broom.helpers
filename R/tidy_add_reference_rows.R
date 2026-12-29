@@ -1,9 +1,9 @@
-#' Add references rows for categorical variables
+#' Add reference rows for categorical variables
 #'
 #' For categorical variables with a treatment contrast
-#' ([stats::contr.treatment()]), a SAS contrast ([stats::contr.SAS()])
-#' a sum contrast ([stats::contr.sum()]), or successive differences contrast
-#' ([MASS::contr.sdif()]) add a reference row.
+#' ([stats::contr.treatment()]), a SAS contrast ([stats::contr.SAS()]),
+#' a sum contrast ([stats::contr.sum()]), or a successive differences contrast
+#' ([MASS::contr.sdif()]), a reference row will be added.
 #'
 #' The added `reference_row` column will be equal to:
 #'
@@ -22,7 +22,7 @@
 #' @param x (`data.frame`)\cr
 #' A tidy tibble as produced by `tidy_*()` functions.
 #' @param no_reference_row ([`tidy-select`][dplyr::dplyr_tidy_select])\cr
-#' Variables for those no reference row should be added.
+#' Variables for which no reference row should be added.
 #' See also [all_categorical()] and [all_dichotomous()].
 #' @param model (a model object, e.g. `glm`)\cr
 #' The corresponding model, if not attached to `x`.

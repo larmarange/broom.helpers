@@ -39,7 +39,7 @@ The structure of the object returned by \code{\link[stats:model.frame]{stats::mo
 could slightly differ for certain types of models.
 \code{model_get_model_frame()} will always return an object
 with the same data structure or \code{NULL} if it is not possible
-to compute model frame from \code{model}.
+to compute the model frame from \code{model}.
 }
 \examples{
 lm(hp ~ mpg + factor(cyl), mtcars) |>

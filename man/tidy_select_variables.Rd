@@ -19,7 +19,7 @@ and \code{\link[=all_interaction]{all_interaction()}}.}
 The corresponding model, if not attached to \code{x}.}
 }
 \value{
-The \code{x} tibble limited to the included variables (and eventually the intercept),
+The \code{x} tibble limited to the included variables (and possibly the intercept),
 sorted according to the \code{include} parameter.
 }
 \description{
