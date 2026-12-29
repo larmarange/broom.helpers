@@ -98,7 +98,6 @@ mod <- glm(
 )
 mod |> model_get_n()
 
-dont
 df <- survival::lung |> dplyr::mutate(sex = factor(sex))
 mod <- survival::coxph(survival::Surv(time, status) ~ ph.ecog + age + sex, data = df)
 mod |> model_get_n()
