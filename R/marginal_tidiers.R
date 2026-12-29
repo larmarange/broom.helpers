@@ -28,7 +28,7 @@
 #' @param conf.level (`numeric`)\cr
 #' The confidence level to use for the confidence interval (between `0` and `1`).
 #' @param ... Additional parameters passed to `margins::margins()`.
-#' @family marginal_tieders
+#' @family marginal_tidiers
 #' @seealso `margins::margins()`
 #' @export
 #' @examplesIf .assert_package("margins", boolean = TRUE)
@@ -88,7 +88,7 @@ tidy_margins <- function(x, conf.int = TRUE, conf.level = 0.95, ...) {
 #' @param conf.level (`numeric`)\cr
 #' The confidence level to use for the confidence interval (between `0` and `1`).
 #' @param ... Additional parameters passed to `effects::allEffects()`.
-#' @family marginal_tieders
+#' @family marginal_tidiers
 #' @seealso `effects::allEffects()`
 #' @export
 #' @examplesIf .assert_package("effects", boolean = TRUE)
@@ -202,7 +202,7 @@ effpoly_to_df <- function(x) {
 #' @param conf.level (`numeric`)\cr
 #' The confidence level to use for the confidence interval (between `0` and `1`).
 #' @param ... Additional parameters passed to `ggeffects::ggpredict()`.
-#' @family marginal_tieders
+#' @family marginal_tidiers
 #' @seealso `ggeffects::ggpredict()`
 #' @export
 #' @examplesIf .assert_package("ggeffects", boolean = TRUE)
@@ -275,7 +275,7 @@ tidy_ggpredict <- function(x, conf.int = TRUE, conf.level = .95, ...) {
 #' The confidence level to use for the confidence interval (between `0` and `1`).
 #' @param ... Additional parameters passed to
 #' `marginaleffects::avg_slopes()`.
-#' @family marginal_tieders
+#' @family marginal_tidiers
 #' @seealso `marginaleffects::avg_slopes()`
 #' @export
 #' @examplesIf .assert_package("marginaleffects", boolean = TRUE)
@@ -364,7 +364,7 @@ tidy_avg_slopes <- function(x, conf.int = TRUE, conf.level = 0.95, ...) {
 #' The confidence level to use for the confidence interval (between `0` and `1`).
 #' @param ... Additional parameters passed to
 #' `marginaleffects::avg_comparisons()`.
-#' @family marginal_tieders
+#' @family marginal_tidiers
 #' @seealso `marginaleffects::avg_comparisons()`
 #' @export
 #' @examplesIf .assert_package("marginaleffects", boolean = TRUE)
@@ -522,7 +522,7 @@ tidy_marginal_means <- function(x, conf.int = TRUE, conf.level = 0.95, ...) {
 #' The confidence level to use for the confidence interval (between `0` and `1`).
 #' @param ... Additional parameters passed to
 #' `marginaleffects::avg_predictions()`.
-#' @family marginal_tieders
+#' @family marginal_tidiers
 #' @seealso `marginaleffects::avg_predictions()`
 #' @export
 #' @examplesIf .assert_package("marginaleffects", boolean = TRUE)
@@ -891,7 +891,7 @@ plot_marginal_predictions <- function(x, variables_list = "auto",
 #' The confidence level to use for the confidence interval (between `0` and `1`).
 #' @param ... Additional parameters passed to
 #' `marginaleffects::avg_comparisons()`.
-#' @family marginal_tieders
+#' @family marginal_tidiers
 #' @seealso `marginaleffects::avg_comparisons()`, `tidy_avg_comparisons()`
 #' @export
 #' @examplesIf .assert_package("marginaleffects", boolean = TRUE)

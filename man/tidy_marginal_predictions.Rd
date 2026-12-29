@@ -185,7 +185,7 @@ if (require("patchwork")) {
 \seealso{
 \code{marginaleffects::avg_predictions()}
 
-Other marginal_tieders:
+Other marginal_tidiers:
 \code{\link[=tidy_all_effects]{tidy_all_effects()}},
 \code{\link[=tidy_avg_comparisons]{tidy_avg_comparisons()}},
 \code{\link[=tidy_avg_slopes]{tidy_avg_slopes()}},
@@ -193,4 +193,4 @@ Other marginal_tieders:
 \code{\link[=tidy_marginal_contrasts]{tidy_marginal_contrasts()}},
 \code{\link[=tidy_margins]{tidy_margins()}}
 }
-\concept{marginal_tieders}
+\concept{marginal_tidiers}

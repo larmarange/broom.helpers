@@ -58,7 +58,7 @@ tidy_plus_plus(mod, tidy_fun = tidy_all_effects)
 \seealso{
 \code{effects::allEffects()}
 
-Other marginal_tieders:
+Other marginal_tidiers:
 \code{\link[=tidy_avg_comparisons]{tidy_avg_comparisons()}},
 \code{\link[=tidy_avg_slopes]{tidy_avg_slopes()}},
 \code{\link[=tidy_ggpredict]{tidy_ggpredict()}},
@@ -66,4 +66,4 @@ Other marginal_tieders:
 \code{\link[=tidy_marginal_predictions]{tidy_marginal_predictions()}},
 \code{\link[=tidy_margins]{tidy_margins()}}
 }
-\concept{marginal_tieders}
+\concept{marginal_tidiers}
