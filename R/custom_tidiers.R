@@ -681,10 +681,13 @@ tidy_coxphms <- function(
     dplyr::mutate(
       original_term = .data$term
     ) |>
+    # split on the last underscore only, i.e. the one separating the term
+    # from the state transition suffix (e.g. "_1:2"), to support variable
+    # names containing underscores (#309)
     tidyr::separate(
       col = dplyr::all_of("original_term"),
       into = c("term", "state"),
-      sep = "_",
+      sep = "_(?=[0-9]+:[0-9]+$)",
       remove = FALSE
     ) |>
     tidyr::separate(

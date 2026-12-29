@@ -1,5 +1,11 @@
 # broom.helpers (development version)
 
+**Fixes**
+
+- `tidy_coxphms()` fixed when variable names contain underscores
+- `model_get_coefficients_type()` fixed for `brmsfit` models with the
+  `dirichlet_multinomial` family
+
 # broom.helpers 1.23.0
 
 **New supported models**

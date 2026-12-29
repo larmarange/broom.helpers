@@ -254,7 +254,7 @@ model_get_coefficients_type.brmsfit <- function(model) {
     if (model$family$family == "multinomial" && model$family$link == "logit") {
       return("logistic")
     }
-    if (model$family$family == " dirichlet_multinomial" && model$family$link == "logit") { # nolint
+    if (model$family$family == "dirichlet_multinomial" && model$family$link == "logit") {
       return("logistic")
     }
     if (model$family$family == "poisson" && model$family$link == "log") {
